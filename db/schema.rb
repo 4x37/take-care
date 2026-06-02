@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_01_143448) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_02_132753) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -63,25 +63,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_01_143448) do
     t.index ["user_id"], name: "index_follow_ups_on_user_id"
   end
 
-  create_table "names", force: :cascade do |t|
-    t.boolean "ai_disclaimer_accepted"
-    t.string "call_window_end"
-    t.string "call_window_start"
-    t.boolean "consent_confirmed"
-    t.string "contact_email"
-    t.datetime "created_at", null: false
-    t.string "display_name"
-    t.integer "phone_number"
-    t.string "region"
-    t.boolean "terms_accepted"
-    t.string "timezone"
-    t.datetime "updated_at", null: false
-  end
-
   create_table "patients", force: :cascade do |t|
     t.datetime "created_at", null: false
+    t.date "date_of_birth"
+    t.string "first_name"
     t.string "language"
-    t.string "name"
+    t.string "last_name"
     t.boolean "opt_in"
     t.string "phone_number"
     t.bigint "practice_id", null: false
@@ -109,11 +96,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_01_143448) do
     t.datetime "created_at", null: false
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
+    t.bigint "practice_id"
     t.datetime "remember_created_at"
     t.datetime "reset_password_sent_at"
     t.string "reset_password_token"
     t.datetime "updated_at", null: false
     t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["practice_id"], name: "index_users_on_practice_id"
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
@@ -124,4 +113,5 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_01_143448) do
   add_foreign_key "follow_ups", "patients"
   add_foreign_key "follow_ups", "users"
   add_foreign_key "patients", "practices"
+  add_foreign_key "users", "practices"
 end
