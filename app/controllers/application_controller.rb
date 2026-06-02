@@ -9,6 +9,6 @@ class ApplicationController < ActionController::Base
   helper_method :current_practice
 
   def require_clinic_manager!
-    redirect_to dashboard_path, alert: "Not authorized." unless current_user.clinic_manager?
+    redirect_to root_path, alert: "Not authorized." unless current_user.clinic_manager?
   end
 end

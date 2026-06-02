@@ -1,0 +1,45 @@
+<div class="container py-5">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">Completed Procedures</h2>
+    <%= link_to "Back to Dashboard", root_path, class: "btn btn-outline-secondary btn-sm" %>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">All Records</h5>
+      <span class="badge bg-secondary"><%= @completed_procedures.size %> records</span>
+    </div>
+    <div class="card-body p-0">
+      <% if @completed_procedures.any? %>
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Patient Name</th>
+                <th>Phone Number</th>
+                <th>Procedure Code</th>
+                <th>Procedure Date</th>
+                <th>Language</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @completed_procedures.each do |cp| %>
+                <tr>
+                  <td><%= "#{cp.patient.first_name} #{cp.patient.last_name}" %></td>
+                  <td><%= cp.patient_phone_number %></td>
+                  <td><%= cp.procedure_code %></td>
+                  <td><%= cp.procedure_date&.strftime("%d %b %Y") %></td>
+                  <td><%= cp.language %></td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      <% else %>
+        <p class="text-muted p-4 mb-0">No procedures imported yet. <%= link_to "Upload a CSV", root_path %> to get started.</p>
+      <% end %>
+    </div>
+  </div>
+
+</div>
