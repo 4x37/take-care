@@ -34,7 +34,9 @@ staff.each do |attrs|
   user = User.find_or_create_by!(email: attrs[:email]) do |u|
     u.password = attrs[:password]
     u.password_confirmation = attrs[:password]
+    u.practice = practice
   end
+  user.update!(practice: practice) if user.practice.nil?
   puts "User: #{user.email}"
 end
 
