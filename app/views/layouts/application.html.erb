@@ -11,21 +11,40 @@
 
     <%= yield :head %>
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
-
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body><%= render "shared/navbar" %>
-<%= render "shared/flashes" %>
+  <body>
+    <div class="portal-layout">
+      <%= render "shared/navbar" %>
 
-    <%= yield %>
+      <div class="portal-main">
+        <header class="portal-header">
+          <div class="portal-header-left">
+            <span class="portal-header-title"><%= content_for(:page_title) { controller_name.humanize } %></span>
+          </div>
+          <div class="portal-header-right">
+            <div class="portal-search">
+              <i class="fa fa-search portal-search-icon"></i>
+              <input type="text" placeholder="Search patients..." class="portal-search-input">
+            </div>
+            <i class="fa fa-bell portal-header-icon"></i>
+            <i class="fa fa-cog portal-header-icon"></i>
+            <div class="portal-avatar-circle"></div>
+          </div>
+        </header>
+
+        <%= render "shared/flashes" %>
+
+        <main class="portal-content">
+          <%= yield %>
+        </main>
+      </div>
+    </div>
   </body>
 </html>
