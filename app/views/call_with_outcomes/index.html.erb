@@ -1,0 +1,204 @@
+<div class="cwo-summary">
+
+  <%# ── Page header ── %>
+  <div class="d-flex justify-content-between align-items-start mb-4">
+    <div>
+      <h1 class="cwo-title">Scheduled Call Pipeline</h1>
+      <p class="cwo-subtitle">Automated post-operative follow-up management for today.</p>
+    </div>
+    <div class="d-flex gap-2">
+      <button class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#filterModal">
+        Filter Timeline
+      </button>
+      <%= link_to "Add Patient", "#", class: "btn btn-primary",
+          data: { bs_toggle: "modal", bs_target: "#addPatientModal" } %>
+    </div>
+  </div>
+
+  <%# ── Active filter banner ── %>
+  <% if params[:language].present? || params[:status].present? %>
+    <div class="alert alert-info d-flex align-items-center gap-3 mb-3 py-2">
+      <span>
+        Filtered by:
+        <% if params[:language].present? %>
+          <strong><%= params[:language].capitalize %></strong>
+        <% end %>
+        <% if params[:status].present? %>
+          <strong><%= params[:status].tr("_", " ").capitalize %></strong>
+        <% end %>
+      </span>
+      <%= link_to "Clear", call_with_outcomes_path, class: "ms-auto text-decoration-none small" %>
+    </div>
+  <% end %>
+
+  <%# ── Stat card ── %>
+  <div class="cwo-stat-card mb-4">
+    <div class="d-flex align-items-center gap-2">
+      <span class="cwo-stat-label-header">TOTAL SCHEDULED TODAY</span>
+      <i class="fa fa-calendar-check-o cwo-stat-icon"></i>
+    </div>
+    <div class="cwo-stat-number">
+      <%= @total_count %> <span class="cwo-stat-unit">Calls</span>
+    </div>
+  </div>
+
+  <%# ── Timeline queue table ── %>
+  <div class="cwo-table-card">
+    <div class="cwo-table-header">
+      <span class="cwo-section-label">TIMELINE QUEUE</span>
+    </div>
+
+    <table class="table cwo-table mb-0">
+      <thead class="cwo-thead">
+        <tr>
+          <th>Patient</th>
+          <th>Procedure</th>
+          <th>Time</th>
+          <th>Details</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if @procedures.empty? %>
+          <tr>
+            <td colspan="5" class="text-center text-muted py-4">No procedures scheduled for today.</td>
+          </tr>
+        <% else %>
+          <% @procedures.each do |procedure| %>
+            <% latest_call = procedure.call_with_outcomes.max_by(&:created_at) %>
+            <% call_status = latest_call&.status.to_i %>
+            <tr class="cwo-row">
+              <td>
+                <div class="fw-semibold"><%= procedure.patient.name %></div>
+                <div class="text-muted small">#<%= procedure.patient.id %></div>
+              </td>
+              <td>
+                <span class="cwo-procedure-badge"><%= procedure.procedure_name %></span>
+              </td>
+              <td>
+                <% if call_status == 3 %>
+                  <s class="text-muted"><%= procedure.created_at.strftime("%H:%M") %></s><br>
+                  <s class="text-muted small">Today</s>
+                <% else %>
+                  <div><%= procedure.created_at.strftime("%H:%M") %></div>
+                  <div class="text-muted small">Today</div>
+                <% end %>
+              </td>
+              <td>
+                <div><%= procedure.language&.capitalize %></div>
+                <% if call_status == 1 %>
+                  <em class="cwo-status-inprogress">In Progress</em>
+                <% elsif call_status == 3 %>
+                  <span class="cwo-status-rescheduled">Rescheduled</span>
+                <% else %>
+                  <span class="cwo-status-scheduled">Scheduled</span>
+                <% end %>
+              </td>
+              <td class="cwo-actions">
+                <%= link_to "View Profile", patient_path(procedure.patient),
+                    class: "btn btn-sm btn-outline-secondary" %>
+                <% if call_status == 1 %>
+                  <%= link_to "Live Monitor", "#", class: "btn btn-sm btn-outline-primary" %>
+                <% elsif call_status == 3 %>
+                  <%= link_to "Re-assign", "#", class: "btn btn-sm btn-outline-secondary" %>
+                <% else %>
+                  <%= link_to "Reschedule", "#", class: "btn btn-sm btn-outline-secondary" %>
+                <% end %>
+                <%= link_to "Delete",
+                    completed_procedure_path(procedure),
+                    data: {
+                      turbo_method: :delete,
+                      turbo_confirm: "Remove #{procedure.patient.name} from today's pipeline?"
+                    },
+                    class: "btn btn-sm btn-outline-danger" %>
+              </td>
+            </tr>
+          <% end %>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<%# ── Add Patient modal ── %>
+<div class="modal fade" id="addPatientModal" tabindex="-1" aria-labelledby="addPatientModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="addPatientModalLabel">Add Patient to Pipeline</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <%= form_with url: completed_procedures_path, method: :post do |f| %>
+        <div class="modal-body">
+          <div class="mb-3">
+            <%= f.label :patient_name, "Patient Name", class: "form-label" %>
+            <%= f.text_field :patient_name,
+                name: "completed_procedure[patient_name]",
+                class: "form-control", placeholder: "e.g. Maria Garcia", required: true %>
+          </div>
+          <div class="mb-3">
+            <%= f.label :patient_phone_number, "Phone Number", class: "form-label" %>
+            <%= f.telephone_field :patient_phone_number,
+                name: "completed_procedure[patient_phone_number]",
+                class: "form-control", placeholder: "e.g. 555-867-5309", required: true %>
+          </div>
+          <div class="mb-3">
+            <%= f.label :procedure_name, "Procedure", class: "form-label" %>
+            <%= f.text_field :procedure_name,
+                name: "completed_procedure[procedure_name]",
+                class: "form-control", placeholder: "e.g. Root Canal", required: true %>
+          </div>
+          <div class="mb-3">
+            <%= f.label :language, "Language", class: "form-label" %>
+            <%= f.select :language,
+                [["English", "English"], ["Spanish", "Spanish"],
+                 ["Mandarin", "Mandarin"], ["Other", "Other"]],
+                { prompt: "Select language" },
+                name: "completed_procedure[language]", class: "form-select", required: true %>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <%= f.submit "Add to Pipeline", class: "btn btn-primary" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<%# ── Filter modal ── %>
+<div class="modal fade" id="filterModal" tabindex="-1" aria-labelledby="filterModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="filterModalLabel">Filter Timeline</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <%= form_with url: call_with_outcomes_path, method: :get do |f| %>
+        <div class="modal-body">
+          <div class="mb-3">
+            <%= f.label :language, "Language", class: "form-label" %>
+            <%= f.select :language,
+                [["All Languages", ""], ["English", "English"], ["Spanish", "Spanish"],
+                 ["Mandarin", "Mandarin"], ["Other", "Other"]],
+                { selected: params[:language] },
+                class: "form-select" %>
+          </div>
+          <div class="mb-3">
+            <%= f.label :status, "Status", class: "form-label" %>
+            <%= f.select :status,
+                [["All Statuses", ""], ["Scheduled", "scheduled"],
+                 ["In Progress", "in_progress"], ["Rescheduled", "rescheduled"]],
+                { selected: params[:status] },
+                class: "form-select" %>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <%= link_to "Clear", call_with_outcomes_path, class: "btn btn-outline-secondary" %>
+          <%= f.submit "Apply Filter", class: "btn btn-primary" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
