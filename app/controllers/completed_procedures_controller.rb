@@ -55,9 +55,10 @@ class CompletedProceduresController < ApplicationController
       phone_number: procedure_params[:patient_phone_number]
     )
     if patient.new_record?
-      patient.practice_id = current_practice.id
-      patient.name     = procedure_params[:patient_name]
-      patient.language = procedure_params[:language]
+      patient.practice_id = (current_practice || Practice.first).id
+      patient.first_name  = procedure_params[:first_name]
+      patient.last_name   = procedure_params[:last_name]
+      patient.language    = procedure_params[:language]
     end
     patient
   end
@@ -74,7 +75,7 @@ class CompletedProceduresController < ApplicationController
 
   def procedure_params
     params.require(:completed_procedure).permit(
-      :patient_name, :patient_phone_number, :procedure_name, :language
+      :first_name, :last_name, :patient_phone_number, :procedure_name, :language
     )
   end 
 end

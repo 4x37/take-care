@@ -69,7 +69,7 @@
             <% call_status = latest_call&.status.to_i %>
             <tr class="cwo-row">
               <td>
-                <div class="fw-semibold"><%= procedure.patient.name %></div>
+                <div class="fw-semibold"><%= "#{procedure.patient.first_name} #{procedure.patient.last_name}" %></div>
                 <div class="text-muted small">#<%= procedure.patient.id %></div>
               </td>
               <td>
@@ -132,10 +132,16 @@
       <%= form_with url: completed_procedures_path, method: :post do |f| %>
         <div class="modal-body">
           <div class="mb-3">
-            <%= f.label :patient_name, "Patient Name", class: "form-label" %>
-            <%= f.text_field :patient_name,
-                name: "completed_procedure[patient_name]",
-                class: "form-control", placeholder: "e.g. Maria Garcia", required: true %>
+            <%= f.label :first_name, "First Name", class: "form-label" %>
+            <%= f.text_field :first_name,
+                name: "completed_procedure[first_name]",
+                class: "form-control", placeholder: "e.g. Maria", required: true %>
+          </div>
+          <div class="mb-3">
+            <%= f.label :last_name, "Last Name", class: "form-label" %>
+            <%= f.text_field :last_name,
+                name: "completed_procedure[last_name]",
+                class: "form-control", placeholder: "e.g. Garcia", required: true %>
           </div>
           <div class="mb-3">
             <%= f.label :patient_phone_number, "Phone Number", class: "form-label" %>

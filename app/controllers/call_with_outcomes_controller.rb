@@ -1,6 +1,7 @@
 class CallWithOutcomesController < ApplicationController
   def index
-    @procedures = current_practice.completed_procedures
+    practice = current_practice || Practice.first
+    @procedures = practice.completed_procedures
                                   .includes(:patient, :call_with_outcomes)
                                   .where(procedure_date: Date.today)
                                   .order(:created_at)
