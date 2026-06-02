@@ -63,25 +63,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_02_134340) do
     t.index ["user_id"], name: "index_follow_ups_on_user_id"
   end
 
-  create_table "names", force: :cascade do |t|
-    t.boolean "ai_disclaimer_accepted"
-    t.string "call_window_end"
-    t.string "call_window_start"
-    t.boolean "consent_confirmed"
-    t.string "contact_email"
-    t.datetime "created_at", null: false
-    t.string "display_name"
-    t.integer "phone_number"
-    t.string "region"
-    t.boolean "terms_accepted"
-    t.string "timezone"
-    t.datetime "updated_at", null: false
-  end
-
   create_table "patients", force: :cascade do |t|
     t.datetime "created_at", null: false
+    t.date "date_of_birth"
+    t.string "first_name"
     t.string "language"
-    t.string "name"
+    t.string "last_name"
     t.boolean "opt_in"
     t.string "phone_number"
     t.bigint "practice_id", null: false
