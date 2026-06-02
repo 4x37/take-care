@@ -7,6 +7,7 @@
       <p class="cwo-subtitle">Automated post-operative follow-up management for today.</p>
     </div>
     <div class="d-flex gap-2">
+      <%= link_to "Completed Procedures", completed_procedures_path, class: "btn btn-outline-secondary btn-sm" %>
       <button class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#filterModal">
         Filter Timeline
       </button>
@@ -51,47 +52,46 @@
     <table class="table cwo-table mb-0">
       <thead class="cwo-thead">
         <tr>
+          <th>#</th>
           <th>Patient</th>
           <th>Procedure</th>
           <th>Time</th>
-          <th>Details</th>
+          <th>Status</th>
           <th>Actions</th>
         </tr>
       </thead>
       <tbody>
         <% if @procedures.empty? %>
           <tr>
-            <td colspan="5" class="text-center text-muted py-4">No procedures scheduled for today.</td>
+            <td colspan="6" class="text-center text-muted py-4">No procedures scheduled for today.</td>
           </tr>
         <% else %>
           <% @procedures.each do |procedure| %>
             <% latest_call = procedure.call_with_outcomes.max_by(&:created_at) %>
             <% call_status = latest_call&.status.to_i %>
             <tr class="cwo-row">
+              <td class="text-muted small">#<%= procedure.patient.id %></td>
               <td>
                 <div class="fw-semibold"><%= "#{procedure.patient.first_name} #{procedure.patient.last_name}" %></div>
-                <div class="text-muted small">#<%= procedure.patient.id %></div>
+                <div class="text-muted small"><%= procedure.language&.capitalize %></div>
               </td>
               <td>
-                <span class="cwo-procedure-badge"><%= procedure.procedure_name %></span>
+                <span class="cwo-procedure-badge"><%= procedure.procedure_code %></span>
+                <small class="text-muted ms-1"><%= procedure.procedure_name %></small>
               </td>
               <td>
-                <% if call_status == 3 %>
-                  <s class="text-muted"><%= procedure.created_at.strftime("%H:%M") %></s><br>
-                  <s class="text-muted small">Today</s>
-                <% else %>
-                  <div><%= procedure.created_at.strftime("%H:%M") %></div>
-                  <div class="text-muted small">Today</div>
-                <% end %>
+                <div><%= procedure.created_at.strftime("%H:%M") %></div>
+                <div class="text-muted small"><%= procedure.procedure_date&.strftime("%d %b %Y") %></div>
               </td>
               <td>
-                <div><%= procedure.language&.capitalize %></div>
-                <% if call_status == 1 %>
-                  <em class="cwo-status-inprogress">In Progress</em>
+                <% if call_status == 0 %>
+                  <span class="badge bg-primary">Call Scheduled</span>
+                <% elsif call_status == 1 %>
+                  <span class="badge bg-success">Fine</span>
+                <% elsif call_status == 2 %>
+                  <span class="badge bg-warning text-dark">Follow Up Needed</span>
                 <% elsif call_status == 3 %>
-                  <span class="cwo-status-rescheduled">Rescheduled</span>
-                <% else %>
-                  <span class="cwo-status-scheduled">Scheduled</span>
+                  <span class="badge bg-danger">Urgent Follow Up Needed</span>
                 <% end %>
               </td>
               <td class="cwo-actions">
@@ -108,7 +108,7 @@
                     completed_procedure_path(procedure),
                     data: {
                       turbo_method: :delete,
-                      turbo_confirm: "Remove #{procedure.patient.name} from today's pipeline?"
+                      turbo_confirm: "Remove #{procedure.patient.first_name} #{procedure.patient.last_name} from today's pipeline?"
                     },
                     class: "btn btn-sm btn-outline-danger" %>
               </td>
