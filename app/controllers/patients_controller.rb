@@ -1,2 +1,2 @@
-class PatientSearchController < ApplicationController
+class PatientsController < ApplicationController
 end

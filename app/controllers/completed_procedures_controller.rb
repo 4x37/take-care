@@ -55,7 +55,7 @@ class CompletedProceduresController < ApplicationController
       phone_number: procedure_params[:patient_phone_number]
     )
     if patient.new_record?
-      patient.practice_id = (current_practice || Practice.first).id
+      patient.practice_id = current_practice.id
       patient.first_name  = procedure_params[:first_name]
       patient.last_name   = procedure_params[:last_name]
       patient.language    = procedure_params[:language]
