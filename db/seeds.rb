@@ -40,16 +40,16 @@ end
 
 # Patients
 patients = [
-  { first_name: "Maria",    last_name: "Santos",   phone_number: "+61411000001", language: "en", opt_in: true },
-  { first_name: "Wei",      last_name: "Zhang",    phone_number: "+61411000002", language: "zh", opt_in: true },
-  { first_name: "Nguyen",   last_name: "Thi Lan",  phone_number: "+61411000003", language: "vi", opt_in: true },
-  { first_name: "John",     last_name: "Smith",    phone_number: "+61411000004", language: "en", opt_in: false },
-  { first_name: "Amina",    last_name: "Hussain",  phone_number: "+61411000005", language: "ar", opt_in: true },
-  { first_name: "Carlos",   last_name: "Rivera",   phone_number: "+61411000006", language: "es", opt_in: true },
-  { first_name: "Priya",    last_name: "Patel",    phone_number: "+61411000007", language: "hi", opt_in: true },
-  { first_name: "James",    last_name: "O'Brien",  phone_number: "+61411000008", language: "en", opt_in: false },
-  { first_name: "Fatima",   last_name: "Al-Farsi", phone_number: "+61411000009", language: "ar", opt_in: true },
-  { first_name: "Yuki",     last_name: "Tanaka",   phone_number: "+61411000010", language: "ja", opt_in: true }
+  { first_name: "Maria",    last_name: "Santos",    phone_number: "+61411000001", language: "en", opt_in: true },
+  { first_name: "Wei",      last_name: "Zhang",     phone_number: "+61411000002", language: "zh", opt_in: true },
+  { first_name: "Nguyen",   last_name: "Thi Lan",   phone_number: "+61411000003", language: "vi", opt_in: true },
+  { first_name: "John",     last_name: "Smith",     phone_number: "+61411000004", language: "en", opt_in: false },
+  { first_name: "Amina",    last_name: "Hussain",   phone_number: "+61411000005", language: "ar", opt_in: true },
+  { first_name: "Carlos",   last_name: "Rivera",    phone_number: "+61411000006", language: "es", opt_in: true },
+  { first_name: "Priya",    last_name: "Patel",     phone_number: "+61411000007", language: "hi", opt_in: true },
+  { first_name: "James",    last_name: "O'Brien",   phone_number: "+61411000008", language: "en", opt_in: false },
+  { first_name: "Fatima",   last_name: "Al-Farsi",  phone_number: "+61411000009", language: "ar", opt_in: true },
+  { first_name: "Yuki",     last_name: "Tanaka",    phone_number: "+61411000010", language: "ja", opt_in: true }
 ]
 
 patients.each do |attrs|
