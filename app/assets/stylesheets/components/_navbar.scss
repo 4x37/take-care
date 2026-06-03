@@ -98,6 +98,29 @@
   }
 }
 
+.sidebar-logout-btn {
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  background: transparent;
+  color: #8a9bb0;
+  text-align: center;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border: 1px solid #2e4070;
+  transition: background 0.15s, color 0.15s;
+
+  &:hover {
+    background: #2e1f1f;
+    color: #e06c6c;
+    border-color: #e06c6c;
+    text-decoration: none;
+  }
+}
+
 // Main area
 .portal-main {
   flex: 1;
