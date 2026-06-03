@@ -10,12 +10,12 @@
       <span>Dashboard</span>
     <% end %>
 
-    <%= link_to escalations_call_with_outcomes_path, class: "sidebar-nav-link #{params[:status] == 'escalated' ? 'active' : ''}" do %>
+    <%= link_to escalations_call_with_outcomes_path, class: "sidebar-nav-link #{controller_name == 'call_with_outcomes' && action_name == 'escalations' ? 'active' : ''}" do %>
       <i class="fa fa-exclamation-triangle"></i>
       <span>Escalations</span>
     <% end %>
 
-    <%= link_to call_with_outcomes_path, class: "sidebar-nav-link #{controller_name == 'call_with_outcomes' ? 'active' : ''}" do %>
+    <%= link_to call_with_outcomes_path, class: "sidebar-nav-link #{controller_name == 'call_with_outcomes' && action_name == 'index' ? 'active' : ''}" do %>
       <i class="fa fa-phone"></i>
       <span>Pipeline</span>
     <% end %>
