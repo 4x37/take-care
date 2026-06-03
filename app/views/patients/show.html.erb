@@ -1,0 +1,172 @@
+<div class="pat-page">
+
+  <%# ── Header ── %>
+  <div class="pat-header">
+    <div>
+      <nav class="pat-breadcrumb">
+        <%= link_to "Pipeline", call_with_outcomes_path %> &rsaquo; Patient Profile
+      </nav>
+      <h1 class="pat-title">Patient Profile</h1>
+    </div>
+  </div>
+
+  <%# ── Two-column body ── %>
+  <div class="pat-body">
+
+    <%# ── Left: patient info + timeline ── %>
+    <div class="pat-left">
+
+      <div class="pat-card">
+        <div class="pat-patient-header">
+          <div class="pat-avatar">
+            <%= "#{@patient.first_name&.first}#{@patient.last_name&.first}".upcase %>
+          </div>
+          <div>
+            <div class="pat-name"><%= @patient.first_name %> <%= @patient.last_name %></div>
+            <div class="pat-phone">
+              <i class="fa fa-phone"></i> <%= @patient.phone_number || "—" %>
+            </div>
+          </div>
+        </div>
+
+        <% if @latest_procedure %>
+          <div class="pat-info-grid">
+            <div class="pat-info-item">
+              <span class="pat-info-label">PROCEDURE</span>
+              <span class="pat-info-value">
+                <%= @latest_procedure.procedure_name || @latest_procedure.procedure_code || "—" %>
+              </span>
+            </div>
+            <div class="pat-info-item">
+              <span class="pat-info-label">PROCEDURE DATE</span>
+              <span class="pat-info-value">
+                <%= @latest_procedure.procedure_date&.strftime("%b %-d, %Y") || "—" %>
+              </span>
+            </div>
+            <% if @latest_procedure.procedure_date.present? %>
+              <div class="pat-info-item">
+                <span class="pat-info-label">POST-OP DAY</span>
+                <span class="pat-info-value pat-postop-badge">
+                  Day <%= (Date.today - @latest_procedure.procedure_date).to_i %>
+                </span>
+              </div>
+            <% end %>
+            <div class="pat-info-item">
+              <span class="pat-info-label">LANGUAGE</span>
+              <span class="pat-info-value"><%= @patient.language&.capitalize || "—" %></span>
+            </div>
+          </div>
+        <% end %>
+      </div>
+
+      <%# ── Timeline ── %>
+      <% if @procedures.any? %>
+        <div class="pat-card">
+          <div class="pat-section-label">PATIENT JOURNEY TIMELINE</div>
+          <div class="pat-timeline">
+            <% @procedures.each do |proc| %>
+              <% call = proc.call_with_outcomes.max_by(&:created_at) %>
+              <div class="pat-timeline-item">
+                <div class="pat-timeline-dot <%= call&.escalation_triggered? ? 'pat-timeline-dot--urgent' : '' %>"></div>
+                <div class="pat-timeline-content">
+                  <div class="pat-timeline-date">
+                    <%= proc.procedure_date&.strftime("%b %-d, %Y") || "—" %>
+                  </div>
+                  <div class="pat-timeline-proc">
+                    <%= proc.procedure_name || proc.procedure_code || "—" %>
+                  </div>
+                  <% if call %>
+                    <% if call.escalation_triggered? %>
+                      <span class="pat-status-pill pat-status-urgent">Escalated</span>
+                    <% elsif call.status == "patient_fine" %>
+                      <span class="pat-status-pill pat-status-fine">Patient Fine</span>
+                    <% elsif call.status == "no_answer" %>
+                      <span class="pat-status-pill pat-status-neutral">No Answer</span>
+                    <% else %>
+                      <span class="pat-status-pill pat-status-neutral">Scheduled</span>
+                    <% end %>
+                  <% end %>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+
+    </div>
+
+    <%# ── Right: clinical metrics + AI summary ── %>
+    <div class="pat-right">
+
+      <% if @latest_call %>
+
+        <div class="pat-card">
+          <div class="pat-section-label">CLINICAL METRICS</div>
+          <div class="pat-metrics">
+
+            <div class="pat-metric-row">
+              <span class="pat-metric-name">Pain Score</span>
+              <div class="pat-metric-bar-wrap">
+                <% pain = @latest_call.pain_score || 0 %>
+                <% pain_pct = (pain / 10.0 * 100).round %>
+                <% pain_cls = pain >= 7 ? 'pat-bar--danger' : pain >= 4 ? 'pat-bar--warning' : 'pat-bar--ok' %>
+                <div class="pat-metric-bar <%= pain_cls %>" style="width: <%= pain_pct %>%"></div>
+              </div>
+              <span class="pat-metric-value"><%= @latest_call.pain_score || "—" %>/10</span>
+            </div>
+
+            <div class="pat-metric-row">
+              <span class="pat-metric-name">Bleeding</span>
+              <div class="pat-metric-bar-wrap">
+                <div class="pat-metric-bar <%= @latest_call.bleeding? ? 'pat-bar--danger' : 'pat-bar--ok' %>"
+                     style="width: <%= @latest_call.bleeding? ? '100' : '20' %>%"></div>
+              </div>
+              <span class="pat-metric-value"><%= @latest_call.bleeding? ? 'Yes' : 'No' %></span>
+            </div>
+
+            <div class="pat-metric-row">
+              <span class="pat-metric-name">Swelling</span>
+              <div class="pat-metric-bar-wrap">
+                <div class="pat-metric-bar <%= @latest_call.swelling? ? 'pat-bar--warning' : 'pat-bar--ok' %>"
+                     style="width: <%= @latest_call.swelling? ? '100' : '20' %>%"></div>
+              </div>
+              <span class="pat-metric-value"><%= @latest_call.swelling? ? 'Yes' : 'No' %></span>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="pat-card">
+          <div class="pat-section-label pat-section-label--bold">
+            Maria's Summary
+            <% if @latest_call.duration_seconds.present? %>
+              <span class="pat-duration">
+                Duration: <%= @latest_call.duration_seconds / 60 %>m <%= @latest_call.duration_seconds % 60 %>s
+              </span>
+            <% end %>
+          </div>
+          <% if @latest_call.ai_summary.present? %>
+            <p class="pat-ai-text"><%= @latest_call.ai_summary %></p>
+          <% else %>
+            <p class="pat-ai-empty">No summary available yet.</p>
+          <% end %>
+        </div>
+
+        <% if @latest_call.escalation_reason.present? %>
+          <div class="pat-card pat-escalation-card">
+            <div class="pat-section-label">PRIMARY ESCALATION REASON</div>
+            <p class="pat-escalation-text"><%= @latest_call.escalation_reason %></p>
+          </div>
+        <% end %>
+
+      <% else %>
+        <div class="pat-card">
+          <p class="text-muted" style="margin: 0;">No call data available yet.</p>
+        </div>
+      <% end %>
+
+    </div>
+
+  </div>
+
+</div>
