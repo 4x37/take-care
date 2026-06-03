@@ -1,13 +1,16 @@
 class PagesController < ApplicationController
   def home
-    @escalated_calls = if current_practice
-      CallWithOutcome
-        .joins(completed_procedure: :patient)
-        .where(escalation_triggered: true, completed_procedures: { practice_id: current_practice.id })
-        .includes(completed_procedure: :patient)
-        .order(created_at: :desc)
+    if current_practice
+      base = CallWithOutcome
+               .joins(completed_procedure: :patient)
+               .where(completed_procedures: { practice_id: current_practice.id })
+               .includes(completed_procedure: :patient)
+
+      @escalated_calls = base.where(escalation_triggered: true).order(created_at: :desc)
+      @recent_calls     = base.order(created_at: :desc).limit(3)
     else
-      CallWithOutcome.none
+      @escalated_calls = CallWithOutcome.none
+      @recent_calls     = CallWithOutcome.none
     end
   end
 end
