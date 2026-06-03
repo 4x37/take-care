@@ -4,15 +4,26 @@
   <div class="d-flex justify-content-between align-items-start mb-4">
     <div>
       <h1 class="cwo-title">Scheduled Call Pipeline</h1>
-      <p class="cwo-subtitle">Automated post-operative follow-up management for today.</p>
+      <p class="cwo-subtitle">
+        Showing procedures from the last
+        <strong><%= @days == 1 ? "day" : "#{@days} days" %></strong>
+        (<%= @days == 1 ? Date.today.strftime("%b %-d") : "#{(Date.today - (@days - 1).days).strftime("%b %-d")} – #{Date.today.strftime("%b %-d")}" %>).
+      </p>
     </div>
-    <div class="d-flex gap-2">
-      <%= link_to "Completed Procedures", completed_procedures_path, class: "cwo-btn-outline" %>
-      <button class="cwo-btn-outline" data-bs-toggle="modal" data-bs-target="#filterModal">
-        Filter Timeline
-      </button>
-      <%= link_to "Add Patient", "#", class: "cwo-btn-primary",
-          data: { bs_toggle: "modal", bs_target: "#addPatientModal" } %>
+    <div class="d-flex align-items-center gap-3">
+      <div class="cwo-period-toggle">
+        <%= link_to "1 Day",  call_with_outcomes_path(days: 1), class: "cwo-period-btn #{"active" if @days == 1}" %>
+        <%= link_to "3 Days", call_with_outcomes_path(days: 3), class: "cwo-period-btn #{"active" if @days == 3}" %>
+        <%= link_to "7 Days", call_with_outcomes_path(days: 7), class: "cwo-period-btn #{"active" if @days == 7}" %>
+      </div>
+      <div class="d-flex gap-2">
+        <%= link_to "Completed Procedures", completed_procedures_path, class: "cwo-btn-outline" %>
+        <button class="cwo-btn-outline" data-bs-toggle="modal" data-bs-target="#filterModal">
+          Filter Timeline
+        </button>
+        <%= link_to "Add Patient", "#", class: "cwo-btn-primary",
+            data: { bs_toggle: "modal", bs_target: "#addPatientModal" } %>
+      </div>
     </div>
   </div>
 
@@ -35,7 +46,7 @@
   <%# ── Stat card ── %>
   <div class="cwo-stat-card mb-4">
     <div class="d-flex align-items-center gap-2">
-      <span class="cwo-stat-label-header">TOTAL SCHEDULED TODAY</span>
+      <span class="cwo-stat-label-header">TOTAL IN LAST <%= @days == 1 ? "DAY" : "#{@days} DAYS" %></span>
       <i class="fa fa-calendar-check-o cwo-stat-icon"></i>
     </div>
     <div class="cwo-stat-number">
@@ -49,7 +60,7 @@
       <span class="cwo-section-label">TIMELINE QUEUE</span>
     </div>
 
-    <table class="table cwo-table mb-0">
+    <table class="cwo-table">
         <thead class="cwo-thead">
           <tr>
             <th>Date</th>
@@ -140,6 +151,8 @@
                     <span class="badge rounded-pill bg-success px-3 py-2">Patient Fine</span>
                   <% elsif call_status == "escalated" %>
                     <span class="badge rounded-pill bg-danger px-3 py-2">Escalated</span>
+                  <% elsif call_status == "followed_up" %>
+                    <span class="badge rounded-pill bg-info px-3 py-2">Followed Up</span>
                   <% else %>
                     <span class="badge rounded-pill bg-light text-dark px-3 py-2">—</span>
                   <% end %>
@@ -147,25 +160,14 @@
                 <td class="cwo-actions">
                   <%= link_to "View Profile", patient_path(procedure.patient),
                       class: "btn btn-sm btn-outline-secondary" %>
-                  <% if call_status == "escalated" %>
-                    <%= link_to "Re-assign", "#", class: "btn btn-sm btn-outline-secondary" %>
-                  <% else %>
-                    <%= link_to "Reschedule", "#", class: "btn btn-sm btn-outline-secondary" %>
-                  <% end %>
-                  <%= link_to "Delete",
-                      completed_procedure_path(procedure),
-                      data: {
-                        turbo_method: :delete,
-                        turbo_confirm: "Remove #{procedure.patient.first_name} #{procedure.patient.last_name} from today's pipeline?"
-                      },
-                      class: "btn btn-sm btn-outline-danger" %>
-                  <% if call_status == "escalated" %>
-                    <% already_followed_up = latest_call.follow_ups.any?(&:followed_up?) %>
-                    <%= button_to already_followed_up ? "Followed Up ✓" : "Followed Up",
-                        call_with_outcome_follow_up_index_path(call_with_outcome_id: latest_call.id),
-                        method: :post,
-                        disabled: already_followed_up,
-                        class: "btn btn-follow-up w-100 mt-2 #{already_followed_up ? 'btn-follow-up--done' : 'btn-follow-up--pending'}" %>
+                  <% if call_status == "call_scheduled" %>
+                    <%= link_to "Delete",
+                        completed_procedure_path(procedure),
+                        data: {
+                          turbo_method: :delete,
+                          turbo_confirm: "Remove #{procedure.patient.first_name} #{procedure.patient.last_name} from today's pipeline?"
+                        },
+                        class: "btn btn-sm btn-outline-danger" %>
                   <% end %>
                 </td>
               </tr>
