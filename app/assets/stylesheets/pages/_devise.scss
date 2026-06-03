@@ -1,0 +1,122 @@
+.devise-body {
+  background: #f8f9fa;
+  min-height: 100vh;
+}
+
+.devise-main {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.devise-wrapper {
+  width: 100%;
+  max-width: 420px;
+}
+
+.devise-card {
+  background: #ffffff;
+  border: 1px solid #e9ecef;
+  border-radius: 0.75rem;
+  padding: 1.75rem 1.75rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.devise-logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+}
+
+.devise-logo-img {
+  width: 220px;
+  height: auto;
+}
+
+.devise-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1d3461;
+  text-align: center;
+  margin-bottom: 0.25rem;
+}
+
+.devise-subtitle {
+  font-size: 0.9rem;
+  color: #6c757d;
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.devise-field {
+  margin-bottom: 1.1rem;
+}
+
+.devise-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #212529;
+  margin-bottom: 0.4rem;
+}
+
+.devise-input {
+  width: 100%;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.9rem;
+  color: #212529;
+  background: #fff;
+  border: 1.5px solid #dee2e6;
+  border-radius: 0.4rem;
+  outline: none;
+  transition: border-color 0.15s;
+  box-sizing: border-box;
+
+  &:focus {
+    border-color: #1d3461;
+    box-shadow: 0 0 0 3px rgba(29, 52, 97, 0.08);
+  }
+
+  &::placeholder { color: #adb5bd; }
+}
+
+.devise-remember {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: #495057;
+  margin-bottom: 1.25rem;
+}
+
+.devise-submit-btn {
+  display: block;
+  width: 100%;
+  padding: 0.65rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+  background: #1d3461;
+  border: none;
+  border-radius: 0.4rem;
+  cursor: pointer;
+  transition: background 0.15s;
+  margin-top: 0.5rem;
+
+  &:hover { background: #162950; }
+}
+
+.devise-links {
+  text-align: center;
+  margin-top: 1.25rem;
+}
+
+.devise-link {
+  font-size: 0.85rem;
+  color: #1d3461;
+  text-decoration: none;
+
+  &:hover { text-decoration: underline; }
+}
