@@ -1,0 +1,270 @@
+.pat-page {
+  padding: 1.5rem 1.75rem;
+
+  .pat-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .pat-breadcrumb {
+    font-size: 0.8rem;
+    color: #6c757d;
+    margin-bottom: 0.25rem;
+
+    a {
+      color: #6c757d;
+      text-decoration: none;
+      &:hover { color: #1d3461; }
+    }
+  }
+
+  .pat-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1d3461;
+    margin: 0;
+  }
+
+  .pat-body {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .pat-card {
+    background: white;
+    border: 1px solid #e9ecef;
+    border-radius: 0.5rem;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  // ── Patient info ─────────────────────────────────────────
+  .pat-patient-header {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .pat-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #1d3461;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .pat-name {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #1d3461;
+  }
+
+  .pat-phone {
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin-top: 0.15rem;
+    i { margin-right: 0.25rem; }
+  }
+
+  .pat-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+  }
+
+  .pat-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .pat-info-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: #adb5bd;
+    text-transform: uppercase;
+  }
+
+  .pat-info-value {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #212529;
+  }
+
+  .pat-postop-badge {
+    color: #1d3461;
+    font-weight: 700;
+  }
+
+  .pat-section-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: #adb5bd;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    &--bold {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #1d3461;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+  }
+
+  // ── Timeline ─────────────────────────────────────────────
+  .pat-timeline {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pat-timeline-item {
+    display: flex;
+    gap: 0.75rem;
+    padding-bottom: 1rem;
+    position: relative;
+
+    &:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 6px;
+      top: 14px;
+      bottom: 0;
+      width: 1px;
+      background: #e9ecef;
+    }
+  }
+
+  .pat-timeline-dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #1d3461;
+    flex-shrink: 0;
+    margin-top: 3px;
+
+    &--urgent { background: #dc3545; }
+  }
+
+  .pat-timeline-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .pat-timeline-date {
+    font-size: 0.75rem;
+    color: #adb5bd;
+  }
+
+  .pat-timeline-proc {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #212529;
+  }
+
+  .pat-status-pill {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.15rem 0.5rem;
+    border-radius: 0.25rem;
+    margin-top: 0.15rem;
+  }
+
+  .pat-status-urgent  { background: #fee2e2; color: #991b1b; }
+  .pat-status-fine    { background: #d1fae5; color: #065f46; }
+  .pat-status-neutral { background: #f1f3f5; color: #6c757d; }
+
+  // ── Clinical metric bars ──────────────────────────────────
+  .pat-metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .pat-metric-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .pat-metric-name {
+    font-size: 0.82rem;
+    color: #495057;
+    width: 85px;
+    flex-shrink: 0;
+  }
+
+  .pat-metric-bar-wrap {
+    flex: 1;
+    height: 8px;
+    background: #f1f3f5;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .pat-metric-bar {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+  }
+
+  .pat-bar--danger  { background: #dc3545; }
+  .pat-bar--warning { background: #f59e0b; }
+  .pat-bar--ok      { background: #10b981; }
+
+  .pat-metric-value {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #495057;
+    width: 40px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  // ── AI summary ────────────────────────────────────────────
+  .pat-duration {
+    font-weight: 400;
+    font-size: 0.65rem;
+    color: #adb5bd;
+  }
+
+  .pat-ai-text {
+    font-size: 0.875rem;
+    color: #495057;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .pat-ai-empty {
+    font-size: 0.875rem;
+    color: #adb5bd;
+    margin: 0;
+  }
+
+  // ── Escalation card ───────────────────────────────────────
+  .pat-escalation-card {
+    border-left: 3px solid #dc3545;
+  }
+
+  .pat-escalation-text {
+    font-size: 0.875rem;
+    color: #495057;
+    line-height: 1.6;
+    margin: 0;
+  }
+}
