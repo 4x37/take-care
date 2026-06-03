@@ -25,17 +25,34 @@
 
       <div class="portal-main">
         <header class="portal-header">
-          <div class="portal-header-left">
-            <span class="portal-header-title"><%= content_for(:page_title) { controller_name.humanize } %></span>
+          <div class="portal-header-brand">
+            <%= image_tag "Take Care (1).svg", alt: "Take Care", class: "portal-brand-logo" %>
           </div>
+
+          <div class="portal-header-center">
+            <nav class="portal-top-nav">
+              <%= link_to "Dashboard", root_path, class: "portal-top-nav-link #{controller_name == 'pages' ? 'active' : ''}" %>
+              <%= link_to "Escalations", "#", class: "portal-top-nav-link #{controller_name == 'escalations' ? 'active' : ''}" %>
+              <%= link_to "Pipeline", call_with_outcomes_path, class: "portal-top-nav-link #{controller_name == 'call_with_outcomes' ? 'active' : ''}" %>
+              <%= link_to "History", "#", class: "portal-top-nav-link #{controller_name == 'history' ? 'active' : ''}" %>
+            </nav>
+            <%= link_to new_completed_procedure_path, class: "portal-header-btn-outline" do %>
+              <i class="fa fa-plus"></i> Add Patient
+            <% end %>
+            <%= link_to root_path, class: "portal-header-btn-primary" do %>
+              <i class="fa fa-upload"></i> Upload CSV
+            <% end %>
+          </div>
+
           <div class="portal-header-right">
             <div class="portal-search">
               <i class="fa fa-search portal-search-icon"></i>
-              <input type="text" placeholder="Search patients..." class="portal-search-input">
+              <input type="text" placeholder="Search Patient" class="portal-search-input">
             </div>
-            <i class="fa fa-bell portal-header-icon"></i>
-            <i class="fa fa-cog portal-header-icon"></i>
             <div class="portal-avatar-circle"></div>
+            <%= link_to destroy_user_session_path, data: { turbo_method: :delete }, class: "portal-header-icon" do %>
+              <i class="fa fa-sign-out"></i>
+            <% end %>
           </div>
         </header>
 
