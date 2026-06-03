@@ -7,11 +7,11 @@
       <p class="cwo-subtitle">Automated post-operative follow-up management for today.</p>
     </div>
     <div class="d-flex gap-2">
-      <%= link_to "Completed Procedures", completed_procedures_path, class: "btn btn-outline-secondary btn-sm" %>
-      <button class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#filterModal">
+      <%= link_to "Completed Procedures", completed_procedures_path, class: "cwo-btn-outline" %>
+      <button class="cwo-btn-outline" data-bs-toggle="modal" data-bs-target="#filterModal">
         Filter Timeline
       </button>
-      <%= link_to "Add Patient", "#", class: "btn btn-primary",
+      <%= link_to "Add Patient", "#", class: "cwo-btn-primary",
           data: { bs_toggle: "modal", bs_target: "#addPatientModal" } %>
     </div>
   </div>
@@ -49,7 +49,7 @@
       <span class="cwo-section-label">TIMELINE QUEUE</span>
     </div>
 
-    <table class="table cwo-table mb-0">
+    <table class="cwo-table">
       <thead class="cwo-thead">
         <tr>
           <th>#</th>
@@ -69,7 +69,8 @@
           <% @procedures.each do |procedure| %>
             <% latest_call = procedure.call_with_outcomes.max_by(&:created_at) %>
             <% call_status = latest_call&.status.to_i %>
-            <tr class="cwo-row">
+            <% overdue = procedure.procedure_date.present? && procedure.procedure_date < Date.today %>
+            <tr class="cwo-row <%= 'cwo-row-overdue' if overdue %>">
               <td class="text-muted small">#<%= procedure.patient.id %></td>
               <td>
                 <div class="fw-semibold"><%= "#{procedure.patient.first_name} #{procedure.patient.last_name}" %></div>
@@ -85,32 +86,33 @@
               </td>
               <td>
                 <% if call_status == 0 %>
-                  <span class="badge bg-primary">Call Scheduled</span>
+                  <span class="cwo-badge cwo-badge-scheduled">Call Scheduled</span>
                 <% elsif call_status == 1 %>
-                  <span class="badge bg-success">Fine</span>
+                  <span class="cwo-badge cwo-badge-fine">Fine</span>
                 <% elsif call_status == 2 %>
-                  <span class="badge bg-warning text-dark">Follow Up Needed</span>
+                  <span class="cwo-badge cwo-badge-followup">Follow Up Needed</span>
                 <% elsif call_status == 3 %>
-                  <span class="badge bg-danger">Urgent Follow Up Needed</span>
+                  <span class="cwo-badge cwo-badge-urgent">Urgent Follow Up</span>
                 <% end %>
               </td>
-              <td class="cwo-actions">
-                <%= link_to "View Profile", patient_path(procedure.patient),
-                    class: "btn btn-sm btn-outline-secondary" %>
-                <% if call_status == 1 %>
-                  <%= link_to "Live Monitor", "#", class: "btn btn-sm btn-outline-primary" %>
-                <% elsif call_status == 3 %>
-                  <%= link_to "Re-assign", "#", class: "btn btn-sm btn-outline-secondary" %>
-                <% else %>
-                  <%= link_to "Reschedule", "#", class: "btn btn-sm btn-outline-secondary" %>
-                <% end %>
-                <%= link_to "Delete",
-                    completed_procedure_path(procedure),
-                    data: {
-                      turbo_method: :delete,
-                      turbo_confirm: "Remove #{procedure.patient.first_name} #{procedure.patient.last_name} from today's pipeline?"
-                    },
-                    class: "btn btn-sm btn-outline-danger" %>
+              <td>
+                <div class="cwo-actions">
+                  <%= link_to "View Profile", patient_path(procedure.patient), class: "cwo-action-btn" %>
+                  <% if call_status == 1 %>
+                    <%= link_to "Live Monitor", "#", class: "cwo-action-btn" %>
+                  <% elsif call_status == 3 %>
+                    <%= link_to "Re-assign", "#", class: "cwo-action-btn" %>
+                  <% else %>
+                    <%= link_to "Reschedule", "#", class: "cwo-action-btn" %>
+                  <% end %>
+                  <%= link_to "Delete",
+                      completed_procedure_path(procedure),
+                      data: {
+                        turbo_method: :delete,
+                        turbo_confirm: "Remove #{procedure.patient.first_name} #{procedure.patient.last_name} from today's pipeline?"
+                      },
+                      class: "cwo-action-btn cwo-action-btn-danger" %>
+                </div>
               </td>
             </tr>
           <% end %>
