@@ -91,6 +91,20 @@
               </div>
 
               <%= link_to "Review Patient Profile", patient_path(patient), class: "esc-review-btn" %>
+
+              <% follow_up = call.follow_ups.first %>
+              <% if follow_up %>
+                <% if follow_up.followed_up? %>
+                  <button class="esc-followup-btn esc-followup-btn--done" disabled>
+                    <i class="fa fa-check"></i> Followed Up
+                  </button>
+                <% else %>
+                  <%= button_to follow_up_path(follow_up), method: :patch,
+                        class: "esc-followup-btn esc-followup-btn--pending" do %>
+                    <i class="fa fa-check-circle-o"></i> Mark as Followed Up
+                  <% end %>
+                <% end %>
+              <% end %>
             </div>
 
             <%# Right — clinical metrics %>

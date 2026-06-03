@@ -10,6 +10,17 @@ class FollowUpsController < ApplicationController
     follow_up.followed_up = true
     follow_up.save!
 
-    redirect_to call_with_outcomes_path
+    redirect_to call_with_outcomes_path(status: "escalated")
+  end
+
+  def update
+    follow_up = FollowUp.joins(call_with_outcome: :completed_procedure)
+                        .where(completed_procedures: { practice_id: current_practice.id })
+                        .find(params[:id])
+
+    follow_up.update!(followed_up: true, user_id: current_user.id)
+    follow_up.call_with_outcome.update!(status: :followed_up)
+
+    redirect_back fallback_location: escalations_call_with_outcomes_path
   end
 end

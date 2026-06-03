@@ -403,6 +403,39 @@
   line-height: 1.6;
 }
 
+// ── Follow-up button ────────────────────────────────────
+
+.esc-followup-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.45rem 1rem;
+  border-radius: 0.4rem;
+  border: none;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background 0.15s, color 0.15s;
+  text-decoration: none;
+  width: 100%;
+  justify-content: center;
+
+  &--pending {
+    background: #fff3cd;
+    color: #b45309;
+
+    &:hover { background: #fde68a; }
+  }
+
+  &--done {
+    background: #d4edda;
+    color: #198754;
+    cursor: default;
+    opacity: 0.85;
+  }
+}
+
 // ── Empty state ──────────────────────────────────────────
 
 .esc-empty {

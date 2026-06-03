@@ -14,6 +14,37 @@
     margin-bottom: 0;
   }
 
+  // Period toggle
+  .cwo-period-toggle {
+    display: flex;
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background: #fff;
+    flex-shrink: 0;
+  }
+
+  .cwo-period-btn {
+    border: none;
+    background: transparent;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #6c757d;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+    line-height: 1.5;
+
+    &:not(:last-child) { border-right: 1px solid #dee2e6; }
+
+    &.active, &:hover {
+      background: #1d3461;
+      color: #fff;
+      text-decoration: none;
+    }
+  }
+
   // Stat card
   .cwo-stat-card {
     background: white;
