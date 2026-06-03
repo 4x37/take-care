@@ -1,17 +1,17 @@
 <aside class="portal-sidebar">
-  <div class="sidebar-brand">
-    <div class="sidebar-brand-name">Take Care</div>
-    <div class="sidebar-brand-sub">Clinical Portal</div>
+
+  <div class="sidebar-logo-mark">
+    <%= image_tag "Take Care (1).svg", alt: "Take Care", class: "sidebar-logo-img" %>
   </div>
 
   <nav class="sidebar-nav">
-    <%= link_to root_path, class: "sidebar-nav-link #{controller_name == 'dashboard' ? 'active' : ''}" do %>
+    <%= link_to root_path, class: "sidebar-nav-link #{controller_name == 'pages' ? 'active' : ''}" do %>
       <i class="fa fa-th-large"></i>
       <span>Dashboard</span>
     <% end %>
 
     <%= link_to "#", class: "sidebar-nav-link #{controller_name == 'escalations' ? 'active' : ''}" do %>
-      <i class="fa fa-asterisk"></i>
+      <i class="fa fa-exclamation-triangle"></i>
       <span>Escalations</span>
     <% end %>
 
@@ -24,10 +24,24 @@
       <i class="fa fa-history"></i>
       <span>History</span>
     <% end %>
+
+    <%= link_to "#", class: "sidebar-nav-link" do %>
+      <i class="fa fa-cog"></i>
+      <span>Settings</span>
+    <% end %>
+
+    <%= link_to "#", class: "sidebar-nav-link" do %>
+      <i class="fa fa-question-circle"></i>
+      <span>Support</span>
+    <% end %>
   </nav>
 
   <div class="sidebar-footer">
-    <%= link_to "New Record", new_completed_procedure_path, class: "sidebar-new-btn" %>
-    <%= link_to "Log Out", destroy_user_session_path, data: { turbo_method: :delete }, class: "sidebar-logout-btn" %>
+    <div class="sidebar-divider"></div>
+    <%= link_to destroy_user_session_path, data: { turbo_method: :delete }, class: "sidebar-nav-link sidebar-logout-link" do %>
+      <i class="fa fa-sign-out"></i>
+      <span>Logout</span>
+    <% end %>
   </div>
+
 </aside>

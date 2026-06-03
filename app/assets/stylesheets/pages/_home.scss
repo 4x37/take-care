@@ -1,1 +1,408 @@
-// Specific CSS for your home-page
+.dash-page {
+  padding: 2rem 2rem 2rem 2rem;
+  max-width: 1200px;
+}
+
+// ── Header ──────────────────────────────────────────────
+.dash-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.75rem;
+  gap: 1rem;
+}
+
+.dash-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1d3461;
+  margin-bottom: 0.25rem;
+}
+
+.dash-subtitle {
+  color: #6c757d;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.dash-period-toggle {
+  display: flex;
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background: #fff;
+}
+
+.dash-period-btn {
+  border: none;
+  background: transparent;
+  padding: 0.45rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #6c757d;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+
+  &:not(:last-child) {
+    border-right: 1px solid #dee2e6;
+  }
+
+  &.active, &:hover {
+    background: #1d3461;
+    color: #fff;
+  }
+}
+
+// ── Body layout ─────────────────────────────────────────
+.dash-body {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.dash-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.dash-aside {
+  width: 300px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+// ── Card shell ──────────────────────────────────────────
+.dash-card {
+  background: #fff;
+  border: 1px solid #e9ecef;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.dash-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.dash-card-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dash-card-title {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #212529;
+}
+
+.dash-link {
+  font-size: 0.85rem;
+  color: #1d3461;
+  text-decoration: none;
+  font-weight: 500;
+
+  &:hover { text-decoration: underline; }
+}
+
+// ── Escalations ─────────────────────────────────────────
+.dash-escalation-icon {
+  color: #dc3545;
+  font-size: 0.9rem;
+}
+
+.dash-urgent-badge {
+  background: #dc3545;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.25rem;
+  letter-spacing: 0.04em;
+}
+
+.dash-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  thead th {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #6c757d;
+    letter-spacing: 0.05em;
+    padding: 0.65rem 1.25rem;
+    background: #fafafa;
+    border-bottom: 1px solid #e9ecef;
+    text-align: left;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid #f1f3f5;
+
+    &:last-child { border-bottom: none; }
+    &:hover { background: #fafafa; }
+  }
+
+  tbody td {
+    padding: 0.9rem 1.25rem;
+    vertical-align: middle;
+  }
+}
+
+.dash-patient-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #212529;
+}
+
+.dash-patient-id {
+  font-size: 0.8rem;
+  color: #adb5bd;
+  margin-top: 0.1rem;
+}
+
+.dash-proc-badge {
+  display: inline-block;
+  background: #f1f3f5;
+  color: #495057;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.25rem;
+  margin-right: 0.25rem;
+  margin-bottom: 0.2rem;
+  letter-spacing: 0.02em;
+}
+
+.dash-date-cell {
+  font-size: 0.875rem;
+  color: #495057;
+  white-space: nowrap;
+}
+
+.dash-review-btn {
+  display: inline-block;
+  background: #1d3461;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.4rem 0.9rem;
+  border-radius: 0.4rem;
+  text-decoration: none;
+  transition: background 0.15s;
+  white-space: nowrap;
+
+  &:hover {
+    background: #162950;
+    color: #fff;
+    text-decoration: none;
+  }
+}
+
+.dash-empty-state {
+  padding: 2rem;
+  text-align: center;
+  color: #6c757d;
+  font-size: 0.9rem;
+
+  .dash-empty-icon {
+    color: #28a745;
+    font-size: 1.25rem;
+    margin-right: 0.5rem;
+  }
+}
+
+// ── Section header (Recent Calls) ───────────────────────
+.dash-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dash-section-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #212529;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  i { color: #6c757d; font-size: 0.9rem; }
+}
+
+// ── Recent calls grid ───────────────────────────────────
+.dash-recent-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.dash-recent-card {
+  background: #fff;
+  border: 1px solid #e9ecef;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.dash-recent-card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.dash-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #e9ecef;
+  color: #495057;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+
+.dash-recent-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #212529;
+}
+
+.dash-recent-date {
+  font-size: 0.78rem;
+  color: #adb5bd;
+}
+
+.dash-recent-proc {
+  font-size: 0.82rem;
+  color: #1d3461;
+  font-weight: 500;
+}
+
+.dash-recent-quote {
+  font-size: 0.82rem;
+  color: #6c757d;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+// ── Aside: Scheduled Calls ──────────────────────────────
+.dash-calendar-icon {
+  color: #1d3461;
+  font-size: 0.9rem;
+}
+
+.dash-scheduled-list {
+  padding: 0.75rem 0;
+}
+
+.dash-scheduled-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 0.5rem;
+  margin: 0 0.5rem 0.25rem 0.5rem;
+  background: #1d3461;
+  color: #fff;
+}
+
+.dash-scheduled-time {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 42px;
+}
+
+.dash-time-num {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.dash-time-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  opacity: 0.7;
+  letter-spacing: 0.05em;
+}
+
+.dash-scheduled-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.dash-scheduled-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.dash-scheduled-type {
+  font-size: 0.7rem;
+  opacity: 0.75;
+  letter-spacing: 0.04em;
+  margin-top: 0.1rem;
+}
+
+.dash-phone-icon {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.dash-add-schedule {
+  text-align: center;
+  padding: 0.6rem;
+  font-size: 0.82rem;
+  color: #6c757d;
+  border: 1px dashed #dee2e6;
+  border-radius: 0.5rem;
+  margin: 0.5rem 1.25rem 0.5rem 1.25rem;
+  cursor: pointer;
+
+  &:hover { color: #1d3461; border-color: #1d3461; }
+}
+
+// ── Aside: Weekly Efficiency ────────────────────────────
+.dash-efficiency-card {
+  background: #1d3461;
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  color: #fff;
+}
+
+.dash-efficiency-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.dash-efficiency-number {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+
+.dash-efficiency-sub {
+  font-size: 0.82rem;
+  opacity: 0.8;
+  line-height: 1.4;
+  margin: 0;
+}

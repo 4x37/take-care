@@ -1,116 +1,177 @@
-<div class="container py-5">
-  <div class="row justify-content-center">
-    <div class="col-md-10">
+<div class="dash-page">
 
-      <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="mb-0">Dashboard</h2>
-        <%= link_to "View Completed Procedures", completed_procedures_path, class: "btn btn-outline-primary btn-sm" %>
+  <%# Header %>
+  <div class="dash-header">
+    <div class="dash-header-left">
+      <h1 class="dash-title">Clinic Dashboard</h1>
+      <p class="dash-subtitle">
+        Welcome back<% if current_user&.email.present? %>, <strong><%= current_user.email.split('@').first.capitalize %></strong><% end %>.
+        <% if @escalated_calls.any? %>
+          You have <strong><%= @escalated_calls.size %> urgent escalation<%= @escalated_calls.size == 1 ? '' : 's' %></strong> today.
+        <% else %>
+          All patients are doing well today.
+        <% end %>
+      </p>
+    </div>
+    <div class="dash-header-right">
+      <div class="dash-period-toggle">
+        <button class="dash-period-btn active">Today</button>
+        <button class="dash-period-btn">Weekly</button>
+        <button class="dash-period-btn">Monthly</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dash-body">
+
+    <%# ── Left main column ── %>
+    <div class="dash-main">
+
+      <%# Un-actioned Escalations %>
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <div class="dash-card-header-left">
+            <i class="fa fa-exclamation-triangle dash-escalation-icon"></i>
+            <span class="dash-card-title">Un-actioned Escalations</span>
+            <% if @escalated_calls.any? %>
+              <span class="dash-urgent-badge"><%= @escalated_calls.size %> URGENT</span>
+            <% end %>
+          </div>
+          <%= link_to "More Escalation Info →", call_with_outcomes_path, class: "dash-link" %>
+        </div>
+
+        <% if @escalated_calls.any? %>
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>PATIENT</th>
+                <th>PROCEDURE</th>
+                <th>CALL DATE</th>
+                <th>ACTION</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @escalated_calls.each do |call| %>
+                <% procedure = call.completed_procedure %>
+                <% patient   = procedure.patient %>
+                <tr>
+                  <td>
+                    <div class="dash-patient-name"><%= patient.first_name %> <%= patient.last_name %></div>
+                    <div class="dash-patient-id">ID: #<%= patient.id %></div>
+                  </td>
+                  <td>
+                    <% if procedure.procedure_name.present? %>
+                      <span class="dash-proc-badge"><%= procedure.procedure_name.upcase %></span>
+                    <% end %>
+                    <% if procedure.procedure_code.present? %>
+                      <span class="dash-proc-badge"><%= procedure.procedure_code.upcase %></span>
+                    <% end %>
+                  </td>
+                  <td class="dash-date-cell">
+                    <%= call.created_at.strftime("%b %-d,") %>
+                    <%= call.created_at.strftime("%I:%M %p") %>
+                  </td>
+                  <td>
+                    <%= link_to "Review Case", patient_path(patient), class: "dash-review-btn" %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        <% else %>
+          <div class="dash-empty-state">
+            <i class="fa fa-check-circle dash-empty-icon"></i>
+            No escalations — all patients are doing well.
+          </div>
+        <% end %>
       </div>
 
-      <%# Escalation Summary Card %>
-      <div class="card shadow-sm mb-4">
-        <div class="card-header d-flex justify-content-between align-items-center">
-          <h5 class="mb-0 text-danger">
-            <i class="bi bi-exclamation-triangle-fill me-2"></i>Escalations
-            <span class="badge bg-danger ms-2"><%= @escalated_calls.size %></span>
-          </h5>
+      <%# Recent Calls Made %>
+      <div class="dash-section-header">
+        <div class="dash-section-title">
+          <i class="fa fa-history"></i>
+          Recent Calls Made
         </div>
-        <div class="card-body p-0">
-          <% if @escalated_calls.any? %>
-            <div class="table-responsive">
-              <table class="table table-hover mb-0">
-                <thead class="table-light">
-                  <tr>
-                    <th>Patient</th>
-                    <th>Procedure</th>
-                    <th>Proc. Date</th>
-                    <th>Pain</th>
-                    <th>Flags</th>
-                    <th>Escalation Reason</th>
-                    <th>Call Date</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <% @escalated_calls.each do |call| %>
-                    <% procedure = call.completed_procedure %>
-                    <% patient   = procedure.patient %>
-                    <tr>
-                      <td class="fw-semibold"><%= "#{patient.first_name} #{patient.last_name}" %></td>
-                      <td>
-                        <% if procedure.procedure_code.present? %>
-                          <span class="text-muted me-1"><%= procedure.procedure_code %></span>
-                        <% end %>
-                        <%= procedure.procedure_name %>
-                      </td>
-                      <td><%= procedure.procedure_date&.strftime("%-d %b %Y") %></td>
-                      <td>
-                        <% if call.pain_score.present? %>
-                          <span class="fw-semibold <%= call.pain_score >= 7 ? 'text-danger' : 'text-body' %>">
-                            <%= call.pain_score %>/10
-                          </span>
-                        <% else %>
-                          <span class="text-muted">—</span>
-                        <% end %>
-                      </td>
-                      <td>
-                        <% if call.bleeding %>
-                          <span class="badge bg-danger me-1">Bleeding</span>
-                        <% end %>
-                        <% if call.swelling %>
-                          <span class="badge bg-warning text-dark me-1">Swelling</span>
-                        <% end %>
-                        <% if call.medication_compliant == false %>
-                          <span class="badge bg-warning text-dark me-1">Non-compliant</span>
-                        <% end %>
-                        <% if call.instructions_understood == false %>
-                          <span class="badge bg-secondary me-1">Unclear instructions</span>
-                        <% end %>
-                      </td>
-                      <td>
-                        <% if call.escalation_reason.present? %>
-                          <span title="<%= call.escalation_reason %>">
-                            <%= truncate(call.escalation_reason, length: 60) %>
-                          </span>
-                        <% else %>
-                          <span class="text-muted">—</span>
-                        <% end %>
-                      </td>
-                      <td class="text-muted"><%= call.created_at.strftime("%-d %b %Y") %></td>
-                    </tr>
-                  <% end %>
-                </tbody>
-              </table>
-            </div>
-          <% else %>
-            <div class="text-center py-4 text-success">
-              <i class="bi bi-check-circle-fill fs-4 me-2"></i>
-              <span>No escalations — all patients are doing well.</span>
+        <%= link_to "Full Call List →", call_with_outcomes_path, class: "dash-link" %>
+      </div>
+
+      <% if @recent_calls.any? %>
+        <div class="dash-recent-grid">
+          <% @recent_calls.each do |call| %>
+            <% procedure = call.completed_procedure %>
+            <% patient   = procedure.patient %>
+            <div class="dash-recent-card">
+              <div class="dash-recent-card-top">
+                <div class="dash-avatar">
+                  <%= "#{patient.first_name&.first}#{patient.last_name&.first}" %>
+                </div>
+                <div>
+                  <div class="dash-recent-name"><%= patient.first_name %> <%= patient.last_name %></div>
+                  <div class="dash-recent-date"><%= call.created_at.strftime("%b %-d, %I:%M %p") %></div>
+                </div>
+              </div>
+              <div class="dash-recent-proc">
+                Procedure: <%= procedure.procedure_name.presence || procedure.procedure_code || "—" %>
+              </div>
+              <% note = call.ai_summary.presence || call.escalation_reason.presence %>
+              <% if note %>
+                <div class="dash-recent-quote">"<%= truncate(note, length: 90) %>"</div>
+              <% end %>
             </div>
           <% end %>
         </div>
+      <% else %>
+        <div class="dash-empty-state">No recent calls to display.</div>
+      <% end %>
+
+    </div>
+
+    <%# ── Right aside panel ── %>
+    <div class="dash-aside">
+
+      <%# PLACEHOLDER: Scheduled Calls — needs real pipeline data wired in %>
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <div class="dash-card-header-left">
+            <i class="fa fa-calendar dash-calendar-icon"></i>
+            <span class="dash-card-title">Scheduled Calls</span>
+          </div>
+        </div>
+        <div class="dash-scheduled-list">
+          <div class="dash-scheduled-item">
+            <div class="dash-scheduled-time">
+              <span class="dash-time-num">14:00</span>
+              <span class="dash-time-label">TODAY</span>
+            </div>
+            <div class="dash-scheduled-info">
+              <div class="dash-scheduled-name">Luke Sanderson</div>
+              <div class="dash-scheduled-type">CONSULTATION</div>
+            </div>
+            <i class="fa fa-phone dash-phone-icon"></i>
+          </div>
+          <div class="dash-scheduled-item">
+            <div class="dash-scheduled-time">
+              <span class="dash-time-num">15:30</span>
+              <span class="dash-time-label">TODAY</span>
+            </div>
+            <div class="dash-scheduled-info">
+              <div class="dash-scheduled-name">Steven Crain</div>
+              <div class="dash-scheduled-type">ROUTINE FOLLOW-UP</div>
+            </div>
+            <i class="fa fa-phone dash-phone-icon"></i>
+          </div>
+          <div class="dash-add-schedule">+ Add New Schedule</div>
+        </div>
       </div>
 
-      <%# CSV Import Card %>
-      <div class="card shadow-sm">
-        <div class="card-header">
-          <h5 class="mb-0">Import Completed Procedures</h5>
-        </div>
-        <div class="card-body">
-          <p class="text-muted mb-3">
-            Upload a CSV file with the following columns:
-            <code>patient_name, patient_phone, procedure_code, procedure_name, procedure_date, language</code>
-          </p>
-
-          <%= form_with url: bulk_import_completed_procedures_path, multipart: true do |f| %>
-            <div class="mb-3">
-              <%= f.label :file, "Select CSV file", class: "form-label fw-semibold" %>
-              <%= f.file_field :file, accept: ".csv", class: "form-control" %>
-            </div>
-            <%= f.submit "Upload CSV", class: "btn btn-primary" %>
-          <% end %>
-        </div>
+      <%# PLACEHOLDER: Weekly Efficiency — needs real resolved-rate stats %>
+      <div class="dash-efficiency-card">
+        <div class="dash-efficiency-label">WEEKLY EFFICIENCY</div>
+        <div class="dash-efficiency-number">87% Resolved</div>
+        <p class="dash-efficiency-sub">You're 5% ahead of last month's follow-up targets.</p>
       </div>
 
     </div>
+
   </div>
 </div>
