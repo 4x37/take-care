@@ -73,6 +73,8 @@
 
   // Table
   .cwo-table {
+    width: 100%;
+    border-collapse: collapse;
     .cwo-thead th {
       font-size: 0.75rem;
       font-weight: 600;
@@ -126,12 +128,113 @@
   // Actions column
   .cwo-actions {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
     align-items: center;
+    white-space: nowrap;
   }
 }
 
+// ── Header buttons ───────────────────────────────────────
+.cwo-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #1d3461;
+  background: transparent;
+  border: 1.5px solid #dee2e6;
+  border-radius: 0.4rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+
+  &:hover {
+    border-color: #1d3461;
+    color: #1d3461;
+    text-decoration: none;
+  }
+}
+
+.cwo-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+  background: #1d3461;
+  border: 1.5px solid #1d3461;
+  border-radius: 0.4rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &:hover {
+    background: #162950;
+    color: #fff;
+    text-decoration: none;
+  }
+}
+
+// ── Status badges ────────────────────────────────────────
+.cwo-badge {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border-radius: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.cwo-badge-scheduled  { background: #1d3461; color: #fff; }
+.cwo-badge-fine       { background: #d1fae5; color: #065f46; }
+.cwo-badge-followup   { background: #fef3c7; color: #92400e; }
+.cwo-badge-urgent     { background: #fee2e2; color: #991b1b; }
+
+// ── Action buttons ───────────────────────────────────────
+.cwo-action-btn {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  border-radius: 0.35rem;
+  border: 1px solid #dee2e6;
+  color: #495057;
+  background: transparent;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+
+  &:hover {
+    background: #f1f3f5;
+    color: #1d3461;
+    border-color: #1d3461;
+    text-decoration: none;
+  }
+}
+
+.cwo-action-btn-danger {
+  border-color: #fecaca;
+  color: #dc3545;
+
+  &:hover {
+    background: #fee2e2;
+    color: #991b1b;
+    border-color: #fca5a5;
+    text-decoration: none;
+  }
+}
+
+// ── Overdue row ──────────────────────────────────────────
+.cwo-row-overdue {
+  border-left: 3px solid #dc3545;
+  background-color: #fff8f8;
+}
 .btn-follow-up {
   font-weight: 600;
   font-size: 0.9rem;
