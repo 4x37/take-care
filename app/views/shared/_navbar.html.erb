@@ -10,7 +10,7 @@
       <span>Dashboard</span>
     <% end %>
 
-    <%= link_to "#", class: "sidebar-nav-link #{controller_name == 'escalations' ? 'active' : ''}" do %>
+    <%= link_to call_with_outcomes_path(status: 'escalated'), class: "sidebar-nav-link #{params[:status] == 'escalated' ? 'active' : ''}" do %>
       <i class="fa fa-exclamation-triangle"></i>
       <span>Escalations</span>
     <% end %>
