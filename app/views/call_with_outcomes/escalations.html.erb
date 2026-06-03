@@ -1,0 +1,205 @@
+<div class="esc-page">
+
+  <%# ── Header ── %>
+  <div class="esc-header">
+    <div>
+      <h1 class="esc-title">Escalation Details</h1>
+      <p class="esc-subtitle">
+        <% if @escalations.any? %>
+          <span class="esc-count-badge"><%= @escalations.size %> URGENT</span>
+          Active escalations requiring practitioner review.
+        <% else %>
+          No active escalations — all patients are doing well.
+        <% end %>
+      </p>
+    </div>
+    <%= link_to call_with_outcomes_path, class: "esc-header-link" do %>
+      <i class="fa fa-phone"></i> View Full Pipeline
+    <% end %>
+  </div>
+
+  <%# ── Escalation cards ── %>
+  <% if @escalations.any? %>
+    <div class="esc-list">
+      <% @escalations.each_with_index do |call, i| %>
+        <% procedure = call.completed_procedure %>
+        <% patient   = procedure.patient %>
+
+        <div class="esc-card">
+
+          <%# Card top bar %>
+          <div class="esc-card-topbar">
+            <div class="esc-card-topbar-left">
+              <span class="esc-urgent-pill">
+                <i class="fa fa-exclamation-triangle"></i> URGENT ESCALATION
+              </span>
+              <span class="esc-generated">
+                <%= time_ago_in_words(call.created_at) %> ago
+              </span>
+            </div>
+            <div class="esc-card-topbar-right">
+              <span class="esc-alert-id">Alert #AL-<%= 4800 + call.id %></span>
+            </div>
+          </div>
+
+          <%# Card body: two columns %>
+          <div class="esc-card-body">
+
+            <%# Left — patient info %>
+            <div class="esc-patient-col">
+              <div class="esc-patient-header">
+                <div class="esc-avatar">
+                  <%= "#{patient.first_name&.first}#{patient.last_name&.first}" %>
+                </div>
+                <div>
+                  <div class="esc-patient-name">
+                    <%= patient.first_name %> <%= patient.last_name %>
+                  </div>
+                  <div class="esc-patient-phone">
+                    <i class="fa fa-phone"></i> <%= patient.phone_number %>
+                  </div>
+                </div>
+              </div>
+
+              <div class="esc-info-grid">
+                <div class="esc-info-item">
+                  <span class="esc-info-label">DATE OF BIRTH</span>
+                  <span class="esc-info-value">
+                    <%= patient.date_of_birth&.strftime("%b %-d, %Y") || "—" %>
+                  </span>
+                </div>
+                <div class="esc-info-item">
+                  <span class="esc-info-label">PROCEDURE</span>
+                  <span class="esc-info-value">
+                    <%= procedure.procedure_name.presence || procedure.procedure_code || "—" %>
+                  </span>
+                </div>
+                <div class="esc-info-item">
+                  <span class="esc-info-label">PROCEDURE DATE</span>
+                  <span class="esc-info-value">
+                    <%= procedure.procedure_date&.strftime("%b %-d, %Y") || "—" %>
+                  </span>
+                </div>
+                <% if procedure.procedure_date.present? %>
+                  <div class="esc-info-item">
+                    <span class="esc-info-label">POST-OP DAY</span>
+                    <span class="esc-info-value esc-postop-day">
+                      Day <%= (Date.today - procedure.procedure_date).to_i %>
+                    </span>
+                  </div>
+                <% end %>
+              </div>
+
+              <%= link_to "Review Patient Profile", patient_path(patient), class: "esc-review-btn" %>
+            </div>
+
+            <%# Right — clinical metrics %>
+            <div class="esc-metrics-col">
+              <div class="esc-metrics-title">Patient Metrics</div>
+
+              <div class="esc-metrics-grid">
+                <div class="esc-metric-box esc-metric-pain">
+                  <div class="esc-metric-main">
+                    <span class="esc-metric-big"><%= call.pain_score || "—" %></span>
+                    <% if call.pain_score %>
+                      <span class="esc-metric-unit">/10</span>
+                    <% end %>
+                  </div>
+                  <div class="esc-metric-label">Pain Score</div>
+                </div>
+
+                <div class="esc-metric-box">
+                  <div class="esc-metric-main">
+                    <% if call.bleeding.nil? %>
+                      <span class="esc-badge esc-badge-neutral">—</span>
+                    <% elsif call.bleeding? %>
+                      <span class="esc-badge esc-badge-danger">Yes</span>
+                    <% else %>
+                      <span class="esc-badge esc-badge-ok">No</span>
+                    <% end %>
+                  </div>
+                  <div class="esc-metric-label">Bleeding</div>
+                </div>
+
+                <div class="esc-metric-box">
+                  <div class="esc-metric-main">
+                    <% if call.swelling.nil? %>
+                      <span class="esc-badge esc-badge-neutral">—</span>
+                    <% elsif call.swelling? %>
+                      <span class="esc-badge esc-badge-warning">Yes</span>
+                    <% else %>
+                      <span class="esc-badge esc-badge-ok">No</span>
+                    <% end %>
+                  </div>
+                  <div class="esc-metric-label">Swelling</div>
+                </div>
+
+                <div class="esc-metric-box">
+                  <div class="esc-metric-main">
+                    <% if call.medication_compliant.nil? %>
+                      <span class="esc-badge esc-badge-neutral">—</span>
+                    <% elsif call.medication_compliant? %>
+                      <span class="esc-badge esc-badge-ok">Yes</span>
+                    <% else %>
+                      <span class="esc-badge esc-badge-danger">No</span>
+                    <% end %>
+                  </div>
+                  <div class="esc-metric-label">Meds Compliant</div>
+                </div>
+
+                <div class="esc-metric-box">
+                  <div class="esc-metric-main">
+                    <% if call.instructions_understood.nil? %>
+                      <span class="esc-badge esc-badge-neutral">—</span>
+                    <% elsif call.instructions_understood? %>
+                      <span class="esc-badge esc-badge-ok">Yes</span>
+                    <% else %>
+                      <span class="esc-badge esc-badge-danger">No</span>
+                    <% end %>
+                  </div>
+                  <div class="esc-metric-label">Instructions Understood</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <%# AI summary + escalation reason %>
+          <% if call.ai_summary.present? || call.escalation_reason.present? %>
+            <div class="esc-summary-section">
+              <% if call.escalation_reason.present? %>
+                <div class="esc-reason-block">
+                  <div class="esc-reason-label">
+                    <i class="fa fa-exclamation-circle"></i> PRIMARY REASON
+                  </div>
+                  <p class="esc-reason-text"><%= call.escalation_reason %></p>
+                </div>
+              <% end %>
+              <% if call.ai_summary.present? %>
+                <div class="esc-ai-block">
+                  <div class="esc-ai-label">
+                    <i class="fa fa-commenting-o"></i> AI CALL SUMMARY
+                    <% if call.duration_seconds.present? %>
+                      <span class="esc-ai-duration">
+                        Duration: <%= call.duration_seconds / 60 %>m <%= call.duration_seconds % 60 %>s
+                      </span>
+                    <% end %>
+                  </div>
+                  <p class="esc-ai-text"><%= call.ai_summary %></p>
+                </div>
+              <% end %>
+            </div>
+          <% end %>
+
+        </div>
+      <% end %>
+    </div>
+
+  <% else %>
+    <div class="esc-empty">
+      <i class="fa fa-check-circle esc-empty-icon"></i>
+      <p>No escalations — all patients are doing well.</p>
+    </div>
+  <% end %>
+
+</div>
