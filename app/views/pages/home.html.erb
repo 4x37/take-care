@@ -1,12 +1,96 @@
 <div class="container py-5">
   <div class="row justify-content-center">
-    <div class="col-md-8">
+    <div class="col-md-10">
 
       <div class="d-flex justify-content-between align-items-center mb-4">
-    <h2 class="mb-0">Dashboard</h2>
-    <%= link_to "View Completed Procedures", completed_procedures_path, class: "btn btn-outline-primary btn-sm" %>
-  </div>
+        <h2 class="mb-0">Dashboard</h2>
+        <%= link_to "View Completed Procedures", completed_procedures_path, class: "btn btn-outline-primary btn-sm" %>
+      </div>
 
+      <%# Escalation Summary Card %>
+      <div class="card shadow-sm mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h5 class="mb-0 text-danger">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>Escalations
+            <span class="badge bg-danger ms-2"><%= @escalated_calls.size %></span>
+          </h5>
+        </div>
+        <div class="card-body p-0">
+          <% if @escalated_calls.any? %>
+            <div class="table-responsive">
+              <table class="table table-hover mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Patient</th>
+                    <th>Procedure</th>
+                    <th>Proc. Date</th>
+                    <th>Pain</th>
+                    <th>Flags</th>
+                    <th>Escalation Reason</th>
+                    <th>Call Date</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% @escalated_calls.each do |call| %>
+                    <% procedure = call.completed_procedure %>
+                    <% patient   = procedure.patient %>
+                    <tr>
+                      <td class="fw-semibold"><%= "#{patient.first_name} #{patient.last_name}" %></td>
+                      <td>
+                        <% if procedure.procedure_code.present? %>
+                          <span class="text-muted me-1"><%= procedure.procedure_code %></span>
+                        <% end %>
+                        <%= procedure.procedure_name %>
+                      </td>
+                      <td><%= procedure.procedure_date&.strftime("%-d %b %Y") %></td>
+                      <td>
+                        <% if call.pain_score.present? %>
+                          <span class="fw-semibold <%= call.pain_score >= 7 ? 'text-danger' : 'text-body' %>">
+                            <%= call.pain_score %>/10
+                          </span>
+                        <% else %>
+                          <span class="text-muted">—</span>
+                        <% end %>
+                      </td>
+                      <td>
+                        <% if call.bleeding %>
+                          <span class="badge bg-danger me-1">Bleeding</span>
+                        <% end %>
+                        <% if call.swelling %>
+                          <span class="badge bg-warning text-dark me-1">Swelling</span>
+                        <% end %>
+                        <% if call.medication_compliant == false %>
+                          <span class="badge bg-warning text-dark me-1">Non-compliant</span>
+                        <% end %>
+                        <% if call.instructions_understood == false %>
+                          <span class="badge bg-secondary me-1">Unclear instructions</span>
+                        <% end %>
+                      </td>
+                      <td>
+                        <% if call.escalation_reason.present? %>
+                          <span title="<%= call.escalation_reason %>">
+                            <%= truncate(call.escalation_reason, length: 60) %>
+                          </span>
+                        <% else %>
+                          <span class="text-muted">—</span>
+                        <% end %>
+                      </td>
+                      <td class="text-muted"><%= call.created_at.strftime("%-d %b %Y") %></td>
+                    </tr>
+                  <% end %>
+                </tbody>
+              </table>
+            </div>
+          <% else %>
+            <div class="text-center py-4 text-success">
+              <i class="bi bi-check-circle-fill fs-4 me-2"></i>
+              <span>No escalations — all patients are doing well.</span>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <%# CSV Import Card %>
       <div class="card shadow-sm">
         <div class="card-header">
           <h5 class="mb-0">Import Completed Procedures</h5>
