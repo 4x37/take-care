@@ -50,74 +50,130 @@
     </div>
 
     <table class="table cwo-table mb-0">
-      <thead class="cwo-thead">
-        <tr>
-          <th>#</th>
-          <th>Patient</th>
-          <th>Procedure</th>
-          <th>Time</th>
-          <th>Status</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        <% if @procedures.empty? %>
+        <thead class="cwo-thead">
           <tr>
-            <td colspan="6" class="text-center text-muted py-4">No procedures scheduled for today.</td>
+            <th>Date</th>
+            <th>Patient</th>
+            <th>Phone</th>
+            <th>Procedure</th>
+            <th>Pain</th>
+            <th>Bleed</th>
+            <th>Swell</th>
+            <th>Instr.</th>
+            <th>Meds</th>
+            <th>Status</th>
+            <th>Actions</th>
           </tr>
-        <% else %>
-          <% @procedures.each do |procedure| %>
-            <% latest_call = procedure.call_with_outcomes.max_by(&:created_at) %>
-            <% call_status = latest_call&.status.to_i %>
-            <tr class="cwo-row">
-              <td class="text-muted small">#<%= procedure.patient.id %></td>
-              <td>
-                <div class="fw-semibold"><%= "#{procedure.patient.first_name} #{procedure.patient.last_name}" %></div>
-                <div class="text-muted small"><%= procedure.language&.capitalize %></div>
-              </td>
-              <td>
-                <span class="cwo-procedure-badge"><%= procedure.procedure_code %></span>
-                <small class="text-muted ms-1"><%= procedure.procedure_name %></small>
-              </td>
-              <td>
-                <div><%= procedure.created_at.strftime("%H:%M") %></div>
-                <div class="text-muted small"><%= procedure.procedure_date&.strftime("%d %b %Y") %></div>
-              </td>
-              <td>
-                <% if call_status == 0 %>
-                  <span class="badge bg-primary">Call Scheduled</span>
-                <% elsif call_status == 1 %>
-                  <span class="badge bg-success">Fine</span>
-                <% elsif call_status == 2 %>
-                  <span class="badge bg-warning text-dark">Follow Up Needed</span>
-                <% elsif call_status == 3 %>
-                  <span class="badge bg-danger">Urgent Follow Up Needed</span>
-                <% end %>
-              </td>
-              <td class="cwo-actions">
-                <%= link_to "View Profile", patient_path(procedure.patient),
-                    class: "btn btn-sm btn-outline-secondary" %>
-                <% if call_status == 1 %>
-                  <%= link_to "Live Monitor", "#", class: "btn btn-sm btn-outline-primary" %>
-                <% elsif call_status == 3 %>
-                  <%= link_to "Re-assign", "#", class: "btn btn-sm btn-outline-secondary" %>
-                <% else %>
-                  <%= link_to "Reschedule", "#", class: "btn btn-sm btn-outline-secondary" %>
-                <% end %>
-                <%= link_to "Delete",
-                    completed_procedure_path(procedure),
-                    data: {
-                      turbo_method: :delete,
-                      turbo_confirm: "Remove #{procedure.patient.first_name} #{procedure.patient.last_name} from today's pipeline?"
-                    },
-                    class: "btn btn-sm btn-outline-danger" %>
-              </td>
+        </thead>
+        <tbody>
+          <% if @procedures.empty? %>
+            <tr>
+              <td colspan="11" class="text-center text-muted py-4">No procedures scheduled for today.</td>
             </tr>
+          <% else %>
+            <% @procedures.each do |procedure| %>
+              <% latest_call = procedure.call_with_outcomes.max_by(&:created_at) %>
+              <% call_status = latest_call&.status %>
+              <tr class="cwo-row">
+                <td class="text-muted small"><%= procedure.procedure_date&.strftime("%d %b %Y") %></td>
+                <td>
+                  <div class="fw-semibold"><%= "#{procedure.patient.first_name} #{procedure.patient.last_name}" %></div>
+                  <div class="text-muted small"><%= procedure.language&.capitalize %></div>
+                </td>
+                <td class="text-muted small"><%= procedure.patient_phone_number %></td>
+                <td>
+                  <span class="cwo-procedure-badge"><%= procedure.procedure_code %></span>
+                  <small class="text-muted ms-1"><%= procedure.procedure_name %></small>
+                </td>
+                <td>
+                  <% if call_status == "call_scheduled" || latest_call&.pain_score.nil? %>
+                    <span class="text-muted small">—</span>
+                  <% else %>
+                    <% score = latest_call.pain_score %>
+                    <span class="badge <%= score >= 7 ? 'bg-danger' : score >= 4 ? 'bg-warning text-dark' : 'bg-success' %>">
+                      <%= score %>/10
+                    </span>
+                  <% end %>
+                </td>
+                <td>
+                  <% if call_status == "call_scheduled" || latest_call&.bleeding.nil? %>
+                    <span class="text-muted small">—</span>
+                  <% else %>
+                    <span class="badge <%= latest_call.bleeding? ? 'bg-danger' : 'bg-success' %>">
+                      <%= latest_call.bleeding? ? 'Yes' : 'No' %>
+                    </span>
+                  <% end %>
+                </td>
+                <td>
+                  <% if call_status == "call_scheduled" || latest_call&.swelling.nil? %>
+                    <span class="text-muted small">—</span>
+                  <% else %>
+                    <span class="badge <%= latest_call.swelling? ? 'bg-warning text-dark' : 'bg-success' %>">
+                      <%= latest_call.swelling? ? 'Yes' : 'No' %>
+                    </span>
+                  <% end %>
+                </td>
+                <td>
+                  <% if call_status == "call_scheduled" || latest_call&.instructions_understood.nil? %>
+                    <span class="text-muted small">—</span>
+                  <% else %>
+                    <span class="badge <%= latest_call.instructions_understood? ? 'bg-success' : 'bg-danger' %>">
+                      <%= latest_call.instructions_understood? ? 'Yes' : 'No' %>
+                    </span>
+                  <% end %>
+                </td>
+                <td>
+                  <% if call_status == "call_scheduled" || latest_call&.medication_compliant.nil? %>
+                    <span class="text-muted small">—</span>
+                  <% else %>
+                    <span class="badge <%= latest_call.medication_compliant? ? 'bg-success' : 'bg-danger' %>">
+                      <%= latest_call.medication_compliant? ? 'Yes' : 'No' %>
+                    </span>
+                  <% end %>
+                </td>
+                <td>
+                  <% if call_status == "call_scheduled" %>
+                    <span class="badge rounded-pill bg-primary px-3 py-2">Call Scheduled</span>
+                  <% elsif call_status == "no_answer" %>
+                    <span class="badge rounded-pill bg-secondary px-3 py-2">No Answer</span>
+                  <% elsif call_status == "patient_fine" %>
+                    <span class="badge rounded-pill bg-success px-3 py-2">Patient Fine</span>
+                  <% elsif call_status == "escalated" %>
+                    <span class="badge rounded-pill bg-danger px-3 py-2">Escalated</span>
+                  <% else %>
+                    <span class="badge rounded-pill bg-light text-dark px-3 py-2">—</span>
+                  <% end %>
+                </td>
+                <td class="cwo-actions">
+                  <%= link_to "View Profile", patient_path(procedure.patient),
+                      class: "btn btn-sm btn-outline-secondary" %>
+                  <% if call_status == "escalated" %>
+                    <%= link_to "Re-assign", "#", class: "btn btn-sm btn-outline-secondary" %>
+                  <% else %>
+                    <%= link_to "Reschedule", "#", class: "btn btn-sm btn-outline-secondary" %>
+                  <% end %>
+                  <%= link_to "Delete",
+                      completed_procedure_path(procedure),
+                      data: {
+                        turbo_method: :delete,
+                        turbo_confirm: "Remove #{procedure.patient.first_name} #{procedure.patient.last_name} from today's pipeline?"
+                      },
+                      class: "btn btn-sm btn-outline-danger" %>
+                  <% if call_status == "escalated" %>
+                    <% already_followed_up = latest_call.follow_ups.any?(&:followed_up?) %>
+                    <%= button_to already_followed_up ? "Followed Up ✓" : "Followed Up",
+                        call_with_outcome_follow_up_index_path(call_with_outcome_id: latest_call.id),
+                        method: :post,
+                        disabled: already_followed_up,
+                        class: "btn btn-follow-up w-100 mt-2 #{already_followed_up ? 'btn-follow-up--done' : 'btn-follow-up--pending'}" %>
+                  <% end %>
+                </td>
+              </tr>
+            <% end %>
           <% end %>
-        <% end %>
-      </tbody>
-    </table>
-  </div>
+        </tbody>
+      </table>
+    </div>
 
 </div>
 
@@ -194,8 +250,8 @@
           <div class="mb-3">
             <%= f.label :status, "Status", class: "form-label" %>
             <%= f.select :status,
-                [["All Statuses", ""], ["Scheduled", "scheduled"],
-                 ["In Progress", "in_progress"], ["Rescheduled", "rescheduled"]],
+                [["All Statuses", ""], ["Call Scheduled", "call_scheduled"],
+                 ["No Answer", "no_answer"], ["Patient Fine", "patient_fine"], ["Escalated", "escalated"]],
                 { selected: params[:status] },
                 class: "form-select" %>
           </div>
