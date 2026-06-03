@@ -1,9 +1,9 @@
 class CallWithOutcomesController < ApplicationController
   def index
-    if params[:status] == "escalated"
-      @escalations = escalated_calls
-      render :escalations and return
-    end
+    # if params[:status] == "escalated"
+    #   @escalations = escalated_calls
+    #   render :escalations and return
+    # end
 
     @procedures = pipeline_procedures
     @procedures = @procedures.where(language: params[:language]) if params[:language].present?
@@ -11,7 +11,9 @@ class CallWithOutcomesController < ApplicationController
     @total_count = @procedures.count
     @new_procedure = CompletedProcedure.new
   end
-
+ def escalations
+  @escalations = escalated_calls
+ end
   def show
   end
 
