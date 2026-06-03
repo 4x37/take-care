@@ -22,29 +22,52 @@ class CompletedProceduresController < ApplicationController
   def index
     @completed_procedures = CompletedProcedure
       .includes(:patient)
+      .left_joins(:call_with_outcomes)
+      .where(call_with_outcomes: { id: nil })
       .where(practice: current_practice)
       .order(procedure_date: :desc)
+  end
+
+  def confirm_all
+    unconfirmed = CompletedProcedure
+      .where(practice: current_practice)
+      .left_joins(:call_with_outcomes)
+      .where(call_with_outcomes: { id: nil })
+
+    count = 0
+    unconfirmed.each do |procedure|
+      CallWithOutcome.create(
+        completed_procedure: procedure,
+        status: 0,
+        language: procedure.language,
+        attempt_number: 0
+      )
+      count += 1
+    end
+
+    redirect_to completed_procedures_path,
+                notice: "#{count} procedure(s) confirmed and added to the call pipeline."
   end
 
   def bulk_import
     file = params[:file]
 
     if file.blank?
-      redirect_to root_path, alert: "Please select a CSV file before uploading."
+      redirect_to completed_procedures_path, alert: "Please select a CSV file before uploading."
       return
     end
 
     unless file.content_type == "text/csv" || file.original_filename.ends_with?(".csv")
-      redirect_to root_path, alert: "File must be a CSV."
+      redirect_to completed_procedures_path, alert: "File must be a CSV."
       return
     end
 
     results = CompletedProcedure.import_from_csv(file, current_practice)
 
     if results[:errors].zero?
-      redirect_to root_path, notice: "Successfully imported #{results[:success]} procedure(s)."
+      redirect_to completed_procedures_path, notice: "Successfully imported #{results[:success]} procedure(s)."
     else
-      redirect_to root_path, alert: "Imported #{results[:success]} procedure(s) with #{results[:errors]} error(s). Check that all rows have valid data."
+      redirect_to completed_procedures_path, alert: "Imported #{results[:success]} procedure(s) with #{results[:errors]} error(s). Check that all rows have valid data."
     end
   end
   

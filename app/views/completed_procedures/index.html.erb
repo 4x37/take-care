@@ -2,7 +2,17 @@
 
   <div class="d-flex justify-content-between align-items-center mb-4">
     <h2 class="mb-0">Completed Procedures</h2>
-    <%= link_to "Back to Dashboard", root_path, class: "btn btn-outline-secondary btn-sm" %>
+    <div class="d-flex gap-2">
+      <%= link_to "Upload CSV", "#", class: "btn btn-primary btn-sm",
+            data: { bs_toggle: "modal", bs_target: "#uploadCsvModal" } %>
+      <%= button_to "Confirm All",
+            confirm_all_completed_procedures_path,
+            method: :post,
+            class: "btn btn-success btn-sm",
+            data: { turbo_confirm: "Add all unconfirmed procedures to the call pipeline?" } %>
+      <%= link_to "Call Pipeline", call_with_outcomes_path, class: "btn btn-outline-primary btn-sm" %>
+      <%= link_to "Back to Dashboard", root_path, class: "btn btn-outline-secondary btn-sm" %>
+    </div>
   </div>
 
   <div class="card shadow-sm">
@@ -37,9 +47,37 @@
           </table>
         </div>
       <% else %>
-        <p class="text-muted p-4 mb-0">No procedures imported yet. <%= link_to "Upload a CSV", root_path %> to get started.</p>
+        <p class="text-muted p-4 mb-0">Add CSV to schedule your follow ups :)</p>
       <% end %>
     </div>
   </div>
 
+</div>
+
+<%# Upload CSV modal %>
+<div class="modal fade" id="uploadCsvModal" tabindex="-1" aria-labelledby="uploadCsvModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="uploadCsvModalLabel">Upload CSV</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p class="text-muted small mb-3">
+          Expected columns:
+          <code>patient_id, first_name, last_name, date_of_birth, mobile, procedure_code, language, procedure_date</code>
+        </p>
+        <%= form_with url: bulk_import_completed_procedures_path, multipart: true do |f| %>
+          <div class="mb-3">
+            <%= f.label :file, "Select CSV file", class: "form-label fw-semibold" %>
+            <%= f.file_field :file, accept: ".csv", class: "form-control" %>
+          </div>
+          <div class="d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <%= f.submit "Upload", class: "btn btn-primary" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
 </div>
