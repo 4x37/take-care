@@ -32,7 +32,7 @@
           <div class="portal-header-center">
             <nav class="portal-top-nav">
               <%= link_to "Dashboard", root_path, class: "portal-top-nav-link #{controller_name == 'pages' ? 'active' : ''}" %>
-              <%= link_to "Escalations", call_with_outcomes_path(status: 'escalated'), class: "portal-top-nav-link #{params[:status] == 'escalated' ? 'active' : ''}" %>
+              <%= link_to "Escalations", escalations_call_with_outcomes_path, class: "portal-top-nav-link #{params[:status] == 'escalated' ? 'active' : ''}" %>
               <%= link_to "Pipeline", call_with_outcomes_path, class: "portal-top-nav-link #{controller_name == 'call_with_outcomes' ? 'active' : ''}" %>
               <%= link_to "History", "#", class: "portal-top-nav-link #{controller_name == 'history' ? 'active' : ''}" %>
             </nav>

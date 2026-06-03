@@ -21,6 +21,9 @@ Rails.application.routes.draw do
 
     resources :call_with_outcomes, only: [:index, :show] do
       resources :follow_up, only: [:new, :create], controller: 'follow_ups'
+        collection do
+          get :escalations
+        end
     end
 
     resources :follow_up, only: [:index, :show, :update], controller: 'follow_ups'
