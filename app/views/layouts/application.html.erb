@@ -39,9 +39,9 @@
             <%= link_to new_completed_procedure_path, class: "portal-header-btn-outline" do %>
               <i class="fa fa-plus"></i> Add Patient
             <% end %>
-            <%= link_to root_path, class: "portal-header-btn-primary" do %>
+            <button class="portal-header-btn-primary" data-bs-toggle="modal" data-bs-target="#uploadCsvModal">
               <i class="fa fa-upload"></i> Upload CSV
-            <% end %>
+            </button>
           </div>
 
           <div class="portal-header-right">
@@ -57,6 +57,7 @@
         </header>
 
         <%= render "shared/flashes" %>
+        <%= render "shared/csv_upload_modal" %>
 
         <main class="portal-content">
           <%= yield %>
