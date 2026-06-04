@@ -1,4 +1,11 @@
 class PagesController < ApplicationController
+  skip_before_action :authenticate_user!, only: [:landing]
+  layout :pick_layout
+
+  def landing
+    redirect_to dashboard_path if user_signed_in?
+  end
+
   def home
     if current_practice
       base = CallWithOutcome
@@ -12,5 +19,11 @@ class PagesController < ApplicationController
       @escalated_calls = CallWithOutcome.none
       @recent_calls     = CallWithOutcome.none
     end
+  end
+
+  private
+
+  def pick_layout
+    action_name == 'landing' ? 'landing' : 'application'
   end
 end

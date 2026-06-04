@@ -1,22 +1,33 @@
 class PracticesController < ApplicationController
-  layout "practices" 
+  layout "practices"
+  skip_before_action :authenticate_user!, only: [:new, :create]
+
   def new
     @practice = Practice.new
+    @user = User.new
   end
 
   def create
+    @user = User.new(user_params)
     @practice = Practice.new(practice_params)
-    @practice.terms_accepted = params[:practice][:terms_accepted]
-    if @practice.save
-      current_user.update(practice: @practice)
-      sign_out current_user
-      redirect_to new_user_session_path, notice: "Setup complete. Please log in."
-    else
-      render :new, status: :unprocessable_entity
+
+    ActiveRecord::Base.transaction do
+      @practice.save!
+      @user.practice = @practice
+      @user.save!
     end
+
+    sign_in(:user, @user)
+    redirect_to dashboard_path, notice: "Welcome to Take Care!"
+  rescue ActiveRecord::RecordInvalid
+    render :new, status: :unprocessable_entity
   end
 
   private
+
+  def user_params
+    params.require(:user).permit(:email, :password, :password_confirmation)
+  end
 
   def practice_params
     permitted = params.require(:practice).permit(

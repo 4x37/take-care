@@ -1,130 +1,119 @@
-<div class="container py-4">
+<div class="setup-page">
 
-  <h1>Clinic Account Setup</h1>
-  <p>Complete the clinical registration to enable seamless practice management.</p>
+  <h1 class="setup-heading">Clinic Account Setup</h1>
+  <p class="setup-subheading">Complete the clinical registration to enable seamless practice management.</p>
 
-  <div class="row mt-4">
-
-    <div class="col-md-8">
-      <%= form_with model: @practice, url: practices_path do |f| %>
-
-        <% if @practice.errors.any? %>
-          <div class="alert alert-danger">
-            <ul class="mb-0">
-              <% @practice.errors.full_messages.each do |message| %>
-                <li><%= message %></li>
-              <% end %>
-            </ul>
-          </div>
+  <% if @practice.errors.any? || @user.errors.any? %>
+    <div class="setup-errors mt-3">
+      <ul>
+        <% @user.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
         <% end %>
-
-        <div class="card mb-3">
-          <div class="card-body">
-            <h5>Practice Core Details</h5>
-
-            <div class="mb-3">
-              <%= f.label :name, "Practice Name" %>
-              <%= f.text_field :name, class: "form-control" %>
-            </div>
-
-            <div class="mb-3">
-              <%= f.label :region, "Region" %>
-              <%= f.text_field :region, class: "form-control" %>
-            </div>
-
-            <div class="mb-3">
-              <%= f.label :timezone, "Timezone" %>
-              <%= f.text_field :timezone, class: "form-control" %>
-            </div>
-
-          </div>
-        </div>
-
-        <div class="card mb-3">
-          <div class="card-body">
-            <h5>Contact Information</h5>
-
-            <div class="mb-3">
-              <%= f.label :contact_email, "Admin Email" %>
-              <%= f.email_field :contact_email, class: "form-control" %>
-            </div>
-
-            <div class="mb-3">
-              <%= f.label :display_name, "Display Name" %>
-              <%= f.text_field :display_name, class: "form-control" %>
-            </div>
-
-            <div class="mb-3">
-              <%= f.label :phone_number, "Clinic Phone" %>
-              <%= f.telephone_field :phone_number, class: "form-control" %>
-            </div>
-
-          </div>
-        </div>
-
-        <div class="card mb-3">
-          <div class="card-body">
-            <h5>Automated Call Settings</h5>
-
-            <div class="row">
-              <div class="col-md-6 mb-3">
-                <%= f.label :call_window_start, "Call Window Start" %>
-                <%= f.time_field :call_window_start, class: "form-control" %>
-              </div>
-
-              <div class="col-md-6 mb-3">
-                <%= f.label :call_window_end, "Call Window End" %>
-                <%= f.time_field :call_window_end, class: "form-control" %>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        <div class="card mb-3">
-          <div class="card-body">
-            <h5>Legal & Compliance</h5>
-
-            <div class="mb-3 form-check">
-              <%= f.check_box :consent_confirmed, class: "form-check-input", required: true %>
-              <%= f.label :consent_confirmed, "I consent to the automated handling of patient data for the purposes of dental care coordination.", class: "form-check-label" %>
-            </div>
-
-            <div class="mb-3 form-check">
-              <%= f.check_box :terms_accepted, class: "form-check-input", required: true %>
-              <%= f.label :terms_accepted, "I agree to the Terms of Service and Privacy Policy.", class: "form-check-label" %>
-            </div>
-
-            <div class="mb-3 form-check">
-              <%= f.check_box :ai_disclaimer_accepted, class: "form-check-input", required: true %>
-              <%= f.label :ai_disclaimer_accepted, "I acknowledge the AI Disclaimer. Take Care uses generative AI to assist in patient communication and is not a substitute for clinical judgment.", class: "form-check-label" %>
-            </div>
-
-          </div>
-        </div>
-
-        <%= f.submit "Complete Setup", class: "btn btn-primary px-5 py-2" %>
-
-      <% end %>
+        <% @practice.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
     </div>
+  <% end %>
 
-    <div class="col-md-4">
-      <div class="card">
-        <div class="card-body">
-          <h5>Clinic Staff</h5>
-          <p class="text-muted">Invite team members to manage the patient interaction dashboard.</p>
+  <%= form_with url: practices_path, method: :post, class: "mt-4" do |f| %>
 
-          <div class="mb-2">
-            <%= current_user.email %>
+    <div class="setup-card">
+      <div class="setup-card-header">Your Login Details</div>
+      <div class="setup-card-body">
+        <div class="setup-field">
+          <label class="setup-label" for="user_email">Email</label>
+          <%= text_field_tag "user[email]", @user.email, class: "setup-input", id: "user_email", type: "email", autocomplete: "email" %>
+        </div>
+        <div class="setup-field-row">
+          <div class="setup-field">
+            <label class="setup-label" for="user_password">Password</label>
+            <%= password_field_tag "user[password]", nil, class: "setup-input", id: "user_password", autocomplete: "new-password" %>
           </div>
-
-          <input type="email" class="form-control mb-2" placeholder="staff@clinic.com">
-          <button class="btn btn-outline-primary w-100">Invite Member</button>
+          <div class="setup-field">
+            <label class="setup-label" for="user_password_confirmation">Confirm Password</label>
+            <%= password_field_tag "user[password_confirmation]", nil, class: "setup-input", id: "user_password_confirmation", autocomplete: "new-password" %>
+          </div>
         </div>
       </div>
-
     </div>
 
-  </div>
+    <div class="setup-card">
+      <div class="setup-card-header">Practice Core Details</div>
+      <div class="setup-card-body">
+        <div class="setup-field">
+          <label class="setup-label" for="practice_name">Practice Name</label>
+          <%= text_field_tag "practice[name]", @practice.name, class: "setup-input", id: "practice_name" %>
+        </div>
+        <div class="setup-field-row">
+          <div class="setup-field">
+            <label class="setup-label" for="practice_region">Region</label>
+            <%= text_field_tag "practice[region]", @practice.region, class: "setup-input", id: "practice_region" %>
+          </div>
+          <div class="setup-field">
+            <label class="setup-label" for="practice_timezone">Timezone</label>
+            <%= text_field_tag "practice[timezone]", @practice.timezone, class: "setup-input", id: "practice_timezone" %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="setup-card">
+      <div class="setup-card-header">Contact Information</div>
+      <div class="setup-card-body">
+        <div class="setup-field">
+          <label class="setup-label" for="practice_contact_email">Admin Email</label>
+          <%= email_field_tag "practice[contact_email]", @practice.contact_email, class: "setup-input", id: "practice_contact_email" %>
+        </div>
+        <div class="setup-field-row">
+          <div class="setup-field">
+            <label class="setup-label" for="practice_display_name">Display Name</label>
+            <%= text_field_tag "practice[display_name]", @practice.display_name, class: "setup-input", id: "practice_display_name" %>
+          </div>
+          <div class="setup-field">
+            <label class="setup-label" for="practice_phone_number">Clinic Phone</label>
+            <%= telephone_field_tag "practice[phone_number]", @practice.phone_number, class: "setup-input", id: "practice_phone_number" %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="setup-card">
+      <div class="setup-card-header">Automated Call Settings</div>
+      <div class="setup-card-body">
+        <div class="setup-field-row">
+          <div class="setup-field">
+            <label class="setup-label" for="practice_call_window_start">Call Window Start</label>
+            <%= time_field_tag "practice[call_window_start]", @practice.call_window_start, class: "setup-input", id: "practice_call_window_start" %>
+          </div>
+          <div class="setup-field">
+            <label class="setup-label" for="practice_call_window_end">Call Window End</label>
+            <%= time_field_tag "practice[call_window_end]", @practice.call_window_end, class: "setup-input", id: "practice_call_window_end" %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="setup-card">
+      <div class="setup-card-header">Legal &amp; Compliance</div>
+      <div class="setup-card-body">
+        <div class="setup-check">
+          <%= check_box_tag "practice[consent_confirmed]", "1", @practice.consent_confirmed, id: "practice_consent_confirmed", required: true %>
+          <label for="practice_consent_confirmed">I consent to the automated handling of patient data for the purposes of dental care coordination.</label>
+        </div>
+        <div class="setup-check">
+          <%= check_box_tag "practice[terms_accepted]", "1", false, id: "practice_terms_accepted", required: true %>
+          <label for="practice_terms_accepted">I agree to the Terms of Service and Privacy Policy.</label>
+        </div>
+        <div class="setup-check">
+          <%= check_box_tag "practice[ai_disclaimer_accepted]", "1", @practice.ai_disclaimer_accepted, id: "practice_ai_disclaimer_accepted", required: true %>
+          <label for="practice_ai_disclaimer_accepted">I acknowledge the AI Disclaimer. Take Care uses generative AI to assist in patient communication and is not a substitute for clinical judgment.</label>
+        </div>
+      </div>
+    </div>
+
+    <%= submit_tag "Complete Setup", class: "setup-submit-btn" %>
+
+  <% end %>
 
 </div>
