@@ -1,0 +1,126 @@
+.setup-page {
+  padding: 2rem 2.5rem;
+  max-width: 800px;
+}
+
+.setup-heading {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1d3461;
+  margin-bottom: 0.25rem;
+}
+
+.setup-subheading {
+  color: #6c757d;
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+// ── Cards ─────────────────────────────────────────────────
+.setup-card {
+  background: #fff;
+  border: 1px solid #e9ecef;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+}
+
+.setup-card-header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #e9ecef;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1d3461;
+}
+
+.setup-card-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+// ── Form fields ───────────────────────────────────────────
+.setup-field { display: flex; flex-direction: column; gap: 0.35rem; }
+.setup-field-row { display: flex; gap: 1rem; }
+.setup-field-row .setup-field { flex: 1; }
+
+.setup-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #212529;
+}
+
+.setup-input {
+  padding: 0.55rem 0.85rem;
+  font-size: 0.9rem;
+  color: #212529;
+  background: #fff;
+  border: 1.5px solid #dee2e6;
+  border-radius: 0.4rem;
+  outline: none;
+  transition: border-color 0.15s;
+  width: 100%;
+  box-sizing: border-box;
+
+  &:focus {
+    border-color: #1d3461;
+    box-shadow: 0 0 0 3px rgba(29, 52, 97, 0.08);
+  }
+
+  &::placeholder { color: #adb5bd; }
+}
+
+// ── Checkboxes ────────────────────────────────────────────
+.setup-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+
+  input[type="checkbox"] {
+    margin-top: 0.15rem;
+    flex-shrink: 0;
+    accent-color: #1d3461;
+    width: 16px;
+    height: 16px;
+  }
+
+  label {
+    font-size: 0.875rem;
+    color: #495057;
+    line-height: 1.5;
+    cursor: pointer;
+  }
+}
+
+// ── Error alert ───────────────────────────────────────────
+.setup-errors {
+  background: #fff5f5;
+  border: 1px solid #f5c2c7;
+  border-radius: 0.5rem;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.25rem;
+
+  ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    color: #842029;
+    font-size: 0.875rem;
+  }
+}
+
+// ── Submit ────────────────────────────────────────────────
+.setup-submit-btn {
+  display: inline-block;
+  padding: 0.65rem 2.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+  background: #1d3461;
+  border: none;
+  border-radius: 0.4rem;
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &:hover { background: #162950; }
+}

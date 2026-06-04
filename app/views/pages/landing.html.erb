@@ -1,0 +1,170 @@
+<%# ── Nav ──────────────────────────────────────────────── %>
+<nav class="landing-nav">
+  <div class="landing-nav-brand">
+    <i class="fa fa-map-marker landing-nav-pin"></i>
+    <span class="landing-nav-logo">Take Care</span>
+  </div>
+  <div class="landing-nav-links">
+    <%= link_to "Setup Account", new_practices_path, class: "landing-nav-link" %>
+    <%= link_to "Our Mission", "#mission", class: "landing-nav-link" %>
+    <%= link_to "Plans", "#plans", class: "landing-nav-link" %>
+    <%= link_to "FAQs", "#faqs", class: "landing-nav-link" %>
+  </div>
+  <%= link_to "Get Started", new_practices_path, class: "landing-nav-cta" %>
+</nav>
+
+<%# ── Hero ────────────────────────────────────────────── %>
+<section class="landing-hero">
+  <div class="landing-hero-left">
+    <span class="landing-badge">A New Standard in Post-Op Care</span>
+    <h1 class="landing-hero-heading">
+      Take Care &mdash; the procedure ends, the <span class="landing-red">care doesn't.</span>
+    </h1>
+    <p class="landing-hero-sub">
+      Bridging the gap between clinic discharge and full recovery. Our intelligent management platform ensures every patient feels supported long after they leave your chair.
+    </p>
+    <div class="landing-hero-actions">
+      <%= link_to new_practices_path, class: "landing-btn-dark" do %>
+        Join the Network <i class="fa fa-arrow-right"></i>
+      <% end %>
+      <%= link_to "View Demo", "#", class: "landing-btn-outline" %>
+    </div>
+  </div>
+  <div class="landing-hero-right">
+    <div class="landing-hero-image-wrap">
+      <div class="landing-hero-img-placeholder"></div>
+      <div class="landing-patient-pulse-card">
+        <span class="landing-pulse-icon"><i class="fa fa-heart"></i></span>
+        <div>
+          <div class="landing-pulse-title">Patient Pulse</div>
+          <div class="landing-pulse-quote">"I felt so supported."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%# ── Features ────────────────────────────────────────── %>
+<section class="landing-features">
+  <div class="landing-features-header">
+    <h2 class="landing-section-heading">Why Clinical Excellence Needs Support</h2>
+    <p class="landing-section-sub">Precision surgery is only half the battle. Recovery is where patient loyalty is built.</p>
+  </div>
+
+  <div class="landing-features-grid">
+    <%# Automated Recovery Protocols %>
+    <div class="landing-feat-card landing-feat-white">
+      <h3 class="landing-feat-title">Automated Recovery Protocols</h3>
+      <p class="landing-feat-desc">Tailored follow-up sequences for specialised treatments. We send the right advice at the right time.</p>
+      <div class="landing-day-pills">
+        <span class="landing-day-pill">Day 1<br><small>Initial Care</small></span>
+        <span class="landing-day-pill">Day 3<br><small>Progress Check</small></span>
+        <span class="landing-day-pill">Day 7<br><small>Final Survey</small></span>
+      </div>
+      <div class="landing-feat-icon-bg"><i class="fa fa-plus-square"></i></div>
+    </div>
+
+    <%# 24/7 Escalation %>
+    <div class="landing-feat-card landing-feat-dark">
+      <span class="landing-feat-star">&#10033;</span>
+      <h3 class="landing-feat-title">24/7 Escalation</h3>
+      <p class="landing-feat-desc">Urgent patient queries are triaged and sent straight to your emergency contact. Never miss a critical complication.</p>
+    </div>
+
+    <%# Patient Education %>
+    <div class="landing-feat-card landing-feat-pink">
+      <h3 class="landing-feat-title">Patient Education</h3>
+      <p class="landing-feat-desc">Video instructions and simplified guides that patients actually watch, reducing unnecessary calls.</p>
+      <div class="landing-video-btn">
+        <i class="fa fa-play-circle"></i> Care Video Guide
+      </div>
+    </div>
+
+    <%# Mobile experience %>
+    <div class="landing-feat-card landing-feat-image">
+      <div class="landing-feat-img-placeholder"></div>
+      <div class="landing-feat-image-label">Integrated mobile experience for patients.</div>
+    </div>
+  </div>
+</section>
+
+<%# ── Mission ─────────────────────────────────────────── %>
+<section class="landing-mission" id="mission">
+  <div class="landing-mission-left">
+    <div class="landing-mission-img-placeholder"></div>
+    <div class="landing-satisfaction-card">
+      <div class="landing-satisfaction-pct">98% Satisfaction</div>
+      <div class="landing-satisfaction-sub">Our partner clinics report a significant increase in patient return rates and positive reviews.</div>
+    </div>
+  </div>
+  <div class="landing-mission-right">
+    <h2 class="landing-section-heading">Our Mission: Redefining the Recovery Window</h2>
+    <p class="landing-mission-text">
+      We believe that the most critical part of a medical procedure happens after the patient walks out the door. Take Care was born from the realisation that clinical excellence can be undermined by poor post-operative adherence.
+    </p>
+    <p class="landing-mission-text">
+      Our platform empowers practices to deliver "Human-Grade" care through "Professional-Grade" automation. We handle the follow-up, so you can focus on the next patient.
+    </p>
+    <ul class="landing-checklist">
+      <li><i class="fa fa-check-circle"></i> <div><strong>Clinically Validated</strong><br><span>Protocols designed by leading medical professionals.</span></div></li>
+      <li><i class="fa fa-check-circle"></i> <div><strong>Practice Integrated</strong><br><span>Syncs with your existing management systems in minutes.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<%# ── CTA Section ─────────────────────────────────────── %>
+<section class="landing-cta-section">
+  <div class="landing-cta-inner">
+    <h2 class="landing-cta-heading">Ready to transform your practice?</h2>
+    <p class="landing-cta-sub">Join 500+ clinics providing the next level of care. Start your 30-day free trial today.</p>
+    <div class="landing-cta-actions">
+      <%= link_to "Set Up Your Account", new_practices_path, class: "landing-btn-yellow" %>
+      <%= link_to "Contact Sales", "#", class: "landing-btn-outline-light" %>
+    </div>
+  </div>
+</section>
+
+<%# ── Footer ──────────────────────────────────────────── %>
+<footer class="landing-footer">
+  <div class="landing-footer-top">
+    <div class="landing-footer-brand">
+      <div class="landing-footer-logo">
+        <i class="fa fa-map-marker landing-nav-pin"></i>
+        <span>Take Care</span>
+      </div>
+      <p class="landing-footer-tagline">Premium post-operative management. Precision technology meets human compassion.</p>
+    </div>
+    <div class="landing-footer-col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Integrations</a></li>
+        <li><a href="#">Plans</a></li>
+        <li><a href="#">Security</a></li>
+      </ul>
+    </div>
+    <div class="landing-footer-col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">Clinical Studies</a></li>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Community</a></li>
+      </ul>
+    </div>
+    <div class="landing-footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><i class="fa fa-envelope"></i> support@takecare.io</li>
+        <li><i class="fa fa-phone"></i> (800) TAKE-CARE</li>
+      </ul>
+    </div>
+  </div>
+  <div class="landing-footer-bottom">
+    <span>&copy; 2024 Take Care Systems. All rights reserved.</span>
+    <div class="landing-footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+  </div>
+</footer>
