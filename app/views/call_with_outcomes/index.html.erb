@@ -23,7 +23,70 @@
         </button>
         <%= link_to "Add Patient", "#", class: "cwo-btn-primary",
             data: { bs_toggle: "modal", bs_target: "#addPatientModal" } %>
+        <button class="cwo-btn-primary" data-bs-toggle="collapse" data-bs-target="#addProcedurePanel" aria-expanded="false">
+          <i class="fa fa-plus"></i> Add Completed Procedure
+        </button>
       </div>
+    </div>
+  </div>
+
+  <%# ── Add Completed Procedure panel ── %>
+  <div class="collapse mb-4" id="addProcedurePanel">
+    <div class="cwo-add-procedure-panel">
+      <div class="cwo-add-procedure-header">
+        <span>New Completed Procedure</span>
+      </div>
+      <%= form_with url: completed_procedures_path, method: :post, data: { turbo: false } do |f| %>
+        <div class="cwo-add-procedure-body">
+          <div class="cwo-add-procedure-grid">
+            <div class="cwo-add-field">
+              <label class="cwo-add-label">First Name</label>
+              <input type="text" name="completed_procedure[first_name]" class="cwo-add-input" placeholder="e.g. Maria" required>
+            </div>
+            <div class="cwo-add-field">
+              <label class="cwo-add-label">Last Name</label>
+              <input type="text" name="completed_procedure[last_name]" class="cwo-add-input" placeholder="e.g. Santos" required>
+            </div>
+            <div class="cwo-add-field">
+              <label class="cwo-add-label">Date of Birth</label>
+              <input type="date" name="completed_procedure[date_of_birth]" class="cwo-add-input" required>
+            </div>
+            <div class="cwo-add-field">
+              <label class="cwo-add-label">Phone Number</label>
+              <input type="tel" name="completed_procedure[patient_phone_number]" class="cwo-add-input" placeholder="+1234567890" required>
+            </div>
+            <div class="cwo-add-field">
+              <label class="cwo-add-label">Language</label>
+              <%= select_tag "completed_procedure[language]",
+                    options_for_select([["English", "en"], ["Mandarin", "zh"]]),
+                    class: "cwo-add-input", required: true %>
+            </div>
+            <div class="cwo-add-field">
+              <label class="cwo-add-label">Procedure Name</label>
+              <input type="text" name="completed_procedure[procedure_name]" class="cwo-add-input" placeholder="e.g. Root Canal">
+            </div>
+            <div class="cwo-add-field">
+              <label class="cwo-add-label">Procedure Code</label>
+              <input type="text" name="completed_procedure[procedure_code]" class="cwo-add-input" placeholder="e.g. 415">
+            </div>
+            <div class="cwo-add-field">
+              <label class="cwo-add-label">Procedure Date</label>
+              <input type="date" name="completed_procedure[procedure_date]" class="cwo-add-input" value="<%= Date.today %>">
+            </div>
+            <div class="cwo-add-field cwo-add-field--check">
+              <label class="cwo-add-label">Patient Opt-In</label>
+              <div class="cwo-add-optin">
+                <input type="checkbox" name="completed_procedure[opt_in]" value="1" id="opt_in_check">
+                <label for="opt_in_check">Patient has consented to follow-up calls</label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="cwo-add-procedure-footer">
+          <%= f.submit "Add to Pipeline", class: "cwo-btn-submit" %>
+          <button type="button" class="cwo-btn-outline cwo-btn-outline--light" data-bs-toggle="collapse" data-bs-target="#addProcedurePanel">Cancel</button>
+        </div>
+      <% end %>
     </div>
   </div>
 
