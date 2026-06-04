@@ -37,7 +37,7 @@
               <span class="dash-urgent-badge"><%= @escalated_calls.size %> URGENT</span>
             <% end %>
           </div>
-          <%= link_to "More Escalation Info →", call_with_outcomes_path, class: "dash-link" %>
+          <%= link_to "More Escalation Info →", escalations_call_with_outcomes_path, class: "dash-link" %>
         </div>
 
         <% if @escalated_calls.any? %>
@@ -129,7 +129,6 @@
     <%# ── Right aside panel ── %>
     <div class="dash-aside">
 
-      <%# PLACEHOLDER: Scheduled Calls — needs real pipeline data wired in %>
       <div class="dash-card">
         <div class="dash-card-header">
           <div class="dash-card-header-left">
@@ -138,29 +137,25 @@
           </div>
         </div>
         <div class="dash-scheduled-list">
-          <div class="dash-scheduled-item">
-            <div class="dash-scheduled-time">
-              <span class="dash-time-num">14:00</span>
-              <span class="dash-time-label">TODAY</span>
-            </div>
-            <div class="dash-scheduled-info">
-              <div class="dash-scheduled-name">Luke Sanderson</div>
-              <div class="dash-scheduled-type">CONSULTATION</div>
-            </div>
-            <i class="fa fa-phone dash-phone-icon"></i>
-          </div>
-          <div class="dash-scheduled-item">
-            <div class="dash-scheduled-time">
-              <span class="dash-time-num">15:30</span>
-              <span class="dash-time-label">TODAY</span>
-            </div>
-            <div class="dash-scheduled-info">
-              <div class="dash-scheduled-name">Steven Crain</div>
-              <div class="dash-scheduled-type">ROUTINE FOLLOW-UP</div>
-            </div>
-            <i class="fa fa-phone dash-phone-icon"></i>
-          </div>
-          <div class="dash-add-schedule">+ Add New Schedule</div>
+          <% if @scheduled_calls.any? %>
+            <% @scheduled_calls.each do |call| %>
+              <% procedure = call.completed_procedure %>
+              <% patient   = procedure.patient %>
+              <div class="dash-scheduled-item">
+                <div class="dash-scheduled-time">
+                  <span class="dash-time-num"><%= procedure.procedure_date&.strftime("%-d %b") %></span>
+                  <span class="dash-time-label">SCHEDULED</span>
+                </div>
+                <div class="dash-scheduled-info">
+                  <div class="dash-scheduled-name"><%= patient.first_name %> <%= patient.last_name %></div>
+                  <div class="dash-scheduled-type"><%= (procedure.procedure_name.presence || procedure.procedure_code).upcase %></div>
+                </div>
+                <i class="fa fa-phone dash-phone-icon"></i>
+              </div>
+            <% end %>
+          <% else %>
+            <div class="dash-empty-state">No calls scheduled.</div>
+          <% end %>
         </div>
       </div>
 
