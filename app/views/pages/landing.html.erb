@@ -1,8 +1,7 @@
 <%# ── Nav ──────────────────────────────────────────────── %>
 <nav class="landing-nav">
   <div class="landing-nav-brand">
-    <i class="fa fa-map-marker landing-nav-pin"></i>
-    <span class="landing-nav-logo">Take Care</span>
+    <%= image_tag "Take Care (1).svg", alt: "Take Care", class: "landing-nav-logo-img" %>
   </div>
   <div class="landing-nav-links">
     <%= link_to "Setup Account", new_practices_path, class: "landing-nav-link" %>
@@ -18,7 +17,7 @@
   <div class="landing-hero-left">
     <span class="landing-badge">A New Standard in Post-Op Care</span>
     <h1 class="landing-hero-heading">
-      Take Care &mdash; the procedure ends, the <span class="landing-red">care doesn't.</span>
+      Take Care. The procedure ends, the <span class="landing-red">care doesn't.</span>
     </h1>
     <p class="landing-hero-sub">
       Bridging the gap between clinic discharge and full recovery. Our intelligent management platform ensures every patient feels supported long after they leave your chair.
@@ -32,7 +31,7 @@
   </div>
   <div class="landing-hero-right">
     <div class="landing-hero-image-wrap">
-      <div class="landing-hero-img-placeholder"></div>
+      <%= image_tag "landing-page-top.jpg", alt: "Patient smiling at dental clinic", class: "landing-hero-img" %>
       <div class="landing-patient-pulse-card">
         <span class="landing-pulse-icon"><i class="fa fa-heart"></i></span>
         <div>
@@ -71,27 +70,13 @@
       <p class="landing-feat-desc">Urgent patient queries are triaged and sent straight to your emergency contact. Never miss a critical complication.</p>
     </div>
 
-    <%# Patient Education %>
-    <div class="landing-feat-card landing-feat-pink">
-      <h3 class="landing-feat-title">Patient Education</h3>
-      <p class="landing-feat-desc">Video instructions and simplified guides that patients actually watch, reducing unnecessary calls.</p>
-      <div class="landing-video-btn">
-        <i class="fa fa-play-circle"></i> Care Video Guide
-      </div>
-    </div>
-
-    <%# Mobile experience %>
-    <div class="landing-feat-card landing-feat-image">
-      <div class="landing-feat-img-placeholder"></div>
-      <div class="landing-feat-image-label">Integrated mobile experience for patients.</div>
-    </div>
   </div>
 </section>
 
 <%# ── Mission ─────────────────────────────────────────── %>
 <section class="landing-mission" id="mission">
   <div class="landing-mission-left">
-    <div class="landing-mission-img-placeholder"></div>
+    <%= image_tag "landing-page-bottom.jpg", alt: "Dental team reviewing patient notes", class: "landing-mission-img" %>
     <div class="landing-satisfaction-card">
       <div class="landing-satisfaction-pct">98% Satisfaction</div>
       <div class="landing-satisfaction-sub">Our partner clinics report a significant increase in patient return rates and positive reviews.</div>
@@ -116,7 +101,7 @@
 <section class="landing-cta-section">
   <div class="landing-cta-inner">
     <h2 class="landing-cta-heading">Ready to transform your practice?</h2>
-    <p class="landing-cta-sub">Join 500+ clinics providing the next level of care. Start your 30-day free trial today.</p>
+    <p class="landing-cta-sub">Your patients leave the chair. Your care shouldn't.</p>
     <div class="landing-cta-actions">
       <%= link_to "Set Up Your Account", new_practices_path, class: "landing-btn-yellow" %>
       <%= link_to "Contact Sales", "#", class: "landing-btn-outline-light" %>
@@ -129,8 +114,7 @@
   <div class="landing-footer-top">
     <div class="landing-footer-brand">
       <div class="landing-footer-logo">
-        <i class="fa fa-map-marker landing-nav-pin"></i>
-        <span>Take Care</span>
+        <%= image_tag "Take Care (1).svg", alt: "Take Care", class: "landing-footer-logo-img" %>
       </div>
       <p class="landing-footer-tagline">Premium post-operative management. Precision technology meets human compassion.</p>
     </div>
