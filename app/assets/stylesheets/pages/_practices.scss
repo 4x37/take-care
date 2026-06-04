@@ -1,49 +1,151 @@
-.setup-page {
-  padding: 2rem 2.5rem;
-  max-width: 800px;
+.setup-body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
 }
 
-.setup-heading {
+// ── Two-panel split ───────────────────────────────────────
+.setup-split {
+  display: flex;
+  min-height: 100vh;
+}
+
+// ── Left panel ────────────────────────────────────────────
+.setup-left {
+  width: 400px;
+  flex-shrink: 0;
+  background: #1d3461;
+  padding: 2.5rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.setup-left-logo-img {
+  width: 160px;
+  height: auto;
+  display: block;
+  filter: brightness(0) invert(1);
+  margin-bottom: 3rem;
+}
+
+.setup-left-body { flex: 1; }
+
+.setup-left-heading {
+  font-family: "Nunito", "Helvetica", sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.25;
+  margin-bottom: 1rem;
+}
+
+.setup-left-sub {
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.72);
+  line-height: 1.65;
+  margin-bottom: 2rem;
+}
+
+.setup-trust-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.88);
+    font-weight: 500;
+
+    i {
+      color: #FFC65A;
+      font-size: 0.8rem;
+    }
+  }
+}
+
+
+// ── Right panel ───────────────────────────────────────────
+.setup-right {
+  flex: 1;
+  background: #fff;
+  overflow-y: auto;
+  padding: 3rem 4rem;
+}
+
+.setup-right-inner {
+  max-width: 560px;
+}
+
+.setup-right-header {
+  margin-bottom: 2rem;
+}
+
+.setup-right-heading {
+  font-family: "Nunito", "Helvetica", sans-serif;
   font-size: 1.75rem;
-  font-weight: 700;
-  color: #1d3461;
+  font-weight: 800;
+  color: #1a1a2e;
   margin-bottom: 0.25rem;
 }
 
-.setup-subheading {
+.setup-right-sub {
+  font-size: 0.875rem;
   color: #6c757d;
-  font-size: 0.95rem;
-  margin-bottom: 0;
+  margin: 0;
 }
 
-// ── Cards ─────────────────────────────────────────────────
-.setup-card {
-  background: #fff;
-  border: 1px solid #e9ecef;
-  border-radius: 0.75rem;
-  overflow: hidden;
-  margin-bottom: 1.25rem;
-}
-
-.setup-card-header {
-  padding: 1rem 1.25rem;
-  border-bottom: 1px solid #e9ecef;
-  font-size: 0.95rem;
-  font-weight: 700;
+.setup-signin-link {
   color: #1d3461;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover { text-decoration: underline; }
 }
 
-.setup-card-body {
-  padding: 1.25rem;
+// ── Form sections ─────────────────────────────────────────
+.setup-section {
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid #f0f0f0;
+
+  &:last-of-type { border-bottom: none; }
+}
+
+.setup-section-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #adb5bd;
+  margin-bottom: 1rem;
+}
+
+.setup-field {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.35rem;
+  margin-bottom: 0.85rem;
+
+  &:last-child { margin-bottom: 0; }
 }
 
-// ── Form fields ───────────────────────────────────────────
-.setup-field { display: flex; flex-direction: column; gap: 0.35rem; }
-.setup-field-row { display: flex; gap: 1rem; }
-.setup-field-row .setup-field { flex: 1; }
+.setup-field-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+
+  .setup-field { flex: 1; margin-bottom: 0; }
+}
 
 .setup-label {
   font-size: 0.875rem;
@@ -52,7 +154,7 @@
 }
 
 .setup-input {
-  padding: 0.55rem 0.85rem;
+  padding: 0.6rem 0.9rem;
   font-size: 0.9rem;
   color: #212529;
   background: #fff;
@@ -76,6 +178,9 @@
   display: flex;
   align-items: flex-start;
   gap: 0.65rem;
+  margin-bottom: 0.85rem;
+
+  &:last-child { margin-bottom: 0; }
 
   input[type="checkbox"] {
     margin-top: 0.15rem;
@@ -83,6 +188,7 @@
     accent-color: #1d3461;
     width: 16px;
     height: 16px;
+    cursor: pointer;
   }
 
   label {
@@ -99,7 +205,7 @@
   border: 1px solid #f5c2c7;
   border-radius: 0.5rem;
   padding: 0.85rem 1rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
 
   ul {
     margin: 0;
@@ -109,18 +215,60 @@
   }
 }
 
+// ── Phone row ─────────────────────────────────────────────
+.setup-phone-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+// ── Searchable select ─────────────────────────────────────
+.ss-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.ss-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1.5px solid #1d3461;
+  border-radius: 0.4rem;
+  max-height: 220px;
+  overflow-y: auto;
+  z-index: 200;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+
+  &.ss-open { display: block; }
+}
+
+.ss-option {
+  padding: 0.5rem 0.9rem;
+  font-size: 0.875rem;
+  color: #212529;
+  cursor: pointer;
+  transition: background 0.1s;
+
+  &:hover { background: #f0f4ff; color: #1d3461; }
+}
+
 // ── Submit ────────────────────────────────────────────────
 .setup-submit-btn {
-  display: inline-block;
-  padding: 0.65rem 2.5rem;
-  font-size: 0.95rem;
-  font-weight: 600;
+  display: block;
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
   color: #fff;
   background: #1d3461;
   border: none;
   border-radius: 0.4rem;
   cursor: pointer;
   transition: background 0.15s;
+  margin-top: 0.5rem;
 
   &:hover { background: #162950; }
 }
