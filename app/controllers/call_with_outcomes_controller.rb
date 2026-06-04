@@ -1,5 +1,6 @@
 class CallWithOutcomesController < ApplicationController
   def index
+    authorize CallWithOutcome
     # if params[:status] == "escalated"
     #   @escalations = escalated_calls
     #   render :escalations and return
@@ -12,9 +13,10 @@ class CallWithOutcomesController < ApplicationController
     @total_count = @procedures.count
     @new_procedure = CompletedProcedure.new
   end
- def escalations
-  @escalations = escalated_calls
- end
+  def escalations
+    authorize CallWithOutcome, :escalations?
+    @escalations = escalated_calls
+  end
   def show
   end
 

@@ -1,5 +1,6 @@
 class CompletedProceduresController < ApplicationController
   def create
+    authorize CompletedProcedure
     patient = find_or_build_patient
     patient.save!
 
@@ -15,11 +16,13 @@ class CompletedProceduresController < ApplicationController
 
   def destroy
     @procedure = current_practice.completed_procedures.find(params[:id])
+    authorize @procedure
     @procedure.destroy
     redirect_to call_with_outcomes_path, notice: "Patient removed from pipeline."
   end
   
   def index
+    authorize CompletedProcedure
     @completed_procedures = CompletedProcedure
       .includes(:patient)
       .left_joins(:call_with_outcomes)
@@ -29,6 +32,7 @@ class CompletedProceduresController < ApplicationController
   end
 
   def confirm_all
+    authorize CompletedProcedure, :confirm_all?
     unconfirmed = CompletedProcedure
       .where(practice: current_practice)
       .left_joins(:call_with_outcomes)
@@ -50,6 +54,7 @@ class CompletedProceduresController < ApplicationController
   end
 
   def bulk_import
+    authorize CompletedProcedure, :bulk_import?
     file = params[:file]
 
     if file.blank?

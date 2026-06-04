@@ -1,5 +1,6 @@
 class PagesController < ApplicationController
   skip_before_action :authenticate_user!, only: [:landing]
+  after_action :verify_authorized, except: [:landing, :home]
   layout :pick_layout
 
   def landing

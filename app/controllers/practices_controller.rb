@@ -1,6 +1,7 @@
 class PracticesController < ApplicationController
   layout "practices"
   skip_before_action :authenticate_user!, only: [:new, :create]
+  after_action :verify_authorized, except: %i[new create]
 
   def new
     @practice = Practice.new
