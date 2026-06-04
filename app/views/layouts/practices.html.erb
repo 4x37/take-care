@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Take Care</title>
+    <title>Take Care — Clinic Setup</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -9,21 +9,8 @@
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
-
-  <body>
-    <div class="portal-layout">
-      <aside class="portal-sidebar">
-        <div class="sidebar-logo-mark">
-          <%= image_tag "Take Care (1).svg", alt: "Take Care", class: "sidebar-logo-img" %>
-        </div>
-      </aside>
-
-      <div class="portal-main">
-        <%= render "shared/flashes" %>
-        <main class="portal-content">
-          <%= yield %>
-        </main>
-      </div>
-    </div>
+  <body class="setup-body">
+    <%= render "shared/flashes" %>
+    <%= yield %>
   </body>
 </html>
