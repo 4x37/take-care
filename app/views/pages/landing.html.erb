@@ -1,8 +1,7 @@
 <%# ── Nav ──────────────────────────────────────────────── %>
 <nav class="landing-nav">
   <div class="landing-nav-brand">
-    <i class="fa fa-map-marker landing-nav-pin"></i>
-    <span class="landing-nav-logo">Take Care</span>
+    <%= image_tag "Take Care (1).svg", alt: "Take Care", class: "landing-nav-logo-img" %>
   </div>
   <div class="landing-nav-links">
     <%= link_to "Setup Account", new_practices_path, class: "landing-nav-link" %>
@@ -115,8 +114,7 @@
   <div class="landing-footer-top">
     <div class="landing-footer-brand">
       <div class="landing-footer-logo">
-        <i class="fa fa-map-marker landing-nav-pin"></i>
-        <span>Take Care</span>
+        <%= image_tag "Take Care (1).svg", alt: "Take Care", class: "landing-footer-logo-img" %>
       </div>
       <p class="landing-footer-tagline">Premium post-operative management. Precision technology meets human compassion.</p>
     </div>
