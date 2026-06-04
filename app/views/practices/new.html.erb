@@ -1,0 +1,130 @@
+<div class="container py-4">
+
+  <h1>Clinic Account Setup</h1>
+  <p>Complete the clinical registration to enable seamless practice management.</p>
+
+  <div class="row mt-4">
+
+    <div class="col-md-8">
+      <%= form_with model: @practice, url: practices_path do |f| %>
+
+        <% if @practice.errors.any? %>
+          <div class="alert alert-danger">
+            <ul class="mb-0">
+              <% @practice.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <div class="card mb-3">
+          <div class="card-body">
+            <h5>Practice Core Details</h5>
+
+            <div class="mb-3">
+              <%= f.label :name, "Practice Name" %>
+              <%= f.text_field :name, class: "form-control" %>
+            </div>
+
+            <div class="mb-3">
+              <%= f.label :region, "Region" %>
+              <%= f.text_field :region, class: "form-control" %>
+            </div>
+
+            <div class="mb-3">
+              <%= f.label :timezone, "Timezone" %>
+              <%= f.text_field :timezone, class: "form-control" %>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-body">
+            <h5>Contact Information</h5>
+
+            <div class="mb-3">
+              <%= f.label :contact_email, "Admin Email" %>
+              <%= f.email_field :contact_email, class: "form-control" %>
+            </div>
+
+            <div class="mb-3">
+              <%= f.label :display_name, "Display Name" %>
+              <%= f.text_field :display_name, class: "form-control" %>
+            </div>
+
+            <div class="mb-3">
+              <%= f.label :phone_number, "Clinic Phone" %>
+              <%= f.telephone_field :phone_number, class: "form-control" %>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-body">
+            <h5>Automated Call Settings</h5>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <%= f.label :call_window_start, "Call Window Start" %>
+                <%= f.time_field :call_window_start, class: "form-control" %>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <%= f.label :call_window_end, "Call Window End" %>
+                <%= f.time_field :call_window_end, class: "form-control" %>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-body">
+            <h5>Legal & Compliance</h5>
+
+            <div class="mb-3 form-check">
+              <%= f.check_box :consent_confirmed, class: "form-check-input", required: true %>
+              <%= f.label :consent_confirmed, "I consent to the automated handling of patient data for the purposes of dental care coordination.", class: "form-check-label" %>
+            </div>
+
+            <div class="mb-3 form-check">
+              <%= f.check_box :terms_accepted, class: "form-check-input", required: true %>
+              <%= f.label :terms_accepted, "I agree to the Terms of Service and Privacy Policy.", class: "form-check-label" %>
+            </div>
+
+            <div class="mb-3 form-check">
+              <%= f.check_box :ai_disclaimer_accepted, class: "form-check-input", required: true %>
+              <%= f.label :ai_disclaimer_accepted, "I acknowledge the AI Disclaimer. Take Care uses generative AI to assist in patient communication and is not a substitute for clinical judgment.", class: "form-check-label" %>
+            </div>
+
+          </div>
+        </div>
+
+        <%= f.submit "Complete Setup", class: "btn btn-primary px-5 py-2" %>
+
+      <% end %>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <h5>Clinic Staff</h5>
+          <p class="text-muted">Invite team members to manage the patient interaction dashboard.</p>
+
+          <div class="mb-2">
+            <%= current_user.email %>
+          </div>
+
+          <input type="email" class="form-control mb-2" placeholder="staff@clinic.com">
+          <button class="btn btn-outline-primary w-100">Invite Member</button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

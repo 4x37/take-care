@@ -16,4 +16,8 @@ class ApplicationController < ActionController::Base
   def require_clinic_manager!
     redirect_to root_path, alert: "Not authorized." unless current_user.clinic_manager?
   end
+
+  def after_sign_up_path_for(resource)
+    new_practices_path
+  end
 end
