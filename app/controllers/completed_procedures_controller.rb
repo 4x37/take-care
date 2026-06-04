@@ -1,4 +1,9 @@
 class CompletedProceduresController < ApplicationController
+  def new
+    authorize CompletedProcedure
+    @procedure = CompletedProcedure.new
+  end
+
   def create
     authorize CompletedProcedure
     patient = find_or_build_patient
@@ -7,6 +12,12 @@ class CompletedProceduresController < ApplicationController
     @procedure = build_procedure(patient)
 
     if @procedure.save
+      CallWithOutcome.create!(
+        completed_procedure: @procedure,
+        status: :call_scheduled,
+        language: @procedure.language,
+        attempt_number: 1
+      )
       redirect_to call_with_outcomes_path, notice: "Patient added to today's pipeline."
     else
       redirect_to call_with_outcomes_path,
@@ -84,9 +95,10 @@ class CompletedProceduresController < ApplicationController
     )
     if patient.new_record?
       patient.practice_id = current_practice.id
-      patient.first_name  = procedure_params[:first_name]
-      patient.last_name   = procedure_params[:last_name]
-      patient.language    = procedure_params[:language]
+      patient.first_name    = procedure_params[:first_name]
+      patient.last_name     = procedure_params[:last_name]
+      patient.date_of_birth = procedure_params[:date_of_birth]
+      patient.language      = procedure_params[:language]
     end
     patient
   end
@@ -103,7 +115,7 @@ class CompletedProceduresController < ApplicationController
 
   def procedure_params
     params.require(:completed_procedure).permit(
-      :first_name, :last_name, :patient_phone_number, :procedure_name, :language
+      :first_name, :last_name, :date_of_birth, :patient_phone_number, :language
     )
   end 
 end

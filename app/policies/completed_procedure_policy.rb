@@ -1,5 +1,6 @@
 class CompletedProcedurePolicy < ApplicationPolicy
   def index?      = true
+  def new?        = true
   def create?     = true
   def destroy?    = record.practice_id == user.practice_id
   def confirm_all? = true
