@@ -188,7 +188,7 @@ calls_with_outcomes_data = [
     retell_call_id: "call_009", recording_url: "https://recordings.example.com/call_009.mp3", transcript_url: "https://transcripts.example.com/call_009.txt" },
   # John Smith
   { first_name: "John",    last_name: "Smith",    procedure_code: "419", procedure_date: "2026-05-25",
-    attempt_number: 1, status: "escalated", started_at: "2026-05-26 09:00:00", duration_seconds: 389, language: "en",
+    attempt_number: 1, status: "followed_up", started_at: "2026-05-26 09:00:00", duration_seconds: 389, language: "en",
     pain_score: 8, bleeding: false, swelling: false, medication_compliant: false, instructions_understood: true,
     escalation_triggered: true, escalation_reason: "Patient reporting severe unmanaged pain (score 8/10). Not taking prescribed medication as directed. Requires urgent practitioner review.",
     ai_summary: "High pain score reported. Patient has not been taking prescribed antibiotics consistently. Escalated for practitioner follow-up.",
@@ -226,7 +226,7 @@ calls_with_outcomes_data = [
     retell_call_id: "call_015", recording_url: "https://recordings.example.com/call_015.mp3", transcript_url: "https://transcripts.example.com/call_015.txt" },
   # Carlos Rivera
   { first_name: "Carlos",  last_name: "Rivera",   procedure_code: "314", procedure_date: "2026-05-26",
-    attempt_number: 1, status: "escalated", started_at: "2026-05-27 09:00:00", duration_seconds: 356, language: "es",
+    attempt_number: 1, status: "followed_up", started_at: "2026-05-27 09:00:00", duration_seconds: 356, language: "es",
     pain_score: 5, bleeding: true, swelling: true, medication_compliant: false, instructions_understood: true,
     escalation_triggered: true, escalation_reason: "Active bleeding reported at extraction site. Patient not following post-op instructions regarding diet. Requires immediate practitioner contact.",
     ai_summary: "Bleeding and swelling present post-surgical extraction. Patient not adhering to dietary restrictions. Escalated for urgent review.",
@@ -359,6 +359,28 @@ calls_with_outcomes_data.each do |attrs|
 end
 
 ActiveRecord::Base.connection.reset_pk_sequence!("call_with_outcomes")
+
+# Follow-ups for already-actioned escalations
+admin_user = User.find_by!(email: "admin@example.com")
+
+followed_up_calls = [
+  { first_name: "John",   last_name: "Smith",  procedure_code: "419", procedure_date: "2026-05-25" },
+  { first_name: "Carlos", last_name: "Rivera", procedure_code: "314", procedure_date: "2026-05-26" }
+]
+
+followed_up_calls.each do |attrs|
+  patient = Patient.find_by!(first_name: attrs[:first_name], last_name: attrs[:last_name], practice_id: practice.id)
+  procedure = CompletedProcedure.find_by!(patient_id: patient.id, procedure_code: attrs[:procedure_code], procedure_date: attrs[:procedure_date])
+  call = CallWithOutcome.find_by!(completed_procedure_id: procedure.id)
+
+  FollowUp.find_or_create_by!(call_with_outcome: call) do |f|
+    f.patient_id  = patient.id
+    f.user_id     = admin_user.id
+    f.followed_up = true
+  end
+
+  puts "FollowUp: #{attrs[:procedure_code]} for #{patient.first_name} #{patient.last_name}"
+end
 
 # Scheduled Calls — status call_scheduled, no clinical data recorded yet
 scheduled_calls_data = [
