@@ -4,6 +4,7 @@ class PatientsController < ApplicationController
   def show
     @patient = Patient.includes(completed_procedures: :call_with_outcomes)
                       .find(params[:id])
+    authorize @patient
     @procedures = @patient.completed_procedures
                           .includes(:call_with_outcomes)
                           .order(procedure_date: :desc)
