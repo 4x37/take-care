@@ -294,3 +294,100 @@
     opacity: 0.85;
   }
 }
+
+// ── Add Completed Procedure panel ────────────────────────
+.cwo-add-procedure-panel {
+  background: #1d3461;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.cwo-add-procedure-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.cwo-add-procedure-body {
+  padding: 1.25rem;
+}
+
+.cwo-add-procedure-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.cwo-add-field { display: flex; flex-direction: column; gap: 0.3rem; }
+
+.cwo-add-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.65);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.cwo-add-input {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: #212529;
+  background: #fff;
+  border: none;
+  border-radius: 0.375rem;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+
+  &:focus { box-shadow: 0 0 0 3px rgba(255,198,90,0.4); }
+}
+
+.cwo-add-field--check { grid-column: span 3; }
+
+.cwo-add-optin {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(255,255,255,0.85);
+  font-size: 0.875rem;
+
+  input[type="checkbox"] { accent-color: #FFC65A; width: 16px; height: 16px; cursor: pointer; }
+  label { cursor: pointer; margin: 0; }
+}
+
+.cwo-add-procedure-footer {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.85rem 1.25rem;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+.cwo-btn-submit {
+  display: inline-block;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  background: #FFC65A;
+  border: none;
+  border-radius: 0.4rem;
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &:hover { background: #f0b840; }
+}
+
+.cwo-btn-outline--light {
+  color: rgba(255,255,255,0.85);
+  border-color: rgba(255,255,255,0.4);
+
+  &:hover {
+    color: #fff;
+    border-color: #fff;
+  }
+}
