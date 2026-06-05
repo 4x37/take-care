@@ -8,6 +8,19 @@ Bundler.require(*Rails.groups)
 
 module TakeCare
   class Application < Rails::Application
+    config.before_configuration do
+      if Rails.env.development?
+        env_file = Rails.root.join(".env")
+        if env_file.exist?
+          env_file.each_line do |line|
+            next if line.strip.empty? || line.start_with?("#")
+            key, value = line.chomp.split("=", 2)
+            ENV[key] ||= value
+          end
+        end
+      end
+    end
+
     config.generators do |generate|
       generate.assets false
       generate.helper false

@@ -5,6 +5,8 @@ class CompletedProcedure < ApplicationRecord
   belongs_to :patient
   has_many :call_with_outcomes, dependent: :destroy
 
+  after_create :schedule_follow_up_call
+
   def self.import_from_csv(file, practice)
     success_count = 0
     error_count   = 0
@@ -28,6 +30,33 @@ class CompletedProcedure < ApplicationRecord
     end
 
     { success: success_count, errors: error_count }
+  end
+
+  private
+
+  def schedule_follow_up_call
+    call_time = compute_call_scheduled_at(procedure_date, practice)
+
+    if call_time < Time.current
+      Rails.logger.warn "CompletedProcedure #{id}: scheduled call time is in the past — skipping auto-schedule"
+      return
+    end
+
+    update_column(:call_scheduled_at, call_time)
+    InitiateCallJob.set(wait_until: call_time).perform_later(id)
+  end
+
+  def compute_call_scheduled_at(procedure_date, practice)
+    Time.use_zone(practice.timezone) do
+      call_date = procedure_date + 1.day
+      Time.zone.local(
+        call_date.year,
+        call_date.month,
+        call_date.day,
+        practice.call_window_start.hour,
+        practice.call_window_start.min
+      )
+    end
   end
 
   private_class_method def self.find_or_create_patient(row, practice)

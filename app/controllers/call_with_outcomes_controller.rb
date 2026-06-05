@@ -1,16 +1,24 @@
 class CallWithOutcomesController < ApplicationController
   def index
-    authorize CallWithOutcome
-    # if params[:status] == "escalated"
-    #   @escalations = escalated_calls
-    #   render :escalations and return
-    # end
+    @days       = [1, 3, 7].include?(params[:days].to_i) ? params[:days].to_i : 3
+    date_range  = (Date.today - (@days - 1).days)..Date.today
 
-    @days = [1, 3, 7].include?(params[:days].to_i) ? params[:days].to_i : 3
-    @procedures = pipeline_procedures.where(procedure_date: (Date.today - (@days - 1).days)..Date.today)
+    base_calls = CallWithOutcome
+      .joins(completed_procedure: :patient)
+      .where(completed_procedures: { practice_id: current_practice.id, procedure_date: date_range })
+
+    @total_count        = base_calls.count
+    @scheduled_count    = base_calls.where(status: :call_scheduled).count
+    @patient_fine_count = base_calls.where(status: :patient_fine).count
+    @no_answer_count    = base_calls.where(status: :no_answer).count
+    @escalated_count    = base_calls.where(status: :escalated).count
+    @top_escalation     = base_calls.where(status: :escalated)
+                                    .includes(completed_procedure: :patient)
+                                    .order(created_at: :desc).first
+
+    @procedures = pipeline_procedures.where(procedure_date: date_range)
     @procedures = @procedures.where(language: params[:language]) if params[:language].present?
     @procedures = filter_by_status(@procedures) if params[:status].present?
-    @total_count = @procedures.count
     @new_procedure = CompletedProcedure.new
   end
   def escalations
