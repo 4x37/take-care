@@ -16,9 +16,49 @@
         <%= link_to "3 Days", call_with_outcomes_path(days: 3), class: "cwo-period-btn #{"active" if @days == 3}" %>
         <%= link_to "7 Days", call_with_outcomes_path(days: 7), class: "cwo-period-btn #{"active" if @days == 7}" %>
       </div>
-      <div class="d-flex gap-2">
+      <div class="d-flex align-items-center gap-2 flex-wrap">
         <%= link_to "Completed Procedures", completed_procedures_path, class: "cwo-btn-outline" %>
-        <button class="cwo-btn-outline" data-bs-toggle="modal" data-bs-target="#filterModal">Filter Timeline</button>
+
+        <div class="cwo-filter-wrapper" id="filterWrapper">
+          <button class="cwo-btn-outline cwo-filter-toggle" id="filterToggleBtn" type="button">
+            <i class="fa fa-sliders"></i>
+            Filter
+            <span class="cwo-filter-badge" id="filterBadge" style="display:none;"></span>
+            <i class="fa fa-chevron-down cwo-filter-chevron" id="filterChevron"></i>
+          </button>
+
+          <div class="cwo-filter-panel" id="filterPanel" style="display:none;">
+            <div class="cwo-filter-panel-header">Filter Pipeline</div>
+            <div class="cwo-filter-panel-body">
+              <div class="cwo-filter-group">
+                <label class="cwo-filter-label">Status</label>
+                <div class="cwo-filter-chips" id="statusChips">
+                  <button class="cwo-chip cwo-chip--active" data-value="">All</button>
+                  <button class="cwo-chip" data-value="call_scheduled">Scheduled</button>
+                  <button class="cwo-chip" data-value="no_answer">No Answer</button>
+                  <button class="cwo-chip" data-value="patient_fine">Patient Fine</button>
+                  <button class="cwo-chip" data-value="escalated">Escalated</button>
+                  <button class="cwo-chip" data-value="followed_up">Followed Up</button>
+                </div>
+              </div>
+              <div class="cwo-filter-group">
+                <label class="cwo-filter-label">Language</label>
+                <div class="cwo-filter-chips" id="langChips">
+                  <button class="cwo-chip cwo-chip--active" data-value="">All</button>
+                  <button class="cwo-chip" data-value="en">English</button>
+                  <button class="cwo-chip" data-value="es">Spanish</button>
+                  <button class="cwo-chip" data-value="zh">Mandarin</button>
+                  <button class="cwo-chip" data-value="ar">Arabic</button>
+                  <button class="cwo-chip" data-value="fr">French</button>
+                </div>
+              </div>
+            </div>
+            <div class="cwo-filter-panel-footer">
+              <button class="cwo-filter-clear-btn" id="clearFilters" type="button">Clear all</button>
+            </div>
+          </div>
+        </div>
+
         <button class="cwo-btn-primary" data-bs-toggle="collapse" data-bs-target="#addProcedurePanel" aria-expanded="false">
           <i class="fa fa-plus"></i> Add Completed Procedure
         </button>
@@ -135,18 +175,6 @@
     </div>
   </div>
 
-  <%# ── Active filter banner ── %>
-  <% if params[:language].present? || params[:status].present? %>
-    <div class="alert alert-info d-flex align-items-center gap-3 mb-3 py-2">
-      <span>
-        Filtered by:
-        <% if params[:language].present? %><strong><%= params[:language].upcase %></strong><% end %>
-        <% if params[:status].present? %><strong><%= params[:status].tr("_", " ").capitalize %></strong><% end %>
-      </span>
-      <%= link_to "Clear", call_with_outcomes_path(days: @days), class: "ms-auto text-decoration-none small" %>
-    </div>
-  <% end %>
-
   <%# ── Timeline queue table ── %>
   <div class="cwo-table-card">
     <div class="cwo-table-header">
@@ -187,7 +215,9 @@
               <% patient = procedure.patient %>
               <% avatar_palette = %w[#4f6ef7 #0891b2 #059669 #d97706 #7c3aed #e11d48 #0d9488 #b45309] %>
               <% avatar_bg = avatar_palette[patient.id % avatar_palette.size] %>
-              <tr class="cwo-row <%= 'cwo-row-overdue' if call_status == 'escalated' %>">
+              <tr class="cwo-row <%= 'cwo-row-overdue' if call_status == 'escalated' %>"
+                  data-status="<%= call_status %>"
+                  data-language="<%= procedure.language.to_s.downcase %>">
                 <td>
                   <div class="d-flex align-items-center gap-2">
                     <div class="cwo-avatar" style="background:<%= avatar_bg %>">
@@ -279,38 +309,107 @@
 
 </div>
 
-<%# ── Filter modal ── %>
-<div class="modal fade" id="filterModal" tabindex="-1" aria-labelledby="filterModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-sm">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="filterModalLabel">Filter Timeline</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <%= form_with url: call_with_outcomes_path, method: :get do |f| %>
-        <div class="modal-body">
-          <div class="mb-3">
-            <%= f.label :language, "Language", class: "form-label" %>
-            <%= f.select :language,
-                [["All Languages", ""], ["English", "English"], ["Spanish", "Spanish"],
-                 ["Mandarin", "Mandarin"], ["Other", "Other"]],
-                { selected: params[:language] },
-                class: "form-select" %>
-          </div>
-          <div class="mb-3">
-            <%= f.label :status, "Status", class: "form-label" %>
-            <%= f.select :status,
-                [["All Statuses", ""], ["Call Scheduled", "call_scheduled"],
-                 ["No Answer", "no_answer"], ["Patient Fine", "patient_fine"], ["Escalated", "escalated"]],
-                { selected: params[:status] },
-                class: "form-select" %>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <%= link_to "Clear", call_with_outcomes_path, class: "btn btn-outline-secondary" %>
-          <%= f.submit "Apply Filter", class: "btn btn-primary" %>
-        </div>
-      <% end %>
-    </div>
-  </div>
-</div>
+<script>
+document.addEventListener("turbo:load", function () {
+  var toggleBtn  = document.getElementById("filterToggleBtn");
+  var panel      = document.getElementById("filterPanel");
+  var chevron    = document.getElementById("filterChevron");
+  var badge      = document.getElementById("filterBadge");
+  var clearBtn   = document.getElementById("clearFilters");
+
+  var activeStatus = sessionStorage.getItem("cwo_filterStatus") || "";
+  var activeLang   = sessionStorage.getItem("cwo_filterLang")   || "";
+
+  // ── Toggle panel open/close ──
+  toggleBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var open = panel.style.display === "none";
+    panel.style.display = open ? "block" : "none";
+    chevron.style.transform = open ? "rotate(180deg)" : "";
+  });
+
+  document.addEventListener("click", function (e) {
+    if (!document.getElementById("filterWrapper").contains(e.target)) {
+      panel.style.display = "none";
+      chevron.style.transform = "";
+    }
+  });
+
+  // ── Chip click ──
+  function setupChips(groupId, storageKey, getCurrent, setCurrent) {
+    var group = document.getElementById(groupId);
+    group.querySelectorAll(".cwo-chip").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        setCurrent(chip.dataset.value);
+        sessionStorage.setItem(storageKey, chip.dataset.value);
+        refreshChips(group, chip.dataset.value);
+        applyFilters();
+      });
+    });
+    refreshChips(group, getCurrent());
+  }
+
+  function refreshChips(group, value) {
+    group.querySelectorAll(".cwo-chip").forEach(function (c) {
+      c.classList.toggle("cwo-chip--active", c.dataset.value === value);
+    });
+  }
+
+  setupChips("statusChips", "cwo_filterStatus",
+    function () { return activeStatus; },
+    function (v) { activeStatus = v; }
+  );
+  setupChips("langChips", "cwo_filterLang",
+    function () { return activeLang; },
+    function (v) { activeLang = v; }
+  );
+
+  clearBtn.addEventListener("click", function () {
+    activeStatus = ""; activeLang = "";
+    sessionStorage.removeItem("cwo_filterStatus");
+    sessionStorage.removeItem("cwo_filterLang");
+    refreshChips(document.getElementById("statusChips"), "");
+    refreshChips(document.getElementById("langChips"), "");
+    applyFilters();
+  });
+
+  // ── Filter logic ──
+  function langMatches(rowLang, selected) {
+    if (!selected) return true;
+    var map = { en: ["en"], es: ["es", "spanish"], zh: ["zh", "mandarin", "chinese"], ar: ["ar", "arabic"], fr: ["fr", "french"] };
+    var prefixes = map[selected] || [selected];
+    return prefixes.some(function (p) { return rowLang === p || rowLang.startsWith(p + "-"); });
+  }
+
+  function applyFilters() {
+    var active = activeStatus || activeLang;
+    var count  = (activeStatus ? 1 : 0) + (activeLang ? 1 : 0);
+    if (count > 0) {
+      badge.textContent = count;
+      badge.style.display = "inline-flex";
+      toggleBtn.classList.add("cwo-filter-toggle--active");
+    } else {
+      badge.style.display = "none";
+      toggleBtn.classList.remove("cwo-filter-toggle--active");
+    }
+
+    document.querySelectorAll("tr.cwo-row").forEach(function (row) {
+      var statusMatch = !activeStatus || row.dataset.status === activeStatus;
+      var langMatch   = langMatches(row.dataset.language || "", activeLang);
+      row.style.display = (statusMatch && langMatch) ? "" : "none";
+    });
+
+    document.querySelectorAll("tr.cwo-date-group-row").forEach(function (dateRow) {
+      var sibling = dateRow.nextElementSibling;
+      var anyVisible = false;
+      while (sibling && sibling.classList.contains("cwo-row")) {
+        if (sibling.style.display !== "none") { anyVisible = true; break; }
+        sibling = sibling.nextElementSibling;
+      }
+      dateRow.style.display = anyVisible ? "" : "none";
+    });
+  }
+
+  applyFilters();
+});
+</script>
