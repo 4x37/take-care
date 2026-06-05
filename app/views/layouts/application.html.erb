@@ -35,7 +35,7 @@
               <%= link_to "Escalations", escalations_call_with_outcomes_path, class: "portal-top-nav-link #{controller_name == 'call_with_outcomes' && action_name == 'escalations' ? 'active' : ''}" %>
               <%= link_to "Pipeline", call_with_outcomes_path, class: "portal-top-nav-link #{controller_name == 'call_with_outcomes' && action_name == 'index' ? 'active' : ''}" %>
               <%= link_to "All Patients", patients_path, class: "portal-top-nav-link #{controller_name == 'patients' && action_name == 'index' ? 'active' : ''}" %>
-              <%= link_to "History", "#", class: "portal-top-nav-link #{controller_name == 'history' ? 'active' : ''}" %>
+              <%= link_to "History", history_path, class: "portal-top-nav-link #{controller_name == 'pages' && action_name == 'history' ? 'active' : ''}" %>
             </nav>
             <button class="portal-header-btn-primary" data-bs-toggle="modal" data-bs-target="#uploadCsvModal">
               <i class="fa fa-upload"></i> Upload CSV

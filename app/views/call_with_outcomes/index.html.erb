@@ -321,6 +321,9 @@ document.addEventListener("turbo:load", function () {
   var badge      = document.getElementById("filterBadge");
   var clearBtn   = document.getElementById("clearFilters");
 
+  if (!toggleBtn || toggleBtn.dataset.initialized) return;
+  toggleBtn.dataset.initialized = "true";
+
   var activeStatus = sessionStorage.getItem("cwo_filterStatus") || "";
   var activeLang   = sessionStorage.getItem("cwo_filterLang")   || "";
 
