@@ -13,27 +13,16 @@ module Webhooks
       procedure = CompletedProcedure.find_by(id: params[:procedure_id])
       return render_not_found unless procedure
 
+      greeting = CGI.escapeHTML(build_greeting(procedure))
       render xml: <<~XML, status: :ok
         <?xml version="1.0" encoding="UTF-8"?>
         <Response>
           <Gather input="speech" action="#{base}/twilio/confirmed?procedure_id=#{procedure.id}" method="POST" timeout="5" speechTimeout="auto">
-            <Play>#{base}/twilio/tts/#{procedure.id}</Play>
+            <Say><prosody rate="fast">#{greeting}</prosody></Say>
           </Gather>
           <Hangup/>
         </Response>
       XML
-    end
-
-    # GET /twilio/tts/:id — greeting audio
-    def tts
-      procedure = CompletedProcedure.find_by(id: params[:id])
-      return head :not_found unless procedure
-
-      send_data DeepgramService.text_to_speech(build_greeting(procedure)),
-                type: "audio/mpeg", disposition: "inline"
-    rescue => e
-      Rails.logger.error "[TwilioController#tts] #{e.message}"
-      head :internal_server_error
     end
 
     # POST /twilio/confirmed — patient says "yes" to identity
@@ -51,27 +40,16 @@ module Webhooks
         XML
       end
 
+      reminders = CGI.escapeHTML(build_reminders(procedure))
       render xml: <<~XML, status: :ok
         <?xml version="1.0" encoding="UTF-8"?>
         <Response>
           <Gather input="speech" action="#{base}/twilio/instructions_ack?procedure_id=#{procedure.id}" method="POST" timeout="10" speechTimeout="auto">
-            <Play>#{base}/twilio/reminder_tts/#{procedure.id}</Play>
+            <Say><prosody rate="fast">#{reminders}</prosody></Say>
           </Gather>
           <Hangup/>
         </Response>
       XML
-    end
-
-    # GET /twilio/reminder_tts/:id — reminders audio
-    def reminder_tts
-      procedure = CompletedProcedure.find_by(id: params[:id])
-      return head :not_found unless procedure
-
-      send_data DeepgramService.text_to_speech(build_reminders(procedure)),
-                type: "audio/mpeg", disposition: "inline"
-    rescue => e
-      Rails.logger.error "[TwilioController#reminder_tts] #{e.message}"
-      head :internal_server_error
     end
 
     # POST /twilio/instructions_ack — logs instructions_understood, asks Q1
