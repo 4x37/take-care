@@ -277,16 +277,24 @@
   border-radius: 999px;
   cursor: pointer;
   transition: all 0.15s;
+  text-decoration: none;
 
   &:hover {
     border-color: #1d3461;
     color: #1d3461;
+    text-decoration: none;
   }
 
   &--active {
     background: #1d3461;
     color: #fff;
     border-color: #1d3461;
+
+    &:hover {
+      background: #162950;
+      color: #fff;
+      text-decoration: none;
+    }
   }
 }
 
@@ -306,6 +314,45 @@
   padding: 0;
 
   &:hover { color: #1d3461; text-decoration: underline; }
+}
+
+.cwo-page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #1d3461;
+  background: #fff;
+  border: 1.5px solid #dee2e6;
+  border-radius: 0.4rem;
+  text-decoration: none;
+  transition: all 0.15s;
+
+  &:hover { border-color: #1d3461; color: #1d3461; text-decoration: none; }
+  &--active { background: #1d3461; color: #fff; border-color: #1d3461; }
+}
+
+.cwo-active-filter-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #1d3461;
+  background: #e8edf5;
+  border-radius: 999px;
+}
+
+.cwo-active-filter-remove {
+  color: #6c757d;
+  text-decoration: none;
+  font-weight: 700;
+  line-height: 1;
+  &:hover { color: #1d3461; }
 }
 
 .cwo-btn-primary {

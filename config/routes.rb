@@ -9,6 +9,7 @@ Rails.application.routes.draw do
 
   root to: 'pages#landing'
   get '/dashboard', to: 'pages#home', as: :dashboard
+  get '/history',   to: 'pages#history', as: :history
 
     resources :patients, only: [:show, :update, :index, :create] do
     end

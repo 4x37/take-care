@@ -1,0 +1,247 @@
+<div class="cwo-summary">
+
+  <%# ── Page header ── %>
+  <div class="mb-3">
+    <h1 class="cwo-title">History</h1>
+    <p class="cwo-subtitle">All completed calls and their outcomes.</p>
+  </div>
+
+  <%# ── Search bar + Filter inline ── %>
+  <% filter_active = params[:range].present? || params[:language].present? %>
+  <%= form_with url: history_path, method: :get, local: true, class: "mb-4" do |f| %>
+    <%= f.hidden_field :range,    value: params[:range] %>
+    <%= f.hidden_field :language, value: params[:language] %>
+    <div class="d-flex gap-2 align-items-center" style="max-width: 640px;">
+      <div class="portal-search w-100">
+        <i class="fa fa-search portal-search-icon"></i>
+        <%= f.text_field :query, value: params[:query], placeholder: "Search by patient name…", class: "portal-search-input w-100" %>
+      </div>
+      <%= f.submit "Search", class: "cwo-btn-primary" %>
+      <% if params[:query].present? %>
+        <%= link_to "Clear", history_path(range: params[:range], language: params[:language]), class: "cwo-btn-outline" %>
+      <% end %>
+
+      <div class="cwo-filter-wrapper" id="filterWrapper">
+        <button class="cwo-btn-outline cwo-filter-toggle <%= 'cwo-filter-toggle--active' if filter_active %>"
+                id="filterToggleBtn" type="button">
+          <i class="fa fa-sliders"></i>
+          Filter
+          <% active_count = (params[:range].present? ? 1 : 0) + (params[:language].present? ? 1 : 0) %>
+          <% if active_count > 0 %>
+            <span class="cwo-filter-badge"><%= active_count %></span>
+          <% end %>
+          <i class="fa fa-chevron-down cwo-filter-chevron" id="filterChevron"></i>
+        </button>
+
+        <div class="cwo-filter-panel" id="filterPanel" style="display:none;">
+          <div class="cwo-filter-panel-header">Filter History</div>
+          <div class="cwo-filter-panel-body">
+
+            <div class="cwo-filter-group">
+              <label class="cwo-filter-label">Date Range</label>
+              <div class="cwo-filter-chips">
+                <%= link_to "All time",    history_path(query: params[:query], language: params[:language]),              class: "cwo-chip #{params[:range].blank? ? 'cwo-chip--active' : ''}" %>
+                <%= link_to "Last 7 days", history_path(query: params[:query], language: params[:language], range: "7"),  class: "cwo-chip #{params[:range] == '7'  ? 'cwo-chip--active' : ''}" %>
+                <%= link_to "Last 30 days",history_path(query: params[:query], language: params[:language], range: "30"), class: "cwo-chip #{params[:range] == '30' ? 'cwo-chip--active' : ''}" %>
+                <%= link_to "Last 3 months",history_path(query: params[:query], language: params[:language], range: "90"),class: "cwo-chip #{params[:range] == '90' ? 'cwo-chip--active' : ''}" %>
+              </div>
+            </div>
+
+            <div class="cwo-filter-group">
+              <label class="cwo-filter-label">Language</label>
+              <div class="cwo-filter-chips">
+                <%= link_to "All",      history_path(query: params[:query], range: params[:range]),                       class: "cwo-chip #{params[:language].blank? ? 'cwo-chip--active' : ''}" %>
+                <%= link_to "English",  history_path(query: params[:query], range: params[:range], language: "en"),       class: "cwo-chip #{params[:language] == 'en' ? 'cwo-chip--active' : ''}" %>
+                <%= link_to "Spanish",  history_path(query: params[:query], range: params[:range], language: "es"),       class: "cwo-chip #{params[:language] == 'es' ? 'cwo-chip--active' : ''}" %>
+                <%= link_to "Mandarin", history_path(query: params[:query], range: params[:range], language: "zh"),       class: "cwo-chip #{params[:language] == 'zh' ? 'cwo-chip--active' : ''}" %>
+                <%= link_to "Arabic",   history_path(query: params[:query], range: params[:range], language: "ar"),       class: "cwo-chip #{params[:language] == 'ar' ? 'cwo-chip--active' : ''}" %>
+              </div>
+            </div>
+
+          </div>
+          <% if filter_active %>
+            <div class="cwo-filter-panel-footer">
+              <%= link_to "Clear filters", history_path(query: params[:query]), class: "cwo-filter-clear-btn" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+
+  <%# ── Active filter tags ── %>
+  <% if params[:query].present? || filter_active %>
+    <div class="d-flex align-items-center gap-2 mb-3 flex-wrap">
+      <span class="text-muted small"><strong><%= @total_count %></strong> result<%= @total_count == 1 ? '' : 's' %></span>
+      <% if params[:range].present? %>
+        <% range_label = { "7" => "Last 7 days", "30" => "Last 30 days", "90" => "Last 3 months" }[params[:range]] %>
+        <span class="cwo-active-filter-tag">
+          <%= range_label %>
+          <%= link_to "×", history_path(query: params[:query], language: params[:language]), class: "cwo-active-filter-remove" %>
+        </span>
+      <% end %>
+      <% if params[:language].present? %>
+        <span class="cwo-active-filter-tag">
+          <%= params[:language].upcase %>
+          <%= link_to "×", history_path(query: params[:query], range: params[:range]), class: "cwo-active-filter-remove" %>
+        </span>
+      <% end %>
+    </div>
+  <% end %>
+
+  <%# ── Table ── %>
+  <div class="cwo-table-card">
+    <div class="cwo-table-header d-flex justify-content-between align-items-center">
+      <span class="cwo-section-label">CALL HISTORY</span>
+      <span class="text-muted" style="font-size:0.8rem;"><%= @total_count %> total</span>
+    </div>
+
+    <table class="cwo-table">
+      <thead class="cwo-thead">
+        <tr>
+          <th>Patient</th>
+          <th>Procedure</th>
+          <th>Call Date</th>
+          <th>Language</th>
+          <th>Outcome</th>
+          <th>Notes</th>
+          <th>Follow-up</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if @calls.empty? %>
+          <tr>
+            <td colspan="8" class="text-center text-muted py-4">No completed calls found.</td>
+          </tr>
+        <% else %>
+          <% avatar_palette = %w[#4f6ef7 #0891b2 #059669 #d97706 #7c3aed #e11d48 #0d9488 #b45309] %>
+          <% @calls.each do |call| %>
+            <% procedure  = call.completed_procedure %>
+            <% patient    = procedure.patient %>
+            <% avatar_bg  = avatar_palette[patient.id % avatar_palette.size] %>
+            <% follow_ups = call.follow_ups %>
+            <tr class="cwo-row">
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="cwo-avatar" style="background:<%= avatar_bg %>">
+                    <%= "#{patient.first_name&.first}#{patient.last_name&.first}" %>
+                  </div>
+                  <div>
+                    <div class="cwo-patient-name"><%= patient.first_name %> <%= patient.last_name %></div>
+                    <div class="dash-patient-id">ID: #<%= patient.id %></div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <% if procedure.procedure_name.present? %>
+                  <span class="cwo-procedure-badge"><%= procedure.procedure_name %></span>
+                <% end %>
+                <% if procedure.procedure_code.present? %>
+                  <small class="text-muted ms-1"><%= procedure.procedure_code %></small>
+                <% end %>
+                <% if procedure.procedure_name.blank? && procedure.procedure_code.blank? %>
+                  <span class="text-muted small">—</span>
+                <% end %>
+              </td>
+              <td class="text-muted small">
+                <%= (call.started_at || call.created_at).strftime("%b %-d, %Y %I:%M %p") %>
+              </td>
+              <td>
+                <% lang = call.language.presence || procedure.language %>
+                <% if lang.present? %>
+                  <span class="cwo-lang-badge"><%= lang.upcase %></span>
+                <% else %>
+                  <span class="text-muted small">—</span>
+                <% end %>
+              </td>
+              <td>
+                <% case call.status %>
+                <% when "no_answer" %>
+                  <span class="cwo-status-pill cwo-status-pill--no-answer">No Answer</span>
+                <% when "patient_fine" %>
+                  <span class="cwo-status-pill cwo-status-pill--fine">Patient Fine</span>
+                <% when "escalated" %>
+                  <span class="cwo-status-pill cwo-status-pill--escalated">Escalated</span>
+                <% when "followed_up" %>
+                  <span class="cwo-status-pill cwo-status-pill--followed-up">Followed Up</span>
+                <% else %>
+                  <span class="text-muted small">—</span>
+                <% end %>
+              </td>
+              <td style="max-width: 220px;">
+                <% note = call.ai_summary.presence || call.escalation_reason.presence %>
+                <% if note %>
+                  <span class="text-muted small" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;" title="<%= note %>">
+                    <%= note %>
+                  </span>
+                <% else %>
+                  <span class="text-muted small">—</span>
+                <% end %>
+              </td>
+              <td>
+                <% if follow_ups.any? %>
+                  <span class="badge <%= follow_ups.all?(&:followed_up?) ? 'bg-success' : 'bg-warning text-dark' %>">
+                    <%= follow_ups.all?(&:followed_up?) ? 'Done' : 'Pending' %>
+                  </span>
+                <% else %>
+                  <span class="text-muted small">—</span>
+                <% end %>
+              </td>
+              <td>
+                <%= link_to "Profile", patient_path(patient), class: "cwo-action-btn" %>
+              </td>
+            </tr>
+          <% end %>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <%# ── Pagination ── %>
+  <% if @total_pages > 1 %>
+    <div class="d-flex justify-content-center align-items-center gap-2 mt-4">
+      <% if @current_page > 1 %>
+        <%= link_to "← Prev", history_path(query: params[:query], range: params[:range], language: params[:language], page: @current_page - 1), class: "cwo-btn-outline" %>
+      <% end %>
+      <% ([1, @current_page - 2].max..[[@current_page + 2, @total_pages].min, @total_pages].min).each do |p| %>
+        <%= link_to p, history_path(query: params[:query], range: params[:range], language: params[:language], page: p),
+            class: "cwo-page-btn #{p == @current_page ? 'cwo-page-btn--active' : ''}" %>
+      <% end %>
+      <% if @current_page < @total_pages %>
+        <%= link_to "Next →", history_path(query: params[:query], range: params[:range], language: params[:language], page: @current_page + 1), class: "cwo-btn-outline" %>
+      <% end %>
+    </div>
+  <% end %>
+
+</div>
+
+<script>
+document.addEventListener("turbo:load", function () {
+  var toggleBtn = document.getElementById("filterToggleBtn");
+  var panel     = document.getElementById("filterPanel");
+  var chevron   = document.getElementById("filterChevron");
+  if (!toggleBtn || toggleBtn.dataset.initialized) return;
+  toggleBtn.dataset.initialized = "true";
+
+  if (toggleBtn.classList.contains("cwo-filter-toggle--active")) {
+    panel.style.display = "block";
+    chevron.style.transform = "rotate(180deg)";
+  }
+
+  toggleBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var open = panel.style.display === "none";
+    panel.style.display = open ? "block" : "none";
+    chevron.style.transform = open ? "rotate(180deg)" : "";
+  });
+
+  document.addEventListener("click", function (e) {
+    var wrapper = document.getElementById("filterWrapper");
+    if (wrapper && !wrapper.contains(e.target)) {
+      panel.style.display = "none";
+      chevron.style.transform = "";
+    }
+  });
+});
+</script>
