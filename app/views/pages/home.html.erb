@@ -159,11 +159,33 @@
         </div>
       </div>
 
-      <%# PLACEHOLDER: Weekly Efficiency — needs real resolved-rate stats %>
       <div class="dash-efficiency-card">
         <div class="dash-efficiency-label">WEEKLY EFFICIENCY</div>
-        <div class="dash-efficiency-number">87% Resolved</div>
-        <p class="dash-efficiency-sub">You're 5% ahead of last month's follow-up targets.</p>
+        <% weekly_resolved = @weekly_fine_count + @weekly_escalated_count %>
+        <% weekly_pct      = @weekly_total_count > 0 ? (weekly_resolved.to_f / @weekly_total_count * 100).round : 0 %>
+        <div class="dash-efficiency-number"><%= weekly_pct %>% Resolved</div>
+
+        <% fine_pct      = @weekly_total_count > 0 ? (@weekly_fine_count.to_f      / @weekly_total_count * 100).round(1) : 0 %>
+        <% escalated_pct = @weekly_total_count > 0 ? (@weekly_escalated_count.to_f / @weekly_total_count * 100).round(1) : 0 %>
+        <div class="dash-efficiency-bar">
+          <% if fine_pct > 0 %>
+            <div class="dash-efficiency-segment dash-efficiency-segment--fine"
+                 style="width: <%= fine_pct %>%"
+                 title="Patient Fine: <%= @weekly_fine_count %>"></div>
+          <% end %>
+          <% if escalated_pct > 0 %>
+            <div class="dash-efficiency-segment dash-efficiency-segment--escalated"
+                 style="width: <%= escalated_pct %>%"
+                 title="Escalated: <%= @weekly_escalated_count %>"></div>
+          <% end %>
+        </div>
+
+        <div class="dash-efficiency-legend">
+          <span class="dash-legend-dot dash-legend-dot--fine"></span>
+          <span><%= @weekly_fine_count %> Patient Fine</span>
+          <span class="dash-legend-dot dash-legend-dot--escalated ms-2"></span>
+          <span><%= @weekly_escalated_count %> Escalated</span>
+        </div>
       </div>
 
     </div>
