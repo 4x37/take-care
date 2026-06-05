@@ -1,4 +1,12 @@
 class CompletedProceduresController < ApplicationController
+  # Manual trigger — bypasses the 24hr schedule for retries or same-day urgent calls
+  def call
+    completed_procedure = CompletedProcedure.find(params[:id])
+    InitiateCallJob.perform_later(completed_procedure.id)
+    redirect_to completed_procedures_path,
+                notice: "Manual call queued for #{completed_procedure.patient.first_name} #{completed_procedure.patient.last_name}."
+  end
+
   def create
     patient = find_or_build_patient
     patient.save!
