@@ -82,6 +82,22 @@
   &::placeholder { color: #adb5bd; }
 }
 
+.fp-icon-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.fp-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  color: #1d3461;
+  background: rgba(29, 52, 97, 0.08);
+  border-radius: 50%;
+  padding: 0.6rem;
+  box-sizing: content-box;
+}
+
 .devise-remember {
   display: flex;
   align-items: center;
