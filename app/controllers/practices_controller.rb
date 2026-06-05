@@ -1,7 +1,7 @@
 class PracticesController < ApplicationController
-  layout "practices"
   skip_before_action :authenticate_user!, only: [:new, :create]
   after_action :verify_authorized, except: %i[new create]
+  layout :pick_layout
 
   def new
     @practice = Practice.new
@@ -24,7 +24,26 @@ class PracticesController < ApplicationController
     render :new, status: :unprocessable_entity
   end
 
+  def edit
+    @practice = current_practice
+    authorize @practice
+  end
+
+  def update
+    @practice = current_practice
+    authorize @practice
+    if @practice.update(practice_params)
+      redirect_to edit_practices_path, notice: "Settings saved."
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
   private
+
+  def pick_layout
+    action_name.in?(%w[new create]) ? "practices" : "application"
+  end
 
   def user_params
     params.require(:user).permit(:email, :password, :password_confirmation)
