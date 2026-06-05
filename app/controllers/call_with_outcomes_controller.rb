@@ -21,9 +21,10 @@ class CallWithOutcomesController < ApplicationController
     @procedures = filter_by_status(@procedures) if params[:status].present?
     @new_procedure = CompletedProcedure.new
   end
- def escalations
-  @escalations = escalated_calls
- end
+  def escalations
+    authorize CallWithOutcome, :escalations?
+    @escalations = escalated_calls
+  end
   def show
   end
 

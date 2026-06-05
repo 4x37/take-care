@@ -3,7 +3,7 @@ require "csv"
 class CompletedProcedure < ApplicationRecord
   belongs_to :practice
   belongs_to :patient
-  has_many :call_with_outcomes
+  has_many :call_with_outcomes, dependent: :destroy
 
   after_create :schedule_follow_up_call
 

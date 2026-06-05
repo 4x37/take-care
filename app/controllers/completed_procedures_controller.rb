@@ -5,15 +5,25 @@ class CompletedProceduresController < ApplicationController
     InitiateCallJob.perform_later(completed_procedure.id)
     redirect_to completed_procedures_path,
                 notice: "Manual call queued for #{completed_procedure.patient.first_name} #{completed_procedure.patient.last_name}."
+  def new
+    authorize CompletedProcedure
+    @procedure = CompletedProcedure.new
   end
 
   def create
+    authorize CompletedProcedure
     patient = find_or_build_patient
     patient.save!
 
     @procedure = build_procedure(patient)
 
     if @procedure.save
+      CallWithOutcome.create!(
+        completed_procedure: @procedure,
+        status: :call_scheduled,
+        language: @procedure.language,
+        attempt_number: 1
+      )
       redirect_to call_with_outcomes_path, notice: "Patient added to today's pipeline."
     else
       redirect_to call_with_outcomes_path,
@@ -23,11 +33,13 @@ class CompletedProceduresController < ApplicationController
 
   def destroy
     @procedure = current_practice.completed_procedures.find(params[:id])
+    authorize @procedure
     @procedure.destroy
     redirect_to call_with_outcomes_path, notice: "Patient removed from pipeline."
   end
   
   def index
+    authorize CompletedProcedure
     @completed_procedures = CompletedProcedure
       .includes(:patient)
       .left_joins(:call_with_outcomes)
@@ -37,6 +49,7 @@ class CompletedProceduresController < ApplicationController
   end
 
   def confirm_all
+    authorize CompletedProcedure, :confirm_all?
     unconfirmed = CompletedProcedure
       .where(practice: current_practice)
       .left_joins(:call_with_outcomes)
@@ -58,6 +71,7 @@ class CompletedProceduresController < ApplicationController
   end
 
   def bulk_import
+    authorize CompletedProcedure, :bulk_import?
     file = params[:file]
 
     if file.blank?
@@ -87,26 +101,31 @@ class CompletedProceduresController < ApplicationController
     )
     if patient.new_record?
       patient.practice_id = current_practice.id
-      patient.first_name  = procedure_params[:first_name]
-      patient.last_name   = procedure_params[:last_name]
-      patient.language    = procedure_params[:language]
+      patient.first_name    = procedure_params[:first_name]
+      patient.last_name     = procedure_params[:last_name]
+      patient.date_of_birth = procedure_params[:date_of_birth]
+      patient.opt_in        = procedure_params[:opt_in] == "1"
+      patient.language      = procedure_params[:language]
     end
     patient
   end
 
   def build_procedure(patient)
     current_practice.completed_procedures.build(
-      patient: patient,
-      procedure_name: procedure_params[:procedure_name],
-      procedure_date: Date.today,
-      language: procedure_params[:language],
+      patient:              patient,
+      procedure_name:       procedure_params[:procedure_name],
+      procedure_code:       procedure_params[:procedure_code],
+      procedure_date:       procedure_params[:procedure_date].presence || Date.today,
+      language:             procedure_params[:language],
       patient_phone_number: procedure_params[:patient_phone_number]
     )
   end
 
   def procedure_params
     params.require(:completed_procedure).permit(
-      :first_name, :last_name, :patient_phone_number, :procedure_name, :language
+      :first_name, :last_name, :date_of_birth, :opt_in,
+      :patient_phone_number, :language,
+      :procedure_name, :procedure_code, :procedure_date
     )
   end 
 end

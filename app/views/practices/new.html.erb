@@ -1,119 +1,230 @@
-<div class="setup-page">
+<div class="setup-split">
 
-  <h1 class="setup-heading">Clinic Account Setup</h1>
-  <p class="setup-subheading">Complete the clinical registration to enable seamless practice management.</p>
+  <%# ── Left panel ──────────────────────────────────────── %>
+  <div class="setup-left">
+    <div class="setup-left-logo">
+      <%= image_tag "Take Care (1).svg", alt: "Take Care", class: "setup-left-logo-img" %>
+    </div>
 
-  <% if @practice.errors.any? || @user.errors.any? %>
-    <div class="setup-errors mt-3">
-      <ul>
-        <% @user.errors.full_messages.each do |message| %>
-          <li><%= message %></li>
-        <% end %>
-        <% @practice.errors.full_messages.each do |message| %>
-          <li><%= message %></li>
-        <% end %>
+    <div class="setup-left-body">
+      <h1 class="setup-left-heading">The procedure ends.<br>The care doesn't.</h1>
+      <p class="setup-left-sub">Set up your clinic account and start delivering post-operative support that patients actually feel.</p>
+
+      <ul class="setup-trust-list">
+        <li><i class="fa fa-bell"></i> Automated post-op follow-up calls</li>
+        <li><i class="fa fa-exclamation-triangle"></i> 24/7 escalation alerts to your team</li>
+        <li><i class="fa fa-users"></i> Full patient recovery timeline</li>
+        <li><i class="fa fa-bar-chart"></i> Outcomes dashboard for your practice</li>
       </ul>
     </div>
-  <% end %>
+  </div>
 
-  <%= form_with url: practices_path, method: :post, class: "mt-4" do |f| %>
+  <%# ── Right panel ─────────────────────────────────────── %>
+  <div class="setup-right">
+    <div class="setup-right-inner">
 
-    <div class="setup-card">
-      <div class="setup-card-header">Your Login Details</div>
-      <div class="setup-card-body">
-        <div class="setup-field">
-          <label class="setup-label" for="user_email">Email</label>
-          <%= text_field_tag "user[email]", @user.email, class: "setup-input", id: "user_email", type: "email", autocomplete: "email" %>
-        </div>
-        <div class="setup-field-row">
-          <div class="setup-field">
-            <label class="setup-label" for="user_password">Password</label>
-            <%= password_field_tag "user[password]", nil, class: "setup-input", id: "user_password", autocomplete: "new-password" %>
-          </div>
-          <div class="setup-field">
-            <label class="setup-label" for="user_password_confirmation">Confirm Password</label>
-            <%= password_field_tag "user[password_confirmation]", nil, class: "setup-input", id: "user_password_confirmation", autocomplete: "new-password" %>
-          </div>
-        </div>
+      <div class="setup-right-header">
+        <h2 class="setup-right-heading">Create your clinic account</h2>
+        <p class="setup-right-sub">Already have an account? <%= link_to "Sign in", new_user_session_path, class: "setup-signin-link" %></p>
       </div>
+
+      <% if @practice.errors.any? || @user.errors.any? %>
+        <div class="setup-errors">
+          <ul>
+            <% @user.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+            <% @practice.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <%= form_with url: practices_path, method: :post, id: "setup-form" do %>
+
+        <%# Login Details %>
+        <div class="setup-section">
+          <div class="setup-section-label">Login Details</div>
+          <div class="setup-field">
+            <label class="setup-label" for="user_email">Email address</label>
+            <%= text_field_tag "user[email]", @user.email, class: "setup-input", id: "user_email", type: "email", autocomplete: "email", placeholder: "you@yourclinic.com" %>
+          </div>
+          <div class="setup-field-row">
+            <div class="setup-field">
+              <label class="setup-label" for="user_password">Password</label>
+              <%= password_field_tag "user[password]", nil, class: "setup-input", id: "user_password", autocomplete: "new-password", placeholder: "Min. 6 characters" %>
+            </div>
+            <div class="setup-field">
+              <label class="setup-label" for="user_password_confirmation">Confirm password</label>
+              <%= password_field_tag "user[password_confirmation]", nil, class: "setup-input", id: "user_password_confirmation", autocomplete: "new-password", placeholder: "Repeat password" %>
+            </div>
+          </div>
+        </div>
+
+        <%# Practice Details %>
+        <div class="setup-section">
+          <div class="setup-section-label">Practice Details</div>
+          <div class="setup-field">
+            <label class="setup-label" for="practice_name">Practice name</label>
+            <%= text_field_tag "practice[name]", @practice.name, class: "setup-input", id: "practice_name", placeholder: "e.g. City Dental Group" %>
+          </div>
+          <div class="setup-field-row">
+            <div class="setup-field">
+              <label class="setup-label" for="practice_display_name">Display name</label>
+              <%= text_field_tag "practice[display_name]", @practice.display_name, class: "setup-input", id: "practice_display_name", placeholder: "Shown to patients" %>
+            </div>
+            <div class="setup-field">
+              <label class="setup-label" for="practice_contact_email">Admin email</label>
+              <%= email_field_tag "practice[contact_email]", @practice.contact_email, class: "setup-input", id: "practice_contact_email", placeholder: "admin@yourclinic.com" %>
+            </div>
+          </div>
+
+          <%# Phone with dial code %>
+          <div class="setup-field">
+            <label class="setup-label">Clinic phone</label>
+            <div class="setup-phone-row">
+              <div class="ss-wrap" style="width: 200px; flex-shrink: 0;">
+                <input type="text" class="setup-input ss-search" placeholder="Country code" autocomplete="off">
+                <input type="hidden" id="phone_dial_code" value="">
+                <div class="ss-dropdown">
+                  <% dial_codes.each do |label, code| %>
+                    <div class="ss-option" data-value="<%= code %>"><%= label %></div>
+                  <% end %>
+                </div>
+              </div>
+              <%= text_field_tag "phone_local", nil, class: "setup-input", id: "phone_local", placeholder: "Phone number", style: "flex: 1;" %>
+              <%= hidden_field_tag "practice[phone_number]", @practice.phone_number, id: "practice_phone_number" %>
+            </div>
+          </div>
+
+          <%# Country %>
+          <div class="setup-field-row">
+            <div class="setup-field">
+              <label class="setup-label">Country</label>
+              <div class="ss-wrap">
+                <input type="text" class="setup-input ss-search" placeholder="Search country..." autocomplete="off" value="<%= @practice.region %>">
+                <input type="hidden" name="practice[region]" value="<%= @practice.region %>">
+                <div class="ss-dropdown">
+                  <% all_countries.each do |country| %>
+                    <div class="ss-option" data-value="<%= country %>"><%= country %></div>
+                  <% end %>
+                </div>
+              </div>
+            </div>
+
+            <%# Timezone %>
+            <div class="setup-field">
+              <label class="setup-label">Timezone</label>
+              <div class="ss-wrap">
+                <input type="text" class="setup-input ss-search" placeholder="Search timezone..." autocomplete="off" value="<%= @practice.timezone %>">
+                <input type="hidden" name="practice[timezone]" value="<%= @practice.timezone %>">
+                <div class="ss-dropdown">
+                  <% formatted_timezones.each do |label, value| %>
+                    <div class="ss-option" data-value="<%= value %>"><%= label %></div>
+                  <% end %>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <%# Call Settings %>
+        <div class="setup-section">
+          <div class="setup-section-label">Automated Call Window</div>
+          <div class="setup-field-row">
+            <div class="setup-field">
+              <label class="setup-label" for="practice_call_window_start">Start time</label>
+              <%= time_field_tag "practice[call_window_start]", @practice.call_window_start, class: "setup-input", id: "practice_call_window_start" %>
+            </div>
+            <div class="setup-field">
+              <label class="setup-label" for="practice_call_window_end">End time</label>
+              <%= time_field_tag "practice[call_window_end]", @practice.call_window_end, class: "setup-input", id: "practice_call_window_end" %>
+            </div>
+          </div>
+        </div>
+
+        <%# Legal %>
+        <div class="setup-section">
+          <div class="setup-section-label">Legal &amp; Compliance</div>
+          <div class="setup-check">
+            <%= check_box_tag "practice[consent_confirmed]", "1", @practice.consent_confirmed, id: "practice_consent_confirmed", required: true %>
+            <label for="practice_consent_confirmed">I consent to the automated handling of patient data for the purposes of dental care coordination.</label>
+          </div>
+          <div class="setup-check">
+            <%= check_box_tag "practice[terms_accepted]", "1", false, id: "practice_terms_accepted", required: true %>
+            <label for="practice_terms_accepted">I agree to the Terms of Service and Privacy Policy.</label>
+          </div>
+          <div class="setup-check">
+            <%= check_box_tag "practice[ai_disclaimer_accepted]", "1", @practice.ai_disclaimer_accepted, id: "practice_ai_disclaimer_accepted", required: true %>
+            <label for="practice_ai_disclaimer_accepted">I acknowledge that Take Care uses generative AI to assist in patient communication and is not a substitute for clinical judgment.</label>
+          </div>
+        </div>
+
+        <%= submit_tag "Complete Setup", class: "setup-submit-btn" %>
+
+      <% end %>
     </div>
-
-    <div class="setup-card">
-      <div class="setup-card-header">Practice Core Details</div>
-      <div class="setup-card-body">
-        <div class="setup-field">
-          <label class="setup-label" for="practice_name">Practice Name</label>
-          <%= text_field_tag "practice[name]", @practice.name, class: "setup-input", id: "practice_name" %>
-        </div>
-        <div class="setup-field-row">
-          <div class="setup-field">
-            <label class="setup-label" for="practice_region">Region</label>
-            <%= text_field_tag "practice[region]", @practice.region, class: "setup-input", id: "practice_region" %>
-          </div>
-          <div class="setup-field">
-            <label class="setup-label" for="practice_timezone">Timezone</label>
-            <%= text_field_tag "practice[timezone]", @practice.timezone, class: "setup-input", id: "practice_timezone" %>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="setup-card">
-      <div class="setup-card-header">Contact Information</div>
-      <div class="setup-card-body">
-        <div class="setup-field">
-          <label class="setup-label" for="practice_contact_email">Admin Email</label>
-          <%= email_field_tag "practice[contact_email]", @practice.contact_email, class: "setup-input", id: "practice_contact_email" %>
-        </div>
-        <div class="setup-field-row">
-          <div class="setup-field">
-            <label class="setup-label" for="practice_display_name">Display Name</label>
-            <%= text_field_tag "practice[display_name]", @practice.display_name, class: "setup-input", id: "practice_display_name" %>
-          </div>
-          <div class="setup-field">
-            <label class="setup-label" for="practice_phone_number">Clinic Phone</label>
-            <%= telephone_field_tag "practice[phone_number]", @practice.phone_number, class: "setup-input", id: "practice_phone_number" %>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="setup-card">
-      <div class="setup-card-header">Automated Call Settings</div>
-      <div class="setup-card-body">
-        <div class="setup-field-row">
-          <div class="setup-field">
-            <label class="setup-label" for="practice_call_window_start">Call Window Start</label>
-            <%= time_field_tag "practice[call_window_start]", @practice.call_window_start, class: "setup-input", id: "practice_call_window_start" %>
-          </div>
-          <div class="setup-field">
-            <label class="setup-label" for="practice_call_window_end">Call Window End</label>
-            <%= time_field_tag "practice[call_window_end]", @practice.call_window_end, class: "setup-input", id: "practice_call_window_end" %>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="setup-card">
-      <div class="setup-card-header">Legal &amp; Compliance</div>
-      <div class="setup-card-body">
-        <div class="setup-check">
-          <%= check_box_tag "practice[consent_confirmed]", "1", @practice.consent_confirmed, id: "practice_consent_confirmed", required: true %>
-          <label for="practice_consent_confirmed">I consent to the automated handling of patient data for the purposes of dental care coordination.</label>
-        </div>
-        <div class="setup-check">
-          <%= check_box_tag "practice[terms_accepted]", "1", false, id: "practice_terms_accepted", required: true %>
-          <label for="practice_terms_accepted">I agree to the Terms of Service and Privacy Policy.</label>
-        </div>
-        <div class="setup-check">
-          <%= check_box_tag "practice[ai_disclaimer_accepted]", "1", @practice.ai_disclaimer_accepted, id: "practice_ai_disclaimer_accepted", required: true %>
-          <label for="practice_ai_disclaimer_accepted">I acknowledge the AI Disclaimer. Take Care uses generative AI to assist in patient communication and is not a substitute for clinical judgment.</label>
-        </div>
-      </div>
-    </div>
-
-    <%= submit_tag "Complete Setup", class: "setup-submit-btn" %>
-
-  <% end %>
+  </div>
 
 </div>
+
+<script>
+document.addEventListener("turbo:load", initSetupSelects);
+document.addEventListener("DOMContentLoaded", initSetupSelects);
+
+function initSetupSelects() {
+  document.querySelectorAll(".ss-wrap").forEach(function(wrap) {
+    var search = wrap.querySelector(".ss-search");
+    var hidden = wrap.querySelector("input[type=hidden]");
+    var dropdown = wrap.querySelector(".ss-dropdown");
+    var options = dropdown.querySelectorAll(".ss-option");
+
+    if (!search || !dropdown) return;
+
+    search.addEventListener("focus", function() {
+      dropdown.classList.add("ss-open");
+      search.select();
+      filterOptions("");
+    });
+
+    search.addEventListener("input", function() {
+      filterOptions(search.value);
+      if (hidden) hidden.value = "";
+    });
+
+    options.forEach(function(opt) {
+      opt.addEventListener("mousedown", function(e) {
+        e.preventDefault();
+        search.value = opt.textContent;
+        if (hidden) hidden.value = opt.dataset.value;
+        dropdown.classList.remove("ss-open");
+      });
+    });
+
+    document.addEventListener("click", function(e) {
+      if (!wrap.contains(e.target)) dropdown.classList.remove("ss-open");
+    });
+
+    function filterOptions(q) {
+      var lower = q.toLowerCase();
+      options.forEach(function(opt) {
+        opt.style.display = opt.textContent.toLowerCase().includes(lower) ? "" : "none";
+      });
+    }
+  });
+
+  // Combine dial code + local number into practice[phone_number] on submit
+  var form = document.getElementById("setup-form");
+  if (form) {
+    form.addEventListener("submit", function() {
+      var dialCode = document.getElementById("phone_dial_code");
+      var local = document.getElementById("phone_local");
+      var combined = document.getElementById("practice_phone_number");
+      if (dialCode && local && combined) {
+        combined.value = (dialCode.value + " " + local.value).trim();
+      }
+    });
+  }
+}
+</script>
