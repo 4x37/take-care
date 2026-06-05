@@ -41,9 +41,9 @@ class InitiateCallJob < ApplicationJob
                        practice.call_window_end.present?
 
     now       = Time.use_zone(practice.timezone) { Time.zone.now }
-    now_mins  = now.hour * 60 + now.min
-    start_mins = practice.call_window_start.hour * 60 + practice.call_window_start.min
-    end_mins   = practice.call_window_end.hour * 60 + practice.call_window_end.min
+    now_mins = (now.hour * 60) + now.min
+    start_mins = (practice.call_window_start.hour * 60) + practice.call_window_start.min
+    end_mins   = (practice.call_window_end.hour * 60) + practice.call_window_end.min
 
     now_mins.between?(start_mins, end_mins)
   end

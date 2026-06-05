@@ -5,6 +5,8 @@ class CompletedProceduresController < ApplicationController
     InitiateCallJob.perform_later(completed_procedure.id)
     redirect_to completed_procedures_path,
                 notice: "Manual call queued for #{completed_procedure.patient.first_name} #{completed_procedure.patient.last_name}."
+  end
+
   def new
     authorize CompletedProcedure
     @procedure = CompletedProcedure.new

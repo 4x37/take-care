@@ -265,6 +265,10 @@
                       <%= link_to "Profile", patient_path(patient), class: "cwo-action-btn" %>
                     <% end %>
                     <% if call_status == "call_scheduled" %>
+                      <%= button_to "Call Now", call_completed_procedure_path(procedure),
+                          method: :post,
+                          data: { turbo_confirm: "Trigger a call now for #{patient.first_name} #{patient.last_name}?" },
+                          class: "cwo-action-btn cwo-action-btn-call" %>
                       <%= link_to "✕", completed_procedure_path(procedure),
                           data: { turbo_method: :delete, turbo_confirm: "Remove #{patient.first_name} #{patient.last_name} from the pipeline?" },
                           class: "cwo-action-btn cwo-action-btn-danger" %>
