@@ -19,8 +19,6 @@
       <div class="d-flex gap-2">
         <%= link_to "Completed Procedures", completed_procedures_path, class: "cwo-btn-outline" %>
         <button class="cwo-btn-outline" data-bs-toggle="modal" data-bs-target="#filterModal">Filter Timeline</button>
-        <%= link_to "Add Patient", "#", class: "cwo-btn-primary",
-            data: { bs_toggle: "modal", bs_target: "#addPatientModal" } %>
         <button class="cwo-btn-primary" data-bs-toggle="collapse" data-bs-target="#addProcedurePanel" aria-expanded="false">
           <i class="fa fa-plus"></i> Add Completed Procedure
         </button>
@@ -283,58 +281,6 @@
     </table>
   </div>
 
-</div>
-
-<%# ── Add Patient modal ── %>
-<div class="modal fade" id="addPatientModal" tabindex="-1" aria-labelledby="addPatientModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="addPatientModalLabel">Add Patient to Pipeline</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <%= form_with url: completed_procedures_path, method: :post do |f| %>
-        <div class="modal-body">
-          <div class="mb-3">
-            <%= f.label :first_name, "First Name", class: "form-label" %>
-            <%= f.text_field :first_name,
-                name: "completed_procedure[first_name]",
-                class: "form-control", placeholder: "e.g. Maria", required: true %>
-          </div>
-          <div class="mb-3">
-            <%= f.label :last_name, "Last Name", class: "form-label" %>
-            <%= f.text_field :last_name,
-                name: "completed_procedure[last_name]",
-                class: "form-control", placeholder: "e.g. Garcia", required: true %>
-          </div>
-          <div class="mb-3">
-            <%= f.label :patient_phone_number, "Phone Number", class: "form-label" %>
-            <%= f.telephone_field :patient_phone_number,
-                name: "completed_procedure[patient_phone_number]",
-                class: "form-control", placeholder: "e.g. 555-867-5309", required: true %>
-          </div>
-          <div class="mb-3">
-            <%= f.label :procedure_name, "Procedure", class: "form-label" %>
-            <%= f.text_field :procedure_name,
-                name: "completed_procedure[procedure_name]",
-                class: "form-control", placeholder: "e.g. Root Canal", required: true %>
-          </div>
-          <div class="mb-3">
-            <%= f.label :language, "Language", class: "form-label" %>
-            <%= f.select :language,
-                [["English", "English"], ["Spanish", "Spanish"],
-                 ["Mandarin", "Mandarin"], ["Other", "Other"]],
-                { prompt: "Select language" },
-                name: "completed_procedure[language]", class: "form-select", required: true %>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
-          <%= f.submit "Add to Pipeline", class: "btn btn-primary" %>
-        </div>
-      <% end %>
-    </div>
-  </div>
 </div>
 
 <%# ── Filter modal ── %>

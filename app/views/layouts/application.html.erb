@@ -34,21 +34,19 @@
               <%= link_to "Dashboard", dashboard_path, class: "portal-top-nav-link #{controller_name == 'pages' && action_name == 'home' ? 'active' : ''}" %>
               <%= link_to "Escalations", escalations_call_with_outcomes_path, class: "portal-top-nav-link #{controller_name == 'call_with_outcomes' && action_name == 'escalations' ? 'active' : ''}" %>
               <%= link_to "Pipeline", call_with_outcomes_path, class: "portal-top-nav-link #{controller_name == 'call_with_outcomes' && action_name == 'index' ? 'active' : ''}" %>
+              <%= link_to "All Patients", patients_path, class: "portal-top-nav-link #{controller_name == 'patients' && action_name == 'index' ? 'active' : ''}" %>
               <%= link_to "History", "#", class: "portal-top-nav-link #{controller_name == 'history' ? 'active' : ''}" %>
             </nav>
-            <%= link_to new_completed_procedure_path, class: "portal-header-btn-outline" do %>
-              <i class="fa fa-plus"></i> Add Patient
-            <% end %>
             <button class="portal-header-btn-primary" data-bs-toggle="modal" data-bs-target="#uploadCsvModal">
               <i class="fa fa-upload"></i> Upload CSV
             </button>
           </div>
 
           <div class="portal-header-right">
-            <div class="portal-search">
+            <%= form_with url: patients_path, method: :get, local: true, class: "portal-search" do |f| %>
               <i class="fa fa-search portal-search-icon"></i>
-              <input type="text" placeholder="Search Patient" class="portal-search-input">
-            </div>
+              <%= f.text_field :query, placeholder: "Search Patient", class: "portal-search-input", value: (params[:query] if controller_name == 'patients') %>
+            <% end %>
             <div class="portal-avatar-circle"></div>
             <%= link_to destroy_user_session_path, data: { turbo_method: :delete }, class: "portal-header-icon" do %>
               <i class="fa fa-sign-out"></i>

@@ -20,6 +20,11 @@
       <span>Pipeline</span>
     <% end %>
 
+    <%= link_to patients_path, class: "sidebar-nav-link #{controller_name == 'patients' && action_name == 'index' ? 'active' : ''}" do %>
+      <i class="fa fa-users"></i>
+      <span>All Patients</span>
+    <% end %>
+
     <%= link_to "#", class: "sidebar-nav-link #{controller_name == 'history' ? 'active' : ''}" do %>
       <i class="fa fa-history"></i>
       <span>History</span>

@@ -26,9 +26,9 @@ class CompletedProceduresController < ApplicationController
         language: @procedure.language,
         attempt_number: 1
       )
-      redirect_to call_with_outcomes_path, notice: "Patient added to today's pipeline."
+      redirect_to patients_path, notice: "Patient added successfully."
     else
-      redirect_to call_with_outcomes_path,
+      redirect_to patients_path,
                   alert: "Could not add patient: #{@procedure.errors.full_messages.to_sentence}"
     end
   end
