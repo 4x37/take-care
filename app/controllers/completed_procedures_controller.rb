@@ -98,6 +98,7 @@ class CompletedProceduresController < ApplicationController
       patient.first_name    = procedure_params[:first_name]
       patient.last_name     = procedure_params[:last_name]
       patient.date_of_birth = procedure_params[:date_of_birth]
+      patient.opt_in        = procedure_params[:opt_in] == "1"
       patient.language      = procedure_params[:language]
     end
     patient
@@ -105,17 +106,20 @@ class CompletedProceduresController < ApplicationController
 
   def build_procedure(patient)
     current_practice.completed_procedures.build(
-      patient: patient,
-      procedure_name: procedure_params[:procedure_name],
-      procedure_date: Date.today,
-      language: procedure_params[:language],
+      patient:              patient,
+      procedure_name:       procedure_params[:procedure_name],
+      procedure_code:       procedure_params[:procedure_code],
+      procedure_date:       procedure_params[:procedure_date].presence || Date.today,
+      language:             procedure_params[:language],
       patient_phone_number: procedure_params[:patient_phone_number]
     )
   end
 
   def procedure_params
     params.require(:completed_procedure).permit(
-      :first_name, :last_name, :date_of_birth, :patient_phone_number, :language
+      :first_name, :last_name, :date_of_birth, :opt_in,
+      :patient_phone_number, :language,
+      :procedure_name, :procedure_code, :procedure_date
     )
   end 
 end
