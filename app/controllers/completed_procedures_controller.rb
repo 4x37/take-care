@@ -5,6 +5,8 @@ class CompletedProceduresController < ApplicationController
     InitiateCallJob.perform_later(completed_procedure.id)
     redirect_to completed_procedures_path,
                 notice: "Manual call queued for #{completed_procedure.patient.first_name} #{completed_procedure.patient.last_name}."
+  end
+
   def new
     authorize CompletedProcedure
     @procedure = CompletedProcedure.new
@@ -24,9 +26,9 @@ class CompletedProceduresController < ApplicationController
         language: @procedure.language,
         attempt_number: 1
       )
-      redirect_to call_with_outcomes_path, notice: "Patient added to today's pipeline."
+      redirect_to patients_path, notice: "Patient added successfully."
     else
-      redirect_to call_with_outcomes_path,
+      redirect_to patients_path,
                   alert: "Could not add patient: #{@procedure.errors.full_messages.to_sentence}"
     end
   end

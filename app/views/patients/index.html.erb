@@ -1,0 +1,154 @@
+<div class="cwo-summary">
+
+  <div class="d-flex justify-content-between align-items-start mb-4">
+    <div>
+      <h1 class="cwo-title">All Patients</h1>
+      <p class="cwo-subtitle">
+        <% if params[:query].present? %>
+          Showing results for <strong>"<%= params[:query] %>"</strong> — <%= @patients.size %> patient<%= @patients.size == 1 ? '' : 's' %> found.
+        <% else %>
+          <%= @patients.size %> patient<%= @patients.size == 1 ? '' : 's' %> in your practice.
+        <% end %>
+      </p>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+      <button class="cwo-btn-primary" data-bs-toggle="modal" data-bs-target="#addPatientModal">
+        <i class="fa fa-plus"></i> Add Patient
+      </button>
+    </div>
+  </div>
+
+  <%# Search bar %>
+  <%= form_with url: patients_path, method: :get, local: true, class: "mb-4" do |f| %>
+    <div class="d-flex gap-2" style="max-width: 480px;">
+      <div class="portal-search w-100">
+        <i class="fa fa-search portal-search-icon"></i>
+        <%= f.text_field :query, value: params[:query], placeholder: "Search by name…", class: "portal-search-input w-100" %>
+      </div>
+      <%= f.submit "Search", class: "cwo-btn-primary" %>
+      <% if params[:query].present? %>
+        <%= link_to "Clear", patients_path, class: "cwo-btn-outline" %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div class="cwo-table-card">
+    <div class="cwo-table-header">
+      <span class="cwo-section-label">PATIENT DIRECTORY</span>
+    </div>
+
+    <table class="cwo-table">
+      <thead class="cwo-thead">
+        <tr>
+          <th>Patient</th>
+          <th>Phone</th>
+          <th>Date of Birth</th>
+          <th>Language</th>
+          <th>Opt-In</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if @patients.empty? %>
+          <tr>
+            <td colspan="6" class="text-center text-muted py-4">
+              <% if params[:query].present? %>
+                No patients found for "<%= params[:query] %>".
+              <% else %>
+                No patients yet.
+              <% end %>
+            </td>
+          </tr>
+        <% else %>
+          <% avatar_palette = %w[#4f6ef7 #0891b2 #059669 #d97706 #7c3aed #e11d48 #0d9488 #b45309] %>
+          <% @patients.each do |patient| %>
+            <% avatar_bg = avatar_palette[patient.id % avatar_palette.size] %>
+            <tr class="cwo-row">
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="cwo-avatar" style="background:<%= avatar_bg %>">
+                    <%= "#{patient.first_name&.first}#{patient.last_name&.first}" %>
+                  </div>
+                  <div>
+                    <div class="cwo-patient-name"><%= patient.first_name %> <%= patient.last_name %></div>
+                    <div class="dash-patient-id">ID: #<%= patient.id %></div>
+                  </div>
+                </div>
+              </td>
+              <td class="text-muted small"><%= patient.phone_number.presence || "—" %></td>
+              <td class="text-muted small"><%= patient.date_of_birth&.strftime("%b %-d, %Y") || "—" %></td>
+              <td>
+                <% if patient.language.present? %>
+                  <span class="cwo-lang-badge"><%= patient.language.upcase %></span>
+                <% else %>
+                  <span class="text-muted small">—</span>
+                <% end %>
+              </td>
+              <td>
+                <% if patient.opt_in %>
+                  <span class="badge bg-success">Yes</span>
+                <% else %>
+                  <span class="badge bg-secondary">No</span>
+                <% end %>
+              </td>
+              <td>
+                <%= link_to "View Profile", patient_path(patient), class: "cwo-action-btn" %>
+              </td>
+            </tr>
+          <% end %>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<div class="modal fade" id="addPatientModal" tabindex="-1" aria-labelledby="addPatientModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="addPatientModalLabel">Add Patient</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <%= form_with url: patients_path, method: :post do |f| %>
+        <div class="modal-body">
+          <div class="mb-3">
+            <%= f.label :first_name, "First Name", class: "form-label" %>
+            <%= f.text_field :first_name, name: "patient[first_name]",
+                class: "form-control", placeholder: "e.g. Maria", required: true %>
+          </div>
+          <div class="mb-3">
+            <%= f.label :last_name, "Last Name", class: "form-label" %>
+            <%= f.text_field :last_name, name: "patient[last_name]",
+                class: "form-control", placeholder: "e.g. Garcia", required: true %>
+          </div>
+          <div class="mb-3">
+            <%= f.label :phone_number, "Phone Number", class: "form-label" %>
+            <%= f.telephone_field :phone_number, name: "patient[phone_number]",
+                class: "form-control", placeholder: "e.g. +15550001234" %>
+          </div>
+          <div class="mb-3">
+            <%= f.label :date_of_birth, "Date of Birth", class: "form-label" %>
+            <%= f.date_field :date_of_birth, name: "patient[date_of_birth]",
+                class: "form-control" %>
+          </div>
+          <div class="mb-3">
+            <%= f.label :language, "Language", class: "form-label" %>
+            <%= f.select :language,
+                [["English", "English"], ["Spanish", "Spanish"], ["Mandarin", "Mandarin"], ["Other", "Other"]],
+                { prompt: "Select language" },
+                name: "patient[language]", class: "form-select" %>
+          </div>
+          <div class="mb-3 form-check">
+            <%= f.check_box :opt_in, name: "patient[opt_in]", class: "form-check-input", id: "patient_opt_in" %>
+            <%= f.label :opt_in, "Patient has consented to follow-up calls", class: "form-check-label", for: "patient_opt_in" %>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <%= f.submit "Add Patient", class: "btn btn-primary" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

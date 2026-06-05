@@ -10,7 +10,7 @@ Rails.application.routes.draw do
   root to: 'pages#landing'
   get '/dashboard', to: 'pages#home', as: :dashboard
 
-    resources :patients, only: [:show, :update, :index] do
+    resources :patients, only: [:show, :update, :index, :create] do
     end
 
     resources :completed_procedures, only: [:index, :new, :create, :show, :destroy] do
