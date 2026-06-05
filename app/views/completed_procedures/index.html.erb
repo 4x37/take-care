@@ -1,57 +1,90 @@
-<div class="container py-5">
+<div class="cwo-summary">
 
   <div class="d-flex justify-content-between align-items-center mb-4">
-    <h2 class="mb-0">Completed Procedures</h2>
-    <div class="d-flex gap-2">
-      <%= link_to "Upload CSV", "#", class: "btn btn-primary btn-sm",
-            data: { bs_toggle: "modal", bs_target: "#uploadCsvModal" } %>
+    <div>
+      <h1 class="cwo-title">Completed Procedures</h1>
+      <p class="cwo-subtitle">Procedures awaiting confirmation into the call pipeline.</p>
+    </div>
+    <div class="cwo-header-actions">
       <%= button_to "Confirm All",
             confirm_all_completed_procedures_path,
             method: :post,
-            class: "btn btn-success btn-sm",
+            class: "cwo-header-action-btn cwo-btn-outline",
             data: { turbo_confirm: "Add all unconfirmed procedures to the call pipeline?" } %>
-      <%= link_to "Call Pipeline", call_with_outcomes_path, class: "btn btn-outline-primary btn-sm" %>
-      <%= link_to "Back to Dashboard", root_path, class: "btn btn-outline-secondary btn-sm" %>
-    </div>
-  </div>
-
-  <div class="card shadow-sm">
-    <div class="card-header d-flex justify-content-between align-items-center">
-      <h5 class="mb-0">All Records</h5>
-      <span class="badge bg-secondary"><%= @completed_procedures.size %> records</span>
-    </div>
-    <div class="card-body p-0">
-      <% if @completed_procedures.any? %>
-        <div class="table-responsive">
-          <table class="table table-hover mb-0">
-            <thead class="table-light">
-              <tr>
-                <th>Patient Name</th>
-                <th>Phone Number</th>
-                <th>Procedure Code</th>
-                <th>Procedure Date</th>
-                <th>Language</th>
-              </tr>
-            </thead>
-            <tbody>
-              <% @completed_procedures.each do |cp| %>
-                <tr>
-                  <td><%= "#{cp.patient.first_name} #{cp.patient.last_name}" %></td>
-                  <td><%= cp.patient_phone_number %></td>
-                  <td><%= cp.procedure_code %></td>
-                  <td><%= cp.procedure_date&.strftime("%d %b %Y") %></td>
-                  <td><%= cp.language %></td>
-                </tr>
-              <% end %>
-            </tbody>
-          </table>
-        </div>
-      <% else %>
-        <p class="text-muted p-4 mb-0">Add CSV to schedule your follow ups :)</p>
+      <%= link_to call_with_outcomes_path, class: "cwo-header-action-btn cwo-btn-outline" do %>
+        <i class="fa fa-phone"></i> Call Pipeline
       <% end %>
     </div>
   </div>
 
-</div>
+  <div class="cwo-table-card">
+    <div class="cwo-table-header d-flex justify-content-between align-items-center">
+      <span class="cwo-section-label">ALL RECORDS</span>
+      <span class="text-muted" style="font-size:0.8rem;"><%= @completed_procedures.size %> record<%= @completed_procedures.size == 1 ? '' : 's' %></span>
+    </div>
 
-<%# Upload CSV modal is rendered globally in the application layout %>
+    <% if @completed_procedures.any? %>
+      <table class="cwo-table">
+        <thead class="cwo-thead">
+          <tr>
+            <th>Patient</th>
+            <th>Phone</th>
+            <th>Procedure</th>
+            <th>Date</th>
+            <th>Language</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @completed_procedures.each do |cp| %>
+            <% patient = cp.patient %>
+            <% avatar_palette = %w[#4f6ef7 #0891b2 #059669 #d97706 #7c3aed #e11d48 #0d9488 #b45309] %>
+            <% avatar_bg = avatar_palette[patient.id % avatar_palette.size] %>
+            <tr class="cwo-row">
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="cwo-avatar" style="background:<%= avatar_bg %>">
+                    <%= "#{patient.first_name&.first}#{patient.last_name&.first}" %>
+                  </div>
+                  <div>
+                    <div class="cwo-patient-name"><%= patient.first_name %> <%= patient.last_name %></div>
+                    <div class="dash-patient-id">ID: #<%= patient.id %></div>
+                  </div>
+                </div>
+              </td>
+              <td class="text-muted small"><%= cp.patient_phone_number.presence || "—" %></td>
+              <td>
+                <% if cp.procedure_name.present? %>
+                  <span class="cwo-procedure-badge"><%= cp.procedure_name %></span>
+                <% end %>
+                <% if cp.procedure_code.present? %>
+                  <small class="text-muted ms-1"><%= cp.procedure_code %></small>
+                <% end %>
+                <% if cp.procedure_name.blank? && cp.procedure_code.blank? %>
+                  <span class="text-muted small">—</span>
+                <% end %>
+              </td>
+              <td class="text-muted small"><%= cp.procedure_date&.strftime("%b %-d, %Y") || "—" %></td>
+              <td>
+                <% if cp.language.present? %>
+                  <span class="cwo-lang-badge"><%= cp.language.upcase %></span>
+                <% else %>
+                  <span class="text-muted small">—</span>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <div class="d-flex flex-column align-items-center py-5 text-center">
+        <i class="fa fa-inbox" style="font-size:2.5rem;color:#dee2e6;margin-bottom:1rem;"></i>
+        <div style="font-size:1rem;font-weight:700;color:#1d3461;margin-bottom:0.35rem;">No unconfirmed procedures</div>
+        <p class="text-muted small mb-3">Upload a CSV to import patients and procedures.</p>
+        <button class="cwo-btn-primary" data-bs-toggle="modal" data-bs-target="#uploadCsvModal">
+          <i class="fa fa-upload"></i> Upload CSV
+        </button>
+      </div>
+    <% end %>
+  </div>
+
+</div>

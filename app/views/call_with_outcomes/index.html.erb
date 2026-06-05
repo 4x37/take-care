@@ -1,23 +1,22 @@
 <div class="cwo-summary">
 
   <%# ── Page header ── %>
-  <div class="d-flex justify-content-between align-items-start mb-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+
+    <%# Left: title, subtitle, toggle + filter %>
     <div>
       <h1 class="cwo-title">Scheduled Call Pipeline</h1>
-      <p class="cwo-subtitle">
+      <p class="cwo-subtitle mb-1">
         Showing procedures from the last
         <strong><%= @days == 1 ? "day" : "#{@days} days" %></strong>
         (<%= @days == 1 ? Date.today.strftime("%b %-d") : "#{(Date.today - (@days - 1).days).strftime("%b %-d")} – #{Date.today.strftime("%b %-d")}" %>).
       </p>
-    </div>
-    <div class="d-flex align-items-center gap-3">
-      <div class="cwo-period-toggle">
-        <%= link_to "1 Day",  call_with_outcomes_path(days: 1), class: "cwo-period-btn #{"active" if @days == 1}" %>
-        <%= link_to "3 Days", call_with_outcomes_path(days: 3), class: "cwo-period-btn #{"active" if @days == 3}" %>
-        <%= link_to "7 Days", call_with_outcomes_path(days: 7), class: "cwo-period-btn #{"active" if @days == 7}" %>
-      </div>
-      <div class="d-flex align-items-center gap-2 flex-wrap">
-        <%= link_to "Completed Procedures", completed_procedures_path, class: "cwo-btn-outline" %>
+      <div class="d-flex align-items-center gap-2 mt-1">
+        <div class="cwo-period-toggle">
+          <%= link_to "1 Day",  call_with_outcomes_path(days: 1), class: "cwo-period-btn #{"active" if @days == 1}" %>
+          <%= link_to "3 Days", call_with_outcomes_path(days: 3), class: "cwo-period-btn #{"active" if @days == 3}" %>
+          <%= link_to "7 Days", call_with_outcomes_path(days: 7), class: "cwo-period-btn #{"active" if @days == 7}" %>
+        </div>
 
         <div class="cwo-filter-wrapper" id="filterWrapper">
           <button class="cwo-btn-outline cwo-filter-toggle" id="filterToggleBtn" type="button">
@@ -58,12 +57,18 @@
             </div>
           </div>
         </div>
-
-        <button class="cwo-btn-primary" data-bs-toggle="collapse" data-bs-target="#addProcedurePanel" aria-expanded="false">
-          <i class="fa fa-plus"></i> Add Completed Procedure
-        </button>
       </div>
+
     </div>
+
+    <%# Right: two equal-width action buttons %>
+    <div class="cwo-header-actions">
+      <%= link_to "Completed Procedures", completed_procedures_path, class: "cwo-header-action-btn cwo-btn-outline" %>
+      <button class="cwo-header-action-btn cwo-btn-primary" data-bs-toggle="collapse" data-bs-target="#addProcedurePanel" aria-expanded="false">
+        <i class="fa fa-plus"></i> Add Completed Procedure
+      </button>
+    </div>
+
   </div>
 
   <%# ── Add Completed Procedure panel ── %>
