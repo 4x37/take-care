@@ -261,6 +261,18 @@
   }
 }
 
+.cwo-action-btn-call {
+  border-color: #1d3461;
+  color: #1d3461;
+
+  &:hover {
+    background: #1d3461;
+    color: #fff;
+    border-color: #1d3461;
+    text-decoration: none;
+  }
+}
+
 // ── Escalation banner ────────────────────────────────────
 .cwo-esc-banner {
   display: flex;
