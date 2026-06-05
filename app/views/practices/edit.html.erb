@@ -1,0 +1,212 @@
+<div class="cwo-summary">
+
+  <div class="mb-4">
+    <h1 class="cwo-title">Settings</h1>
+    <p class="cwo-subtitle">Manage your practice profile, call schedule, and account.</p>
+  </div>
+
+  <% if notice %>
+    <div class="alert alert-success d-flex align-items-center gap-2 mb-4 py-2 px-3" style="border-radius:0.5rem;font-size:0.875rem;">
+      <i class="fa fa-check-circle"></i> <%= notice %>
+    </div>
+  <% end %>
+
+  <%# ── Practice Profile ── %>
+  <div class="settings-card mb-4">
+    <div class="settings-card-header">
+      <i class="fa fa-building settings-card-icon"></i>
+      <div class="flex-grow-1">
+        <div class="settings-card-title">Practice Profile</div>
+        <div class="settings-card-sub">Your clinic's public-facing details</div>
+      </div>
+      <button class="settings-edit-btn" onclick="toggleSection('profile')" id="profile-edit-btn" type="button">
+        <i class="fa fa-pencil"></i> Edit details
+      </button>
+    </div>
+
+    <%# Display mode %>
+    <div class="settings-card-body" id="profile-display">
+      <div class="settings-display-grid">
+        <div class="settings-display-item">
+          <span class="settings-display-label">Practice Name</span>
+          <span class="settings-display-value"><%= @practice.name.presence || "—" %></span>
+        </div>
+        <div class="settings-display-item">
+          <span class="settings-display-label">Display Name</span>
+          <span class="settings-display-value"><%= @practice.display_name.presence || "—" %></span>
+        </div>
+        <div class="settings-display-item">
+          <span class="settings-display-label">Contact Email</span>
+          <span class="settings-display-value"><%= @practice.contact_email.presence || "—" %></span>
+        </div>
+        <div class="settings-display-item">
+          <span class="settings-display-label">Phone Number</span>
+          <span class="settings-display-value"><%= @practice.phone_number.presence || "—" %></span>
+        </div>
+      </div>
+    </div>
+
+    <%# Edit mode (hidden by default) %>
+    <%= form_with model: @practice, url: practices_path, method: :patch do |f| %>
+      <div class="settings-card-body" id="profile-form" style="display:none;">
+        <div class="settings-grid">
+          <div class="settings-field">
+            <label class="settings-label">Practice Name</label>
+            <%= f.text_field :name, class: "settings-input", placeholder: "e.g. Smile Dental Clinic" %>
+          </div>
+          <div class="settings-field">
+            <label class="settings-label">Display Name</label>
+            <%= f.text_field :display_name, class: "settings-input", placeholder: "e.g. Smile Dental" %>
+          </div>
+          <div class="settings-field">
+            <label class="settings-label">Contact Email</label>
+            <%= f.email_field :contact_email, class: "settings-input", placeholder: "e.g. hello@clinic.com" %>
+          </div>
+          <div class="settings-field">
+            <label class="settings-label">Phone Number</label>
+            <%= f.telephone_field :phone_number, class: "settings-input", placeholder: "e.g. +1 555 000 1234" %>
+          </div>
+        </div>
+        <div class="settings-form-actions">
+          <%= f.submit "Save", class: "cwo-btn-primary" %>
+          <button type="button" class="cwo-btn-outline" onclick="toggleSection('profile')">Cancel</button>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <%# ── Call Window ── %>
+  <div class="settings-card mb-4">
+    <div class="settings-card-header">
+      <i class="fa fa-clock-o settings-card-icon"></i>
+      <div class="flex-grow-1">
+        <div class="settings-card-title">Call Window</div>
+        <div class="settings-card-sub">Hours during which automated follow-up calls are placed</div>
+      </div>
+      <button class="settings-edit-btn" onclick="toggleSection('callwindow')" id="callwindow-edit-btn" type="button">
+        <i class="fa fa-pencil"></i> Edit details
+      </button>
+    </div>
+
+    <%# Display mode %>
+    <div class="settings-card-body" id="callwindow-display">
+      <div class="settings-display-grid">
+        <div class="settings-display-item">
+          <span class="settings-display-label">Start Time</span>
+          <span class="settings-display-value"><%= @practice.call_window_start&.strftime("%I:%M %p") || "—" %></span>
+        </div>
+        <div class="settings-display-item">
+          <span class="settings-display-label">End Time</span>
+          <span class="settings-display-value"><%= @practice.call_window_end&.strftime("%I:%M %p") || "—" %></span>
+        </div>
+        <div class="settings-display-item">
+          <span class="settings-display-label">Timezone</span>
+          <span class="settings-display-value"><%= @practice.timezone.presence || "—" %></span>
+        </div>
+      </div>
+    </div>
+
+    <%# Edit mode %>
+    <%= form_with model: @practice, url: practices_path, method: :patch do |f| %>
+      <div class="settings-card-body" id="callwindow-form" style="display:none;">
+        <div class="settings-grid">
+          <div class="settings-field">
+            <label class="settings-label">Start Time</label>
+            <%= f.time_field :call_window_start, class: "settings-input" %>
+          </div>
+          <div class="settings-field">
+            <label class="settings-label">End Time</label>
+            <%= f.time_field :call_window_end, class: "settings-input" %>
+          </div>
+          <div class="settings-field" style="grid-column: 1 / -1;">
+            <label class="settings-label">Timezone</label>
+            <%= f.select :timezone,
+                ActiveSupport::TimeZone.all.map { |tz| [tz.to_s, tz.name] },
+                { selected: @practice.timezone },
+                class: "settings-input" %>
+          </div>
+        </div>
+        <p class="settings-hint">Changes take effect on the next scheduled call.</p>
+        <div class="settings-form-actions">
+          <%= f.submit "Save", class: "cwo-btn-primary" %>
+          <button type="button" class="cwo-btn-outline" onclick="toggleSection('callwindow')">Cancel</button>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <%# ── Account / Credentials ── %>
+  <div class="settings-card">
+    <div class="settings-card-header">
+      <i class="fa fa-lock settings-card-icon"></i>
+      <div class="flex-grow-1">
+        <div class="settings-card-title">Account & Password</div>
+        <div class="settings-card-sub">Update your login email or password</div>
+      </div>
+      <button class="settings-edit-btn" onclick="toggleSection('account')" id="account-edit-btn" type="button">
+        <i class="fa fa-pencil"></i> Edit details
+      </button>
+    </div>
+
+    <%# Display mode %>
+    <div class="settings-card-body" id="account-display">
+      <div class="settings-display-grid">
+        <div class="settings-display-item">
+          <span class="settings-display-label">Email</span>
+          <span class="settings-display-value"><%= current_user.email %></span>
+        </div>
+        <div class="settings-display-item">
+          <span class="settings-display-label">Password</span>
+          <span class="settings-display-value">••••••••</span>
+        </div>
+      </div>
+    </div>
+
+    <%# Edit mode — Devise registration update %>
+    <%= form_with url: user_registration_path, method: :patch do |f| %>
+      <div class="settings-card-body" id="account-form" style="display:none;">
+        <div class="settings-grid">
+          <div class="settings-field">
+            <label class="settings-label">New Email</label>
+            <%= f.email_field :email, name: "user[email]", value: current_user.email, class: "settings-input" %>
+          </div>
+          <div class="settings-field">
+            <label class="settings-label">New Password <span style="color:#9ca3af;font-weight:400;">(leave blank to keep current)</span></label>
+            <%= f.password_field :password, name: "user[password]", class: "settings-input", placeholder: "New password" %>
+          </div>
+          <div class="settings-field">
+            <label class="settings-label">Confirm New Password</label>
+            <%= f.password_field :password_confirmation, name: "user[password_confirmation]", class: "settings-input", placeholder: "Confirm new password" %>
+          </div>
+          <div class="settings-field">
+            <label class="settings-label">Current Password <span style="color:#dc2626;">*</span></label>
+            <%= f.password_field :current_password, name: "user[current_password]", class: "settings-input", placeholder: "Required to save changes", required: true %>
+          </div>
+        </div>
+        <div class="settings-form-actions">
+          <%= f.submit "Update Account", class: "cwo-btn-primary" %>
+          <button type="button" class="cwo-btn-outline" onclick="toggleSection('account')">Cancel</button>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+</div>
+
+<script>
+document.addEventListener("turbo:load", function () {
+  window.toggleSection = function (section) {
+    var display = document.getElementById(section + "-display");
+    var form    = document.getElementById(section + "-form");
+    var btn     = document.getElementById(section + "-edit-btn");
+    if (!display || !form) return;
+
+    var editing = form.style.display === "none";
+    display.style.display = editing ? "none"  : "";
+    form.style.display    = editing ? ""      : "none";
+    btn.innerHTML = editing
+      ? '<i class="fa fa-times"></i> Cancel'
+      : '<i class="fa fa-pencil"></i> Edit details';
+  };
+});
+</script>

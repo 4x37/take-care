@@ -1006,3 +1006,161 @@
   font-size: 0.78rem;
   color: #6c757d;
 }
+
+// ── Settings page ─────────────────────────────────────────
+.settings-card {
+  background: #fff;
+  border: 1px solid #e9ecef;
+  border-radius: 0.6rem;
+  overflow: hidden;
+}
+
+.settings-card-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.5rem;
+  border-bottom: 1px solid #f0f0f0;
+  background: #fafbfc;
+}
+
+.settings-card-icon {
+  font-size: 1.1rem;
+  color: #1d3461;
+  width: 1.5rem;
+  text-align: center;
+}
+
+.settings-card-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1d3461;
+}
+
+.settings-card-sub {
+  font-size: 0.78rem;
+  color: #6c757d;
+  margin-top: 0.1rem;
+}
+
+.settings-card-body {
+  padding: 1.5rem;
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.settings-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.settings-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #1d3461;
+}
+
+.settings-input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: #212529;
+  background: #fff;
+  border: 1.5px solid #dee2e6;
+  border-radius: 0.4rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  appearance: auto;
+
+  &:focus {
+    outline: none;
+    border-color: #1d3461;
+    box-shadow: 0 0 0 3px rgba(29, 52, 97, 0.08);
+  }
+}
+
+.settings-hint {
+  font-size: 0.78rem;
+  color: #9ca3af;
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+}
+
+.settings-save-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.settings-account-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.settings-account-value {
+  font-size: 0.9rem;
+  color: #212529;
+  font-weight: 500;
+  margin-top: 0.15rem;
+}
+
+.settings-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #1d3461;
+  background: #f0f3f8;
+  border: 1.5px solid #d0daea;
+  border-radius: 0.4rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  flex-shrink: 0;
+
+  &:hover {
+    background: #e2e8f4;
+    border-color: #1d3461;
+  }
+}
+
+.settings-display-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem 1.5rem;
+}
+
+.settings-display-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.settings-display-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #9ca3af;
+}
+
+.settings-display-value {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #1d3461;
+}
+
+.settings-form-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #f0f0f0;
+}
