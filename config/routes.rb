@@ -36,8 +36,8 @@ Rails.application.routes.draw do
 
   # Twilio webhook endpoints — must be publicly accessible (ngrok in development)
   post "/twilio/twiml",            to: "webhooks/twilio#twiml",            as: :twilio_twiml
-post "/twilio/confirmed",        to: "webhooks/twilio#confirmed",      as: :twilio_confirmed
-post "/twilio/instructions_ack", to: "webhooks/twilio#instructions_ack", as: :twilio_instructions_ack
+  post "/twilio/confirmed",        to: "webhooks/twilio#confirmed",        as: :twilio_confirmed
+  post "/twilio/instructions_ack", to: "webhooks/twilio#instructions_ack", as: :twilio_instructions_ack
   post "/twilio/pain_score",       to: "webhooks/twilio#pain_score",      as: :twilio_pain_score
   post "/twilio/swelling",         to: "webhooks/twilio#swelling",        as: :twilio_swelling
   post "/twilio/bleeding",         to: "webhooks/twilio#bleeding",        as: :twilio_bleeding

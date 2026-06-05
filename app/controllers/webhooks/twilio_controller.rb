@@ -13,12 +13,12 @@ module Webhooks
       procedure = CompletedProcedure.find_by(id: params[:procedure_id])
       return render_not_found unless procedure
 
-      greeting_text = CGI.escapeHTML(build_greeting(procedure))
+      greeting = CGI.escapeHTML(build_greeting(procedure))
       render xml: <<~XML, status: :ok
         <?xml version="1.0" encoding="UTF-8"?>
         <Response>
           <Gather input="speech" action="#{base}/twilio/confirmed?procedure_id=#{procedure.id}" method="POST" timeout="5" speechTimeout="auto">
-            <Say><prosody rate="fast">#{greeting_text}</prosody></Say>
+            <Say><prosody rate="fast">#{greeting}</prosody></Say>
           </Gather>
           <Hangup/>
         </Response>
@@ -40,12 +40,12 @@ module Webhooks
         XML
       end
 
-      reminder_text = CGI.escapeHTML(build_reminders(procedure))
+      reminders = CGI.escapeHTML(build_reminders(procedure))
       render xml: <<~XML, status: :ok
         <?xml version="1.0" encoding="UTF-8"?>
         <Response>
           <Gather input="speech" action="#{base}/twilio/instructions_ack?procedure_id=#{procedure.id}" method="POST" timeout="10" speechTimeout="auto">
-            <Say><prosody rate="fast">#{reminder_text}</prosody></Say>
+            <Say><prosody rate="fast">#{reminders}</prosody></Say>
           </Gather>
           <Hangup/>
         </Response>
