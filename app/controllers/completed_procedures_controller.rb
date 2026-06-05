@@ -1,4 +1,9 @@
 class CompletedProceduresController < ApplicationController
+  def new
+    authorize CompletedProcedure
+    @procedure = CompletedProcedure.new
+  end
+
   def create
     authorize CompletedProcedure
     patient = find_or_build_patient

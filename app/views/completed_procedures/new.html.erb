@@ -1,0 +1,39 @@
+<div class="dash-page">
+  <div class="dash-header">
+    <div>
+      <h1 class="dash-title">Add Patient</h1>
+      <p class="dash-subtitle">Add a patient procedure to today's call pipeline.</p>
+    </div>
+  </div>
+
+  <div class="dash-card" style="max-width: 600px; padding: 1.5rem;">
+    <%= form_with url: completed_procedures_path, method: :post do |f| %>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">First Name</label>
+        <input type="text" name="completed_procedure[first_name]" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Last Name</label>
+        <input type="text" name="completed_procedure[last_name]" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Date of Birth</label>
+        <input type="date" name="completed_procedure[date_of_birth]" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Phone Number</label>
+        <input type="tel" name="completed_procedure[patient_phone_number]" class="form-control" placeholder="+1234567890" required>
+      </div>
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Language</label>
+        <%= select_tag "completed_procedure[language]",
+              options_for_select([["English", "en"], ["Mandarin", "zh"]]),
+              class: "form-select", required: true %>
+      </div>
+      <div class="d-flex gap-2">
+        <button type="submit" class="dash-review-btn">Add to Pipeline</button>
+        <%= link_to "Cancel", call_with_outcomes_path, class: "btn btn-outline-secondary btn-sm" %>
+      </div>
+    <% end %>
+  </div>
+</div>

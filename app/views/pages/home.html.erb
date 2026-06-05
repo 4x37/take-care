@@ -148,7 +148,7 @@
                 </div>
                 <div class="dash-scheduled-info">
                   <div class="dash-scheduled-name"><%= patient.first_name %> <%= patient.last_name %></div>
-                  <div class="dash-scheduled-type"><%= (procedure.procedure_name.presence || procedure.procedure_code).upcase %></div>
+                  <div class="dash-scheduled-type"><%= (procedure.procedure_name.presence || procedure.procedure_code)&.upcase %></div>
                 </div>
                 <i class="fa fa-phone dash-phone-icon"></i>
               </div>

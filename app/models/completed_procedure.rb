@@ -3,7 +3,7 @@ require "csv"
 class CompletedProcedure < ApplicationRecord
   belongs_to :practice
   belongs_to :patient
-  has_many :call_with_outcomes
+  has_many :call_with_outcomes, dependent: :destroy
 
   def self.import_from_csv(file, practice)
     success_count = 0
