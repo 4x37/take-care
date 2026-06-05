@@ -12,7 +12,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1.1rem 3rem;
+  padding: 0.25rem 2.5rem;
   background: #fff;
   border-bottom: 1px solid #f0f0f0;
   position: sticky;
@@ -29,31 +29,50 @@
   color: #1d3461;
 }
 
-.landing-nav-logo-img { width: 185px; height: auto; display: block; }
+.landing-nav-logo-img { width: 120px; height: auto; display: block; }
 
 .landing-footer-logo-img { width: 150px; height: auto; display: block; }
 
 .landing-nav-links {
   display: flex;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 .landing-nav-link {
   color: #495057;
   text-decoration: none;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 500;
   transition: color 0.15s;
 
   &:hover { color: #1d3461; }
 }
 
+.landing-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.landing-nav-login {
+  color: #1d3461;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.35rem 1rem;
+  border: 1.5px solid #1d3461;
+  border-radius: 0.4rem;
+  transition: background 0.15s, color 0.15s;
+
+  &:hover { background: #1d3461; color: #fff; }
+}
+
 .landing-nav-cta {
   background: #1d3461;
   color: #fff;
-  padding: 0.5rem 1.25rem;
+  padding: 0.35rem 1rem;
   border-radius: 0.4rem;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;
   transition: background 0.15s;
@@ -65,7 +84,7 @@
 .landing-hero {
   display: flex;
   align-items: center;
-  gap: 3rem;
+  gap: 1.5rem;
   padding: 5rem 3rem 4rem;
   background: #FAF9F6;
   min-height: 85vh;
