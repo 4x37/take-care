@@ -14,6 +14,12 @@ class CompletedProceduresController < ApplicationController
 
   def create
     authorize CompletedProcedure
+
+    unless procedure_params[:opt_in] == "1"
+      redirect_to call_with_outcomes_path, alert: "Patient must consent to follow-up calls."
+      return
+    end
+
     patient = find_or_build_patient
     patient.save!
 
@@ -26,9 +32,9 @@ class CompletedProceduresController < ApplicationController
         language: @procedure.language,
         attempt_number: 1
       )
-      redirect_to patients_path, notice: "Patient added successfully."
+      redirect_to call_with_outcomes_path, notice: "Patient added to pipeline."
     else
-      redirect_to patients_path,
+      redirect_to call_with_outcomes_path,
                   alert: "Could not add patient: #{@procedure.errors.full_messages.to_sentence}"
     end
   end
