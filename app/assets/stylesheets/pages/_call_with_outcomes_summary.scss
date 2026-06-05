@@ -490,11 +490,23 @@
   }
 }
 
-// ── Stats row ─────────────────────────────────────────────
-.cwo-stats-row {
+// ── Pipeline header right-side action buttons ─────────────
+.cwo-header-actions {
   display: flex;
   gap: 0.75rem;
-  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.cwo-header-action-btn {
+  min-width: 190px;
+  justify-content: center;
+}
+
+// ── Stats row ─────────────────────────────────────────────
+.cwo-stats-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.75rem;
 }
 
 .cwo-stat-mini {
@@ -775,4 +787,222 @@
     color: #fff;
     border-color: #fff;
   }
+}
+
+// ── Add Patient modal ─────────────────────────────────────
+.apt-modal {
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: none;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+}
+
+.apt-modal-header {
+  padding: 1.5rem 1.75rem 1.25rem;
+  border-bottom: 1px solid #f0f0f0;
+  align-items: center;
+}
+
+.apt-modal-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1d3461;
+  margin: 0 0 0.2rem;
+}
+
+.apt-modal-subtitle {
+  font-size: 0.82rem;
+  color: #6c757d;
+  margin: 0;
+}
+
+.apt-modal-body {
+  padding: 1.5rem 1.75rem;
+}
+
+.apt-modal-footer {
+  padding: 1rem 1.75rem 1.5rem;
+  border-top: 1px solid #f0f0f0;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.apt-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.apt-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+
+  &--full { grid-column: 1 / -1; }
+}
+
+.apt-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #1d3461;
+}
+
+.apt-required { color: #dc2626; }
+
+.apt-input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: #212529;
+  background: #fff;
+  border: 1.5px solid #dee2e6;
+  border-radius: 0.4rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  appearance: auto;
+
+  &:focus {
+    outline: none;
+    border-color: #1d3461;
+    box-shadow: 0 0 0 3px rgba(29, 52, 97, 0.08);
+  }
+
+  &::placeholder { color: #adb5bd; }
+}
+
+.apt-consent {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1rem;
+  background: #f8fafc;
+  border: 1px solid #e9ecef;
+  border-radius: 0.4rem;
+}
+
+.apt-check {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  accent-color: #1d3461;
+  cursor: pointer;
+}
+
+.apt-consent-label {
+  font-size: 0.85rem;
+  color: #495057;
+  cursor: pointer;
+  margin: 0;
+}
+
+// ── CSV Upload Modal ──────────────────────────────────────
+.csv-columns-card {
+  background: #f8fafc;
+  border: 1px solid #e9ecef;
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.csv-columns-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #6c757d;
+  margin-bottom: 0.75rem;
+
+  i { margin-right: 0.4rem; }
+}
+
+.csv-columns-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 0.5rem 1rem;
+}
+
+.csv-col-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.csv-col-name {
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: #1d3461;
+  font-weight: 600;
+}
+
+.csv-col-req {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #dc2626;
+  background: #fee2e2;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.csv-col-opt {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #6c757d;
+  background: #f1f3f5;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.csv-dropzone {
+  position: relative;
+  border: 2px dashed #dee2e6;
+  border-radius: 0.6rem;
+  background: #fafbfc;
+  transition: border-color 0.2s, background 0.2s;
+  cursor: pointer;
+
+  &:hover, &--selected {
+    border-color: #1d3461;
+    background: #f0f3f8;
+  }
+}
+
+.csv-file-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.csv-dropzone-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.25rem 1rem;
+  cursor: pointer;
+  position: relative;
+  z-index: 0;
+}
+
+.csv-dropzone-icon {
+  font-size: 2rem;
+  color: #adb5bd;
+  margin-bottom: 0.6rem;
+}
+
+.csv-dropzone-main {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1d3461;
+  margin-bottom: 0.2rem;
+}
+
+.csv-dropzone-sub {
+  font-size: 0.78rem;
+  color: #6c757d;
 }

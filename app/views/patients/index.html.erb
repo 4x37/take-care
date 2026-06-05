@@ -104,49 +104,58 @@
 </div>
 
 <div class="modal fade" id="addPatientModal" tabindex="-1" aria-labelledby="addPatientModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="addPatientModalLabel">Add Patient</h5>
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content apt-modal">
+      <div class="modal-header apt-modal-header">
+        <div>
+          <h5 class="apt-modal-title" id="addPatientModalLabel">Add Patient</h5>
+          <p class="apt-modal-subtitle">Add a new patient to your practice directory</p>
+        </div>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
+
       <%= form_with url: patients_path, method: :post do |f| %>
-        <div class="modal-body">
-          <div class="mb-3">
-            <%= f.label :first_name, "First Name", class: "form-label" %>
-            <%= f.text_field :first_name, name: "patient[first_name]",
-                class: "form-control", placeholder: "e.g. Maria", required: true %>
+        <div class="modal-body apt-modal-body">
+          <div class="apt-form-grid">
+            <div class="apt-field">
+              <label class="apt-label">First Name <span class="apt-required">*</span></label>
+              <%= f.text_field :first_name, name: "patient[first_name]",
+                  class: "apt-input", placeholder: "e.g. Maria", required: true %>
+            </div>
+            <div class="apt-field">
+              <label class="apt-label">Last Name <span class="apt-required">*</span></label>
+              <%= f.text_field :last_name, name: "patient[last_name]",
+                  class: "apt-input", placeholder: "e.g. Garcia", required: true %>
+            </div>
+            <div class="apt-field">
+              <label class="apt-label">Phone Number</label>
+              <%= f.telephone_field :phone_number, name: "patient[phone_number]",
+                  class: "apt-input", placeholder: "e.g. +15550001234" %>
+            </div>
+            <div class="apt-field">
+              <label class="apt-label">Date of Birth</label>
+              <%= f.date_field :date_of_birth, name: "patient[date_of_birth]", class: "apt-input" %>
+            </div>
+            <div class="apt-field apt-field--full">
+              <label class="apt-label">Language</label>
+              <%= f.select :language,
+                  [["English", "English"], ["Spanish", "Spanish"], ["Mandarin", "Mandarin"], ["Arabic", "Arabic"], ["French", "French"], ["Other", "Other"]],
+                  { prompt: "Select language" },
+                  name: "patient[language]", class: "apt-input" %>
+            </div>
           </div>
-          <div class="mb-3">
-            <%= f.label :last_name, "Last Name", class: "form-label" %>
-            <%= f.text_field :last_name, name: "patient[last_name]",
-                class: "form-control", placeholder: "e.g. Garcia", required: true %>
-          </div>
-          <div class="mb-3">
-            <%= f.label :phone_number, "Phone Number", class: "form-label" %>
-            <%= f.telephone_field :phone_number, name: "patient[phone_number]",
-                class: "form-control", placeholder: "e.g. +15550001234" %>
-          </div>
-          <div class="mb-3">
-            <%= f.label :date_of_birth, "Date of Birth", class: "form-label" %>
-            <%= f.date_field :date_of_birth, name: "patient[date_of_birth]",
-                class: "form-control" %>
-          </div>
-          <div class="mb-3">
-            <%= f.label :language, "Language", class: "form-label" %>
-            <%= f.select :language,
-                [["English", "English"], ["Spanish", "Spanish"], ["Mandarin", "Mandarin"], ["Other", "Other"]],
-                { prompt: "Select language" },
-                name: "patient[language]", class: "form-select" %>
-          </div>
-          <div class="mb-3 form-check">
-            <%= f.check_box :opt_in, name: "patient[opt_in]", class: "form-check-input", id: "patient_opt_in" %>
-            <%= f.label :opt_in, "Patient has consented to follow-up calls", class: "form-check-label", for: "patient_opt_in" %>
+
+          <div class="apt-consent">
+            <%= f.check_box :opt_in, name: "patient[opt_in]", class: "apt-check", id: "patient_opt_in" %>
+            <label for="patient_opt_in" class="apt-consent-label">
+              Patient has consented to follow-up calls
+            </label>
           </div>
         </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
-          <%= f.submit "Add Patient", class: "btn btn-primary" %>
+
+        <div class="modal-footer apt-modal-footer">
+          <button type="button" class="cwo-btn-outline" data-bs-dismiss="modal">Cancel</button>
+          <%= f.submit "Add Patient", class: "cwo-btn-primary" %>
         </div>
       <% end %>
     </div>
