@@ -3,15 +3,15 @@ class InitiateCallJob < ApplicationJob
     completed_procedure = CompletedProcedure.find(completed_procedure_id)
     practice            = completed_procedure.practice
 
-    unless within_call_window?(practice)
-      Rails.logger.warn "InitiateCallJob: skipping call for procedure #{completed_procedure_id} — outside call window"
-      return
-    end
+    # unless within_call_window?(practice)
+    #   Rails.logger.warn "InitiateCallJob: skipping call for procedure #{completed_procedure_id} — outside call window"
+    #   return
+    # end
 
     base_url   = ENV.fetch("APP_BASE_URL")
     twiml_url  = "#{base_url}/twilio/twiml?procedure_id=#{completed_procedure.id}"
     status_url = "#{base_url}/twilio/status?procedure_id=#{completed_procedure.id}"
-
+    puts "part 1", twiml_url
     client     = Twilio::REST::Client.new(ENV.fetch("TWILIO_ACCOUNT_SID"), ENV.fetch("TWILIO_AUTH_TOKEN"))
 
     twilio_call = client.calls.create(

@@ -9,8 +9,8 @@ class DeepgramService
   # Returns raw MP3 bytes on success, raises on failure.
   #
   # voice: any Deepgram Aura model — see https://developers.deepgram.com/docs/tts-models
-  def self.text_to_speech(text, voice: "aura-2-thalia-en")
-    uri = URI("#{API_BASE}/speak?model=#{voice}")
+  def self.text_to_speech(text, voice: "aura-2-luna-en", speed: 1.2)
+    uri = URI("#{API_BASE}/speak?model=#{voice}&speed=#{speed}")
 
     request = Net::HTTP::Post.new(uri)
     request["Authorization"] = "Token #{api_key}"
@@ -54,7 +54,7 @@ class DeepgramService
   end
 
   def self.download_twilio_recording(url)
-    uri = URI("#{url}.mp3")
+    uri = URI("#{url}")
 
     request = Net::HTTP::Get.new(uri)
     request.basic_auth(

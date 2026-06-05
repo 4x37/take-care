@@ -26,7 +26,6 @@ class TranscribeRecordingJob < ApplicationJob
   rescue => e
     Rails.logger.error "[TranscribeRecordingJob] Error: #{e.message}"
     CallWithOutcome.find(call_with_outcome_id).update!(status: :no_answer)
-    raise
   end
 
   private
