@@ -189,6 +189,125 @@
   }
 }
 
+.cwo-filter-wrapper {
+  position: relative;
+}
+
+.cwo-filter-toggle {
+  position: relative;
+
+  .cwo-filter-chevron {
+    font-size: 0.7rem;
+    transition: transform 0.2s;
+    margin-left: 0.1rem;
+  }
+
+  &--active {
+    border-color: #1d3461;
+    background: #f0f3f8;
+  }
+}
+
+.cwo-filter-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #fff;
+  background: #1d3461;
+  border-radius: 50%;
+  margin-left: 0.1rem;
+}
+
+.cwo-filter-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 200;
+  width: 300px;
+  background: #fff;
+  border: 1.5px solid #dee2e6;
+  border-radius: 0.6rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+}
+
+.cwo-filter-panel-header {
+  padding: 0.75rem 1rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6c757d;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.cwo-filter-panel-body {
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cwo-filter-group {}
+
+.cwo-filter-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #1d3461;
+  margin-bottom: 0.4rem;
+}
+
+.cwo-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.cwo-chip {
+  padding: 0.25rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #495057;
+  background: #f4f6f9;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s;
+
+  &:hover {
+    border-color: #1d3461;
+    color: #1d3461;
+  }
+
+  &--active {
+    background: #1d3461;
+    color: #fff;
+    border-color: #1d3461;
+  }
+}
+
+.cwo-filter-panel-footer {
+  padding: 0.5rem 1rem 0.75rem;
+  border-top: 1px solid #f0f0f0;
+  text-align: right;
+}
+
+.cwo-filter-clear-btn {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #6c757d;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+
+  &:hover { color: #1d3461; text-decoration: underline; }
+}
+
 .cwo-btn-primary {
   display: inline-flex;
   align-items: center;
