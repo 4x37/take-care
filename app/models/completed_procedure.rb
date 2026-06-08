@@ -35,6 +35,8 @@ class CompletedProcedure < ApplicationRecord
   private
 
   def schedule_follow_up_call
+    return unless procedure_date.present?
+
     call_time = compute_call_scheduled_at(procedure_date, practice)
 
     if call_time < Time.current
@@ -47,15 +49,14 @@ class CompletedProcedure < ApplicationRecord
   end
 
   def compute_call_scheduled_at(procedure_date, practice)
-    Time.use_zone(practice.timezone) do
+    tz    = practice.timezone.presence || "UTC"
+    start = practice.call_window_start
+    hour  = start&.hour || 9
+    min   = start&.min  || 0
+
+    Time.use_zone(tz) do
       call_date = procedure_date + 1.day
-      Time.zone.local(
-        call_date.year,
-        call_date.month,
-        call_date.day,
-        practice.call_window_start.hour,
-        practice.call_window_start.min
-      )
+      Time.zone.local(call_date.year, call_date.month, call_date.day, hour, min)
     end
   end
 
