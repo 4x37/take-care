@@ -22,6 +22,16 @@ class PatientsController < ApplicationController
     end
   end
 
+  def update
+    @patient = Patient.find(params[:id])
+    authorize @patient
+    if @patient.update(patient_edit_params)
+      redirect_to patient_path(@patient), notice: "Patient updated."
+    else
+      redirect_to patient_path(@patient), alert: "Could not update patient: #{@patient.errors.full_messages.to_sentence}"
+    end
+  end
+
   def show
     @patient = Patient.includes(completed_procedures: :call_with_outcomes)
                       .find(params[:id])
@@ -37,5 +47,9 @@ class PatientsController < ApplicationController
 
   def patient_params
     params.require(:patient).permit(:first_name, :last_name, :phone_number, :date_of_birth, :language, :opt_in)
+  end
+
+  def patient_edit_params
+    params.require(:patient).permit(:first_name, :last_name, :phone_number, :language)
   end
 end

@@ -38,11 +38,11 @@ Rails.application.routes.draw do
   post "/twilio/twiml",            to: "webhooks/twilio#twiml",            as: :twilio_twiml
   post "/twilio/confirmed",        to: "webhooks/twilio#confirmed",        as: :twilio_confirmed
   post "/twilio/instructions_ack", to: "webhooks/twilio#instructions_ack", as: :twilio_instructions_ack
-  post "/twilio/pain_score",       to: "webhooks/twilio#pain_score",      as: :twilio_pain_score
-  post "/twilio/swelling",         to: "webhooks/twilio#swelling",        as: :twilio_swelling
-  post "/twilio/bleeding",         to: "webhooks/twilio#bleeding",        as: :twilio_bleeding
-  post "/twilio/medication",       to: "webhooks/twilio#medication",      as: :twilio_medication
-  post "/twilio/open_response",    to: "webhooks/twilio#open_response",   as: :twilio_open_response
+  post "/twilio/pain_score",       to: "webhooks/twilio_questions#pain_score",    as: :twilio_pain_score
+  post "/twilio/swelling",         to: "webhooks/twilio_questions#swelling",      as: :twilio_swelling
+  post "/twilio/bleeding",         to: "webhooks/twilio_questions#bleeding",      as: :twilio_bleeding
+  post "/twilio/medication",       to: "webhooks/twilio_questions#medication",    as: :twilio_medication
+  post "/twilio/open_response",    to: "webhooks/twilio_questions#open_response", as: :twilio_open_response
   post "/twilio/status",           to: "webhooks/twilio#status",          as: :twilio_status
 
   # Health check

@@ -92,6 +92,7 @@ completed_procedures_data = [
   { first_name: "Priya",   last_name: "Patel",    date_of_birth: "1995-04-14", procedure_code: "418", procedure_name: "Root canal obturation — additional canal", procedure_date: "2026-05-31" },
   # James O'Brien
   { first_name: "James",   last_name: "O'Brien",  date_of_birth: "1970-12-08", procedure_code: "323", procedure_name: "Impacted tooth removal",                   procedure_date: "2026-05-27" },
+  { first_name: "James",   last_name: "O'Brien",  date_of_birth: "1970-12-08", procedure_code: "324", procedure_name: "Surgical extraction",                      procedure_date: "2026-05-28" },
   { first_name: "James",   last_name: "O'Brien",  date_of_birth: "1970-12-08", procedure_code: "314", procedure_name: "Surgical extraction",                      procedure_date: "2026-05-29" },
   { first_name: "James",   last_name: "O'Brien",  date_of_birth: "1970-12-08", procedure_code: "242", procedure_name: "Periodontal surgery — 4+ teeth",           procedure_date: "2026-05-31" },
   # Fatima Al-Farsi
