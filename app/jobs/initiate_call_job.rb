@@ -11,7 +11,6 @@ class InitiateCallJob < ApplicationJob
     base_url   = ENV.fetch("APP_BASE_URL")
     twiml_url  = "#{base_url}/twilio/twiml?procedure_id=#{completed_procedure.id}"
     status_url = "#{base_url}/twilio/status?procedure_id=#{completed_procedure.id}"
-    puts "part 1", twiml_url
     client     = Twilio::REST::Client.new(ENV.fetch("TWILIO_ACCOUNT_SID"), ENV.fetch("TWILIO_AUTH_TOKEN"))
 
     twilio_call = client.calls.create(
