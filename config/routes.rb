@@ -21,6 +21,7 @@ Rails.application.routes.draw do
       collection do
         post :bulk_import
         post :confirm_all
+        post :cancel_all
         get  :today
       end
     end

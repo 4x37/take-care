@@ -4,6 +4,7 @@ class CompletedProcedurePolicy < ApplicationPolicy
   def create?     = true
   def destroy?    = record.practice_id == user.practice_id
   def confirm_all? = true
+  def cancel_all?  = true
   def bulk_import? = true
 
   class Scope < ApplicationPolicy::Scope

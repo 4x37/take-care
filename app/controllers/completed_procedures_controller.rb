@@ -78,6 +78,19 @@ class CompletedProceduresController < ApplicationController
                 notice: "#{count} procedure(s) confirmed and added to the call pipeline."
   end
 
+  def cancel_all
+    authorize CompletedProcedure, :cancel_all?
+    count = CompletedProcedure
+      .where(practice: current_practice)
+      .left_joins(:call_with_outcomes)
+      .where(call_with_outcomes: { id: nil })
+      .destroy_all
+      .size
+
+    redirect_to completed_procedures_path,
+                notice: "#{count} procedure(s) removed."
+  end
+
   def bulk_import
     authorize CompletedProcedure, :bulk_import?
     file = params[:file]

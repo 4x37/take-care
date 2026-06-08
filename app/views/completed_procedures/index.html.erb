@@ -11,6 +11,11 @@
             method: :post,
             class: "cwo-header-action-btn cwo-btn-outline",
             data: { turbo_confirm: "Add all unconfirmed procedures to the call pipeline?" } %>
+      <%= button_to "Cancel All",
+            cancel_all_completed_procedures_path,
+            method: :post,
+            class: "cwo-header-action-btn cwo-btn-outline",
+            data: { turbo_confirm: "Remove all unconfirmed procedures? This cannot be undone." } %>
       <%= link_to call_with_outcomes_path, class: "cwo-header-action-btn cwo-btn-outline" do %>
         <i class="fa fa-phone"></i> Call Pipeline
       <% end %>
