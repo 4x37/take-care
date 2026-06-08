@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_04_153328) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_08_122308) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -19,6 +19,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_04_153328) do
     t.integer "attempt_number"
     t.boolean "bleeding"
     t.bigint "completed_procedure_id", null: false
+    t.jsonb "conversation_history", default: []
     t.datetime "created_at", null: false
     t.integer "duration_seconds"
     t.text "escalation_reason"
@@ -26,6 +27,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_04_153328) do
     t.boolean "instructions_understood"
     t.string "language"
     t.boolean "medication_compliant"
+    t.text "open_concern_response"
     t.integer "pain_score"
     t.string "recording_url"
     t.string "retell_call_id"

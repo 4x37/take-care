@@ -16,24 +16,12 @@ module Webhooks
       render xml: <<~XML, status: :ok
         <?xml version="1.0" encoding="UTF-8"?>
         <Response>
-          <Gather input="speech" action="#{base}/twilio/confirmed?procedure_id=#{procedure.id}" method="POST" timeout="5" speechTimeout="auto">
-            <Play>#{base}/twilio/tts/#{procedure.id}</Play>
+          <Gather input="speech" action="#{base}/twilio/confirmed?procedure_id=#{procedure.id}" method="POST" timeout="8" speechTimeout="auto">
+            <Say voice="Polly.Joanna-Neural">#{xml_escape(build_greeting(procedure))}</Say>
           </Gather>
           <Hangup/>
         </Response>
       XML
-    end
-
-    # GET /twilio/tts/:id — greeting audio
-    def tts
-      procedure = CompletedProcedure.find_by(id: params[:id])
-      return head :not_found unless procedure
-
-      send_data DeepgramService.text_to_speech(build_greeting(procedure)),
-                type: "audio/mpeg", disposition: "inline"
-    rescue => e
-      Rails.logger.error "[TwilioController#tts] #{e.message}"
-      head :internal_server_error
     end
 
     # POST /twilio/confirmed — patient says "yes" to identity
@@ -45,7 +33,7 @@ module Webhooks
         return render xml: <<~XML, status: :ok
           <?xml version="1.0" encoding="UTF-8"?>
           <Response>
-            <Say><prosody rate="fast">I am sorry to have disturbed you. We will try again another time. Goodbye.</prosody></Say>
+            <Say voice="Polly.Joanna-Neural">I am sorry to have disturbed you. We will try again another time. Goodbye.</Say>
             <Hangup/>
           </Response>
         XML
@@ -54,24 +42,12 @@ module Webhooks
       render xml: <<~XML, status: :ok
         <?xml version="1.0" encoding="UTF-8"?>
         <Response>
-          <Gather input="speech" action="#{base}/twilio/instructions_ack?procedure_id=#{procedure.id}" method="POST" timeout="10" speechTimeout="auto">
-            <Play>#{base}/twilio/reminder_tts/#{procedure.id}</Play>
+          <Gather input="speech" action="#{base}/twilio/instructions_ack?procedure_id=#{procedure.id}" method="POST" timeout="8" speechTimeout="auto">
+            <Say voice="Polly.Joanna-Neural">#{xml_escape(build_reminders(procedure))}</Say>
           </Gather>
           <Hangup/>
         </Response>
       XML
-    end
-
-    # GET /twilio/reminder_tts/:id — reminders audio
-    def reminder_tts
-      procedure = CompletedProcedure.find_by(id: params[:id])
-      return head :not_found unless procedure
-
-      send_data DeepgramService.text_to_speech(build_reminders(procedure)),
-                type: "audio/mpeg", disposition: "inline"
-    rescue => e
-      Rails.logger.error "[TwilioController#reminder_tts] #{e.message}"
-      head :internal_server_error
     end
 
     # POST /twilio/instructions_ack — logs instructions_understood, asks Q1
@@ -86,7 +62,7 @@ module Webhooks
         <?xml version="1.0" encoding="UTF-8"?>
         <Response>
           <Gather input="speech" action="#{base}/twilio/pain_score?procedure_id=#{procedure.id}" method="POST" timeout="8" speechTimeout="auto">
-            <Say><prosody rate="fast">On a scale of 0 to 10, how would you rate your pain right now, where 0 is no pain and 10 is the worst pain you can imagine?</prosody></Say>
+            <Say voice="Polly.Joanna-Neural">On a scale of 0 to 10, how would you rate your pain right now, where 0 is no pain and 10 is the worst pain you can imagine?</Say>
           </Gather>
           <Hangup/>
         </Response>
@@ -111,7 +87,7 @@ module Webhooks
         <?xml version="1.0" encoding="UTF-8"?>
         <Response>
           <Gather input="speech" action="#{base}/twilio/swelling?procedure_id=#{procedure.id}" method="POST" timeout="8" speechTimeout="auto">
-            <Say><prosody rate="fast">Is there any swelling, yes or no?</prosody></Say>
+            <Say voice="Polly.Joanna-Neural">Is there any swelling, yes or no?</Say>
           </Gather>
           <Hangup/>
         </Response>
@@ -138,7 +114,7 @@ module Webhooks
         <?xml version="1.0" encoding="UTF-8"?>
         <Response>
           <Gather input="speech" action="#{base}/twilio/bleeding?procedure_id=#{procedure.id}" method="POST" timeout="8" speechTimeout="auto">
-            <Say><prosody rate="fast">Is there any bleeding from the area, yes or no?</prosody></Say>
+            <Say voice="Polly.Joanna-Neural">Is there any bleeding from the area, yes or no?</Say>
           </Gather>
           <Hangup/>
         </Response>
@@ -163,7 +139,7 @@ module Webhooks
         <?xml version="1.0" encoding="UTF-8"?>
         <Response>
           <Gather input="speech" action="#{base}/twilio/medication?procedure_id=#{procedure.id}" method="POST" timeout="8" speechTimeout="auto">
-            <Say><prosody rate="fast">Are you taking your medication as directed, yes or no?</prosody></Say>
+            <Say voice="Polly.Joanna-Neural">Are you taking your medication as directed, yes or no?</Say>
           </Gather>
           <Hangup/>
         </Response>
@@ -181,15 +157,15 @@ module Webhooks
       render xml: <<~XML, status: :ok
         <?xml version="1.0" encoding="UTF-8"?>
         <Response>
-          <Gather input="speech" action="#{base}/twilio/open_response?procedure_id=#{procedure.id}" method="POST" timeout="10" speechTimeout="auto">
-            <Say><prosody rate="fast">Is there anything else about your recovery that is worrying you?</prosody></Say>
+          <Gather input="speech" action="#{base}/twilio/open_response?procedure_id=#{procedure.id}" method="POST" timeout="8" speechTimeout="auto">
+            <Say voice="Polly.Joanna-Neural">Is there anything else about your recovery that is worrying you?</Say>
           </Gather>
           <Hangup/>
         </Response>
       XML
     end
 
-    # POST /twilio/open_response — Q5: detects concern, sets final status, ends call
+    # POST /twilio/open_response — Q5: detects concern, sets final status, hands off to chat
     def open_response
       procedure = CompletedProcedure.find_by(id: params[:procedure_id])
       return render_not_found unless procedure
@@ -202,20 +178,80 @@ module Webhooks
         is_concerning = speech.strip.present? && no_words.none? { |w| speech.downcase.include?(w) }
 
         if is_concerning
-          attrs = {}
+          attrs = { open_concern_response: speech }
           escalate!(attrs, call, "Patient reported concerns")
           call.update!(attrs)
-        elsif call.status != "escalated"
-          call.update!(status: :patient_fine)
+        else
+          call.update!(
+            open_concern_response: speech.presence,
+            status: call.status == "escalated" ? call.status : :patient_fine
+          )
         end
       end
-
-      phone = procedure.practice.phone_number
 
       render xml: <<~XML, status: :ok
         <?xml version="1.0" encoding="UTF-8"?>
         <Response>
-          <Say><prosody rate="fast">Thanks for the response. Our clinic phone number is #{phone} for any urgent enquiries. Goodbye.</prosody></Say>
+          <Gather input="speech" action="#{base}/twilio/chat?procedure_id=#{procedure.id}" method="POST" timeout="8" speechTimeout="auto">
+            <Say voice="Polly.Joanna-Neural">Thanks for that. Do you have any questions about your recovery before I let you go?</Say>
+          </Gather>
+          <Hangup/>
+        </Response>
+      XML
+    end
+
+    # POST /twilio/chat — LLM conversation loop
+    def chat
+      procedure = CompletedProcedure.find_by(id: params[:procedure_id])
+      return render_not_found unless procedure
+
+      speech = params[:SpeechResult].to_s
+      call   = latest_call(procedure)
+      phone  = procedure.practice.phone_number
+
+      if speech.blank? || ClaudeService.wants_to_end?(speech)
+        ClaudeService.generate_summary(procedure: procedure, call: call.reload) if call
+        return render xml: <<~XML, status: :ok
+          <?xml version="1.0" encoding="UTF-8"?>
+          <Response>
+            <Say voice="Polly.Joanna-Neural">Great. Our clinic number is #{xml_escape(phone)} if you need anything. Take care, goodbye.</Say>
+            <Hangup/>
+          </Response>
+        XML
+      end
+
+      max_turns = 6
+      turn_count = (call&.conversation_history || []).count { |m| m["role"] == "assistant" }
+
+      if turn_count >= max_turns
+        ClaudeService.generate_summary(procedure: procedure, call: call.reload) if call
+        return render xml: <<~XML, status: :ok
+          <?xml version="1.0" encoding="UTF-8"?>
+          <Response>
+            <Say voice="Polly.Joanna-Neural">I hope that has been helpful. For anything else please call us on #{xml_escape(phone)}. Goodbye.</Say>
+            <Hangup/>
+          </Response>
+        XML
+      end
+
+      reply = ClaudeService.chat(procedure: procedure, call: call, patient_message: speech)
+
+      render xml: <<~XML, status: :ok
+        <?xml version="1.0" encoding="UTF-8"?>
+        <Response>
+          <Gather input="speech" action="#{base}/twilio/chat?procedure_id=#{procedure.id}" method="POST" timeout="8" speechTimeout="auto">
+            <Say voice="Polly.Joanna-Neural">#{xml_escape(reply)}</Say>
+          </Gather>
+          <Hangup/>
+        </Response>
+      XML
+    rescue => e
+      Rails.logger.error "[TwilioController#chat] #{e.message}"
+      phone = procedure.practice.phone_number
+      render xml: <<~XML, status: :ok
+        <?xml version="1.0" encoding="UTF-8"?>
+        <Response>
+          <Say voice="Polly.Joanna-Neural">I am sorry, I had a technical issue. Please call us on #{xml_escape(phone)} for any questions. Goodbye.</Say>
           <Hangup/>
         </Response>
       XML
@@ -230,6 +266,11 @@ module Webhooks
                  when "busy", "failed", "no-answer", "canceled" then :no_answer
                  end
         call.update!(status: mapped) if mapped
+
+        if params[:CallStatus] == "completed" && call.ai_summary.blank?
+          procedure = call.completed_procedure
+          ClaudeService.generate_summary(procedure: procedure, call: call)
+        end
       end
 
       head :ok
@@ -253,7 +294,11 @@ module Webhooks
     end
 
     def render_not_found
-      render xml: "<Response><Say>We could not locate your record. Goodbye.</Say><Hangup/></Response>", status: :ok
+      render xml: '<Response><Say voice="Polly.Joanna-Neural">We could not locate your record. Goodbye.</Say><Hangup/></Response>', status: :ok
+    end
+
+    def xml_escape(str)
+      CGI.escapeHTML(str.to_s)
     end
 
     def build_greeting(procedure)

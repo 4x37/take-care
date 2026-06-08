@@ -197,6 +197,7 @@
           <th>Swell</th>
           <th>Instruct.</th>
           <th>Meds</th>
+          <th>Called</th>
           <th>Status</th>
           <th>Action</th>
         </tr>
@@ -273,6 +274,13 @@
                     <span class="text-muted small">—</span>
                   <% else %>
                     <span class="badge <%= latest_call.medication_compliant? ? 'bg-success' : 'bg-danger' %>"><%= latest_call.medication_compliant? ? 'Yes' : 'No' %></span>
+                  <% end %>
+                </td>
+                <td class="text-muted small">
+                  <% if latest_call&.started_at.present? %>
+                    <%= latest_call.started_at.strftime("%-d %b, %H:%M") %>
+                  <% else %>
+                    —
                   <% end %>
                 </td>
                 <td>
