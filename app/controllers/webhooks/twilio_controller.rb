@@ -1,25 +1,20 @@
 module Webhooks
   class TwilioController < ApplicationController
-    skip_before_action :authenticate_user!
-    skip_before_action :verify_authenticity_token
-
-    PAIN_WORDS = {
-      "zero" => 0, "one" => 1, "two" => 2, "three" => 3, "four" => 4,
-      "five" => 5, "six" => 6, "seven" => 7, "eight" => 8, "nine" => 9, "ten" => 10
-    }.freeze
+    include TwilioHelpers
 
     # POST /twilio/twiml?procedure_id=:id
     def twiml
       procedure = CompletedProcedure.find_by(id: params[:procedure_id])
       return render_not_found unless procedure
 
+      greeting = CGI.escapeHTML(build_greeting(procedure))
       render xml: <<~XML, status: :ok
         <?xml version="1.0" encoding="UTF-8"?>
         <Response>
-          <Gather input="speech" action="#{base}/twilio/confirmed?procedure_id=#{procedure.id}" method="POST" timeout="8" speechTimeout="auto">
+          <Gather input="speech" action="#{base}/twilio/confirmed?procedure_id=#{procedure.id}" method="POST" timeout="5" speechTimeout="auto">
             <Say voice="Polly.Joanna-Neural">#{xml_escape(build_greeting(procedure))}</Say>
           </Gather>
-          <Hangup/>
+          <Redirect method="POST">#{base}/twilio/confirmed?procedure_id=#{procedure.id}</Redirect>
         </Response>
       XML
     end
@@ -29,7 +24,11 @@ module Webhooks
       procedure = CompletedProcedure.find_by(id: params[:procedure_id])
       return render_not_found unless procedure
 
-      unless params[:SpeechResult].to_s.downcase.include?("yes")
+      speech   = params[:SpeechResult].to_s.downcase.strip
+      declined = CallScript.declined_identity?(speech, procedure.language)
+
+      if declined
+        decline = CGI.escapeHTML(CallScript.decline_for(language: procedure.language))
         return render xml: <<~XML, status: :ok
           <?xml version="1.0" encoding="UTF-8"?>
           <Response>
@@ -39,13 +38,14 @@ module Webhooks
         XML
       end
 
+      reminders = CGI.escapeHTML(build_reminders(procedure))
       render xml: <<~XML, status: :ok
         <?xml version="1.0" encoding="UTF-8"?>
         <Response>
-          <Gather input="speech" action="#{base}/twilio/instructions_ack?procedure_id=#{procedure.id}" method="POST" timeout="8" speechTimeout="auto">
+          <Gather input="speech" action="#{base}/twilio/instructions_ack?procedure_id=#{procedure.id}" method="POST" timeout="5" speechTimeout="auto">
             <Say voice="Polly.Joanna-Neural">#{xml_escape(build_reminders(procedure))}</Say>
           </Gather>
-          <Hangup/>
+          <Redirect method="POST">#{base}/twilio/instructions_ack?procedure_id=#{procedure.id}</Redirect>
         </Response>
       XML
     end
@@ -55,13 +55,14 @@ module Webhooks
       procedure = CompletedProcedure.find_by(id: params[:procedure_id])
       return render_not_found unless procedure
 
-      understood = params[:SpeechResult].to_s.downcase.include?("yes")
+      understood = CallScript.affirmative?(params[:SpeechResult].to_s, procedure.language)
       latest_call(procedure)&.update!(instructions_understood: understood)
 
+      question = CGI.escapeHTML(CallScript.question(:pain, procedure.language))
       render xml: <<~XML, status: :ok
         <?xml version="1.0" encoding="UTF-8"?>
         <Response>
-          <Gather input="speech" action="#{base}/twilio/pain_score?procedure_id=#{procedure.id}" method="POST" timeout="8" speechTimeout="auto">
+          <Gather input="speech" action="#{base}/twilio/pain_score?procedure_id=#{procedure.id}" method="POST" timeout="5" speechTimeout="auto">
             <Say voice="Polly.Joanna-Neural">On a scale of 0 to 10, how would you rate your pain right now, where 0 is no pain and 10 is the worst pain you can imagine?</Say>
           </Gather>
           <Hangup/>
@@ -302,33 +303,19 @@ module Webhooks
     end
 
     def build_greeting(procedure)
-      patient       = procedure.patient
-      practice_name = procedure.practice.display_name
-      "Hello, I am Maria, a virtual care assistant from #{practice_name}. Am I speaking with #{patient.first_name}?"
+      CallScript.greeting_for(
+        patient_name:  procedure.patient.first_name,
+        practice_name: procedure.practice.display_name,
+        language:      procedure.language
+      )
     end
 
     def build_reminders(procedure)
       proc_name = procedure.procedure_name&.downcase || "recent procedure"
       date_str  = procedure.procedure_date&.strftime("%-d %B") || "recently"
-      "I am calling regarding your #{proc_name} on #{date_str}. " \
-      "Before I check in with you, a few quick reminders from the practice. " \
-      "Avoid rinsing, spitting, or using a straw for the first 24 hours. " \
-      "Do not smoke or vape for at least three days. " \
-      "Take your pain relief as prescribed, take it regularly, do not wait until the pain is severe. " \
-      "Apply an ice pack to the outside of your face, 20 minutes on, 20 minutes off, for the first 24 hours. " \
-      "Avoid strenuous exercise for at least 48 hours. " \
-      "Eat soft foods only and avoid hard, crunchy, or very hot food and drinks. " \
-      "Take your antibiotics exactly as prescribed and finish the full course. " \
-      "Does all of that make sense?"
-    end
-
-    def extract_pain_score(speech)
-      if (m = speech.match(/\b(\d{1,2})\b/))
-        n = m[1].to_i
-        return n if n.between?(0, 10)
-      end
-      PAIN_WORDS.each { |word, num| return num if speech.downcase.include?(word) }
-      nil
+      intro     = CallScript.call_intro_for(proc_name: proc_name, date_str: date_str, language: procedure.language)
+      script    = CallScript.reminders_for(procedure.procedure_code, language: procedure.language)
+      "#{intro} #{script}"
     end
   end
 end

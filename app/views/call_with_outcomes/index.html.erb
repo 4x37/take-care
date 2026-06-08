@@ -259,7 +259,7 @@
                   <% if latest_call&.swelling.nil? %>
                     <span class="text-muted small">—</span>
                   <% else %>
-                    <span class="badge <%= latest_call.swelling? ? 'bg-warning text-dark' : 'bg-success' %>"><%= latest_call.swelling? ? 'Yes' : 'No' %></span>
+                    <span class="badge <%= latest_call.swelling? ? 'bg-warning text-dark' : (latest_call.bleeding? ? 'bg-secondary' : 'bg-success') %>"><%= latest_call.swelling? ? 'Yes' : 'No' %></span>
                   <% end %>
                 </td>
                 <td>

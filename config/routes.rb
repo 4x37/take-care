@@ -21,6 +21,7 @@ Rails.application.routes.draw do
       collection do
         post :bulk_import
         post :confirm_all
+        post :cancel_all
         get  :today
       end
     end
@@ -45,6 +46,15 @@ Rails.application.routes.draw do
   post "/twilio/open_response",    to: "webhooks/twilio#open_response",      as: :twilio_open_response
   post "/twilio/chat",             to: "webhooks/twilio#chat",               as: :twilio_chat
   post "/twilio/status",           to: "webhooks/twilio#status",             as: :twilio_status
+  post "/twilio/twiml",            to: "webhooks/twilio#twiml",            as: :twilio_twiml
+  post "/twilio/confirmed",        to: "webhooks/twilio#confirmed",        as: :twilio_confirmed
+  post "/twilio/instructions_ack", to: "webhooks/twilio#instructions_ack", as: :twilio_instructions_ack
+  post "/twilio/pain_score",       to: "webhooks/twilio_questions#pain_score",    as: :twilio_pain_score
+  post "/twilio/swelling",         to: "webhooks/twilio_questions#swelling",      as: :twilio_swelling
+  post "/twilio/bleeding",         to: "webhooks/twilio_questions#bleeding",      as: :twilio_bleeding
+  post "/twilio/medication",       to: "webhooks/twilio_questions#medication",    as: :twilio_medication
+  post "/twilio/open_response",    to: "webhooks/twilio_questions#open_response", as: :twilio_open_response
+  post "/twilio/status",           to: "webhooks/twilio#status",          as: :twilio_status
 
   # Health check
   get "up" => "rails/health#show", as: :rails_health_check
