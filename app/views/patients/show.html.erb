@@ -118,8 +118,9 @@
             <div class="pat-metric-row">
               <span class="pat-metric-name">Bleeding</span>
               <div class="pat-metric-bar-wrap">
-                <div class="pat-metric-bar <%= @latest_call.bleeding? ? 'pat-bar--danger' : 'pat-bar--ok' %>"
-                     style="width: <%= @latest_call.bleeding? ? '100' : '20' %>%"></div>
+                <% if @latest_call.bleeding? %>
+                  <div class="pat-metric-bar pat-bar--danger" style="width: 100%"></div>
+                <% end %>
               </div>
               <span class="pat-metric-value"><%= @latest_call.bleeding? ? 'Yes' : 'No' %></span>
             </div>
@@ -127,8 +128,9 @@
             <div class="pat-metric-row">
               <span class="pat-metric-name">Swelling</span>
               <div class="pat-metric-bar-wrap">
-                <div class="pat-metric-bar <%= @latest_call.swelling? ? 'pat-bar--warning' : 'pat-bar--ok' %>"
-                     style="width: <%= @latest_call.swelling? ? '100' : '20' %>%"></div>
+                <% if @latest_call.swelling? %>
+                  <div class="pat-metric-bar pat-bar--warning" style="width: 100%"></div>
+                <% end %>
               </div>
               <span class="pat-metric-value"><%= @latest_call.swelling? ? 'Yes' : 'No' %></span>
             </div>
