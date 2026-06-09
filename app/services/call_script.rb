@@ -141,6 +141,170 @@ Continue your normal oral hygiene —
 brush and floss gently around the area.
 Does all of that make sense?"
 
+  SCRIPT_EXTRACTION_ES = \
+    "Antes de hacerle el seguimiento, algunos recordatorios rápidos de la clínica.
+
+No enjuague, escupa ni use pajita hoy.
+
+No fume, vapee ni use tabaco ni cannabis por al menos tres días.
+
+Nada de alcohol por 72 horas.
+
+Sin ejercicio intenso por 48 horas.
+
+Es completamente normal tener algo de hinchazón y moratones en los próximos días.
+
+Tome sus analgésicos y antibióticos según lo recetado. Tómelos regularmente, no espere hasta que el dolor sea intenso.
+
+Aplique hielo en la cara hoy.
+
+Solo alimentos blandos durante los próximos tres días.
+
+¿Todo esto tiene sentido?"
+
+  SCRIPT_SINUS_LIFT_ES = \
+    "Antes de hacerle el seguimiento, algunos recordatorios rápidos de la clínica.
+
+No toque el sitio quirúrgico con la lengua ni con los dedos.
+
+No se saque los puntos.
+
+No se suene la nariz por al menos dos semanas.
+
+Si necesita estornudar, hágalo con la boca abierta.
+
+No enjuague, escupa ni use pajita hoy.
+
+No use irrigador dental hasta que le retiren los puntos.
+
+Evite el alcohol por al menos 72 horas.
+
+No fume, vapee ni use tabaco ni cannabis por 8 a 12 semanas.
+
+Evite el ejercicio intenso por 48 horas.
+
+No vuele ni viaje a gran altura por al menos dos semanas.
+
+Tome sus analgésicos, antibióticos y cualquier descongestionante nasal según lo recetado. Tómelos regularmente.
+
+Aplique hielo en el exterior de la cara hoy.
+
+Solo alimentos blandos durante las próximas dos semanas.
+
+¿Todo esto tiene sentido?"
+
+  SCRIPT_PERIO_ES = \
+    "Antes de hacerle el seguimiento, algunos recordatorios rápidos de la clínica.
+
+No toque el sitio quirúrgico con la lengua ni los dedos, y no jale el labio o la mejilla para ver el área.
+
+No se saque los puntos.
+
+No enjuague, escupa ni use pajita hoy.
+
+No use irrigador dental ni cepille sobre el sitio quirúrgico.
+
+A partir de mañana, enjuáguese suavemente con agua tibia con sal después de las comidas y use su enjuague de clorhexidina mañana y noche.
+
+Es completamente normal tener algo de sangrado leve hoy.
+
+Si hay sangrado, aplique presión suave con una gasa húmeda por 20 minutos sin revisar.
+
+Nada de alcohol por 72 horas.
+
+No fume, vapee ni use tabaco ni cannabis por cuatro semanas.
+
+Sin ejercicio intenso por una semana.
+
+Es completamente normal tener algo de hinchazón y moratones.
+
+No duerma del lado de la cirugía.
+
+Tome sus analgésicos y antibióticos según lo recetado regularmente.
+
+Aplique hielo en la cara hoy.
+
+Solo alimentos blandos. Nada duro ni crujiente, y mastique del lado contrario.
+
+¿Todo esto tiene sentido?"
+
+  SCRIPT_BONE_GRAFT_ES = \
+    "Antes de hacerle el seguimiento, algunos recordatorios rápidos de la clínica.
+
+No toque el sitio ni se saque los puntos.
+
+No enjuague, escupa ni use pajita hoy.
+
+No use irrigador dental hasta que le retiren los puntos.
+
+Nada de alcohol por 72 horas.
+
+No fume, vapee ni use tabaco ni cannabis por 8 a 12 semanas.
+
+Sin ejercicio intenso por una semana.
+
+Es completamente normal tener algo de hinchazón y moratones en los próximos días.
+
+No duerma del lado del injerto — si es posible, duerma con la cabeza elevada.
+
+Tome sus analgésicos y antibióticos según lo recetado regularmente.
+
+Aplique hielo en la cara hoy.
+
+Solo alimentos blandos durante dos semanas.
+
+¿Todo esto tiene sentido?"
+
+  SCRIPT_IMPLANT_ES = \
+    "Antes de hacerle el seguimiento, algunos recordatorios rápidos de la clínica.
+
+No toque el sitio quirúrgico con la lengua ni los dedos, y no se saque los puntos.
+
+No enjuague, escupa ni use pajita hoy.
+
+No fume, vapee ni use tabaco ni cannabis por 8 a 12 semanas.
+
+Evite el ejercicio intenso por 48 horas.
+
+Tome sus analgésicos y antibióticos según lo recetado regularmente, no espere hasta que el dolor sea intenso.
+
+Aplique hielo en el exterior de la cara — 20 minutos con hielo, 20 minutos de descanso — solo hoy.
+
+Solo alimentos blandos durante las próximas dos semanas.
+
+Si algún material de injerto sale del sitio, no se alarme — llámenos mañana.
+
+¿Todo esto tiene sentido?"
+
+  SCRIPT_ENDO_ES = \
+    "Antes de hacerle el seguimiento, algunos recordatorios rápidos de la clínica.
+
+Evite masticar de ese lado hasta que la restauración permanente esté colocada.
+
+Si tiene un empaste o corona temporal, evite alimentos pegajosos, duros y difíciles de masticar — pueden desprender el temporal.
+
+Es completamente normal tener algo de sensibilidad y molestia por unos días.
+
+Tome sus analgésicos si se lo indicaron.
+
+Si su mordida se siente desigual o alta cuando cierra los dientes, llame a la clínica — necesita un ajuste rápido.
+
+Continúe con su higiene oral normal — cepíllese y use seda dental suavemente alrededor del área.
+
+¿Todo esto tiene sentido?"
+
+  ES_SCRIPTS = {
+    "311" => SCRIPT_EXTRACTION_ES, "314" => SCRIPT_EXTRACTION_ES,
+    "322" => SCRIPT_EXTRACTION_ES, "323" => SCRIPT_EXTRACTION_ES, "324" => SCRIPT_EXTRACTION_ES,
+    "246" => SCRIPT_SINUS_LIFT_ES, "247" => SCRIPT_SINUS_LIFT_ES,
+    "241" => SCRIPT_PERIO_ES,      "242" => SCRIPT_PERIO_ES,
+    "243" => SCRIPT_BONE_GRAFT_ES, "244" => SCRIPT_BONE_GRAFT_ES,
+    "684" => SCRIPT_IMPLANT_ES,    "688" => SCRIPT_IMPLANT_ES,    "689" => SCRIPT_IMPLANT_ES,
+    "415" => SCRIPT_ENDO_ES,       "416" => SCRIPT_ENDO_ES,       "417" => SCRIPT_ENDO_ES,
+    "418" => SCRIPT_ENDO_ES,       "419" => SCRIPT_ENDO_ES,       "431" => SCRIPT_ENDO_ES,
+    "432" => SCRIPT_ENDO_ES
+  }.freeze
+
   # TODO: replace each ZH constant with the correct Mandarin aftercare reminders
   SCRIPT_EXTRACTION_ZH = "在我询问您之前，诊所有几点快速提醒。
 
@@ -359,58 +523,84 @@ Does all of that make sense?"
 
   QUESTIONS = {
     "en" => {
-      pain:       "On a scale of zero to ten, how would you rate your pain right now, where zero is no pain and ten is the worst pain you can imagine?",
-      swelling:   "Is there any swelling, yes or no?",
-      bleeding:   "Is there any bleeding from the area, yes or no?",
-      medication: "Are you taking your medication as directed, yes or no?",
-      open:       "Is there anything else about your recovery that is worrying you?"
+      pain:        "On a scale of zero to ten, how would you rate your pain right now, where zero is no pain and ten is the worst pain you can imagine?",
+      swelling:    "Is there any swelling, yes or no?",
+      bleeding:    "Is there any bleeding from the area, yes or no?",
+      medication:  "Are you taking your medication as directed, yes or no?",
+      open:        "Is there anything else about your recovery that is worrying you?",
+      chat_prompt: "Thanks for that. Do you have any questions about your recovery before I let you go?"
     },
     "zh" => {
-      pain:       "请用零到十分评估您目前的疼痛程度，零分表示无痛，十分表示您能想象到的最剧烈疼痛。",
-      swelling:   "您是否有肿胀？请回答是或否。",
-      bleeding:   "该区域是否有出血？请回答是或否。",
-      medication: "您是否按照医嘱服药？请回答是或否。",
-      open:       "关于您的康复过程，还有其他令您担忧的事情吗？"
+      pain:        "请用零到十分评估您目前的疼痛程度，零分表示无痛，十分表示您能想象到的最剧烈疼痛。",
+      swelling:    "您是否有肿胀？请回答是或否。",
+      bleeding:    "该区域是否有出血？请回答是或否。",
+      medication:  "您是否按照医嘱服药？请回答是或否。",
+      open:        "关于您的康复过程，还有其他令您担忧的事情吗？",
+      chat_prompt: "感谢您的回答。在我们结束通话之前，您对康复有什么问题吗？"
+    },
+    "es" => {
+      pain:        "En una escala del cero al diez, ¿cómo calificaría su dolor en este momento, donde cero es sin dolor y diez es el peor dolor que pueda imaginar?",
+      swelling:    "¿Tiene alguna hinchazón? Sí o no.",
+      bleeding:    "¿Hay algún sangrado en la zona? Sí o no.",
+      medication:  "¿Está tomando su medicación según las indicaciones? Sí o no.",
+      open:        "¿Hay algo más sobre su recuperación que le preocupe?",
+      chat_prompt: "Gracias por eso. ¿Tiene alguna pregunta sobre su recuperación antes de terminar?"
     }
   }.freeze
 
   def self.say_language(language)
-    language == "zh" ? "cmn-CN" : "en-AU"
+    case language
+    when "zh" then "cmn-CN"
+    when "es" then "es-ES"
+    else           "en-AU"
+    end
   end
 
   def self.greeting_for(patient_name:, practice_name:, language:)
-    if language == "zh"
+    case language
+    when "zh"
       "您好，我是来自#{practice_name}的虚拟护理助手Maria。请问我是在与#{patient_name}通话吗？"
+    when "es"
+      "Hola, soy Maria, asistente virtual de #{practice_name}. ¿Estoy hablando con #{patient_name}?"
     else
       "Hello, I am Maria, a virtual care assistant from #{practice_name}. Am I speaking with #{patient_name}?"
     end
   end
 
   def self.call_intro_for(proc_name:, date_str:, language:)
-    if language == "zh"
-      "我致电是关于您#{date_str}进行的#{proc_name}。"
-    else
-      "I am calling regarding your #{proc_name} on #{date_str}."
+    case language
+    when "zh" then "我致电是关于您#{date_str}进行的#{proc_name}。"
+    when "es" then "Llamo con respecto a su #{proc_name} del #{date_str}."
+    else           "I am calling regarding your #{proc_name} on #{date_str}."
     end
   end
 
   def self.decline_for(language:)
-    language == "zh" ? "非常抱歉打扰您。我们将在其他时间再联系。再见。" : "I am sorry to have disturbed you. We will try again another time. Goodbye."
-  end
-
-  def self.closing_for(phone:, language:)
-    if language == "zh"
-      "感谢您的回复。如有紧急事项，请致电诊所：#{phone}。再见。"
-    else
-      "Thanks for the response. Our clinic phone number is #{phone} for any urgent enquiries. Goodbye."
+    case language
+    when "zh" then "非常抱歉打扰您。我们将在其他时间再联系。再见。"
+    when "es" then "Disculpe la molestia. Intentaremos comunicarnos en otro momento. Hasta luego."
+    else           "I am sorry to have disturbed you. We will try again another time. Goodbye."
     end
   end
 
+  def self.closing_for(phone:, language:)
+    spoken = speak_phone(phone)
+    case language
+    when "zh" then "感谢您的回复。如有紧急事项，请致电诊所：#{spoken}。再见。"
+    when "es" then "Gracias por su respuesta. El número de la clínica es #{spoken} para cualquier consulta urgente. Hasta luego."
+    else           "Thanks for the response. Our clinic phone number is #{spoken} for any urgent enquiries. Goodbye."
+    end
+  end
+
+  def self.speak_phone(number)
+    number.to_s.gsub(/\D/, '').chars.join(' ')
+  end
+
   def self.reminders_for(procedure_code, language: "en")
-    if language == "zh"
-      ZH_SCRIPTS.fetch(procedure_code.to_s, SCRIPT_EXTRACTION_ZH)
-    else
-      SCRIPTS.fetch(procedure_code.to_s, SCRIPT_EXTRACTION)
+    case language
+    when "zh" then ZH_SCRIPTS.fetch(procedure_code.to_s, SCRIPT_EXTRACTION_ZH)
+    when "es" then ES_SCRIPTS.fetch(procedure_code.to_s, SCRIPT_EXTRACTION_ES)
+    else           SCRIPTS.fetch(procedure_code.to_s, SCRIPT_EXTRACTION)
     end
   end
 
@@ -420,10 +610,10 @@ Does all of that make sense?"
 
   def self.affirmative?(speech, language)
     text = speech.downcase.strip
-    if language == "zh"
-      text.match?(/是|对|好|明白|有|知道|了解/)
-    else
-      text.match?(/\b(yes|yeah|yep|yup|correct|right|sure|ok|okay|speaking)\b/)
+    case language
+    when "zh" then text.match?(/是|对|好|明白|有|知道|了解/)
+    when "es" then text.match?(/\b(s[ií]|sip|claro|correcto|exacto|por supuesto|as[ií] es|bueno|hablo)\b/)
+    else           text.match?(/\b(yes|yeah|yep|yup|correct|right|sure|ok|okay|speaking)\b/)
     end
   end
 
@@ -431,8 +621,11 @@ Does all of that make sense?"
     text = speech.downcase.strip
     return false if text.empty?
 
-    if language == "zh"
+    case language
+    when "zh"
       text.match?(/不是|不对|错|没有/) && !text.match?(/是|对|我是/)
+    when "es"
+      text.match?(/\b(no|número equivocado|equivocado)\b/) && !text.match?(/\b(s[ií]|soy yo|correcto|hablo)\b/)
     else
       text.match?(/\b(no|nope|wrong number)\b/) && !text.match?(/\b(yes|yeah|yep|yup|correct|speaking|it is|that's me)\b/)
     end
@@ -440,9 +633,13 @@ Does all of that make sense?"
 
   def self.concerning_open_response?(speech, language)
     return false if speech.strip.empty?
-    if language == "zh"
+    case language
+    when "zh"
       not_concerning = %w[没有 没事 好的 没问题 一切都好 还好 没]
       not_concerning.none? { |w| speech.include?(w) }
+    when "es"
+      not_concerning = %w[no nada ninguno bien todo okay bueno]
+      not_concerning.none? { |w| speech.downcase.include?(w) }
     else
       no_words = %w[no nothing none nope fine okay good well]
       no_words.none? { |w| speech.downcase.include?(w) }

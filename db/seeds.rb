@@ -75,7 +75,9 @@ patients = [
   { id: 7,  first_name: "Priya",    last_name: "Patel",     phone_number: "+61411000007", language: "zh", opt_in: true,  date_of_birth: "1995-04-14", practice_id: practice.id },
   { id: 8,  first_name: "James",    last_name: "O'Brien",   phone_number: "+61411000008", language: "en", opt_in: false, date_of_birth: "1970-12-08", practice_id: practice.id },
   { id: 9,  first_name: "Fatima",   last_name: "Al-Farsi",  phone_number: "+61411000009", language: "en", opt_in: true,  date_of_birth: "1983-08-27", practice_id: practice.id },
-  { id: 10, first_name: "Yuki",     last_name: "Tanaka",    phone_number: "+61411000010", language: "zh", opt_in: true,  date_of_birth: "1997-02-19", practice_id: practice.id }
+  { id: 10, first_name: "Yuki",     last_name: "Tanaka",    phone_number: "+61411000010", language: "zh", opt_in: true,  date_of_birth: "1997-02-19", practice_id: practice.id },
+  { id: 11, first_name: "Sofia",    last_name: "Garcia",    phone_number: "+61411000011", language: "es", opt_in: true,  date_of_birth: "1991-05-08", practice_id: practice.id },
+  { id: 12, first_name: "Miguel",   last_name: "Hernandez", phone_number: "+61411000012", language: "es", opt_in: true,  date_of_birth: "1984-11-22", practice_id: practice.id }
 ]
 
 patients.each do |attrs|
@@ -132,7 +134,14 @@ completed_procedures_data = [
   # Yuki Tanaka
   { first_name: "Yuki",    last_name: "Tanaka",   date_of_birth: "1997-02-19", procedure_code: "311", procedure_name: "Simple extraction",                        procedure_date: "2026-05-28" },
   { first_name: "Yuki",    last_name: "Tanaka",   date_of_birth: "1997-02-19", procedure_code: "314", procedure_name: "Surgical extraction",                      procedure_date: "2026-05-30" },
-  { first_name: "Yuki",    last_name: "Tanaka",   date_of_birth: "1997-02-19", procedure_code: "244", procedure_name: "Bone graft — block",                       procedure_date: "2026-06-01" }
+  { first_name: "Yuki",    last_name: "Tanaka",   date_of_birth: "1997-02-19", procedure_code: "244", procedure_name: "Bone graft — block",                       procedure_date: "2026-06-01" },
+  # Sofia Garcia (es)
+  { first_name: "Sofia",   last_name: "Garcia",   date_of_birth: "1991-05-08", procedure_code: "311", procedure_name: "Simple extraction",                        procedure_date: "2026-05-27" },
+  { first_name: "Sofia",   last_name: "Garcia",   date_of_birth: "1991-05-08", procedure_code: "684", procedure_name: "Implant — first stage two-stage",          procedure_date: "2026-05-30" },
+  # Miguel Hernandez (es)
+  { first_name: "Miguel",  last_name: "Hernandez", date_of_birth: "1984-11-22", procedure_code: "322", procedure_name: "Impacted tooth removal",                  procedure_date: "2026-05-28" },
+  { first_name: "Miguel",  last_name: "Hernandez", date_of_birth: "1984-11-22", procedure_code: "243", procedure_name: "Bone graft — per tooth or implant",       procedure_date: "2026-05-28" },
+  { first_name: "Miguel",  last_name: "Hernandez", date_of_birth: "1984-11-22", procedure_code: "415", procedure_name: "Root canal prep — one canal",             procedure_date: "2026-05-31" }
 ]
 
 completed_procedures_data.each do |attrs|
@@ -204,6 +213,20 @@ calls_with_outcomes_data = [
     escalation_triggered: true, escalation_reason: "Patient unclear on post-operative care instructions and reporting high pain (7/10) after emergency pulp extirpation. Escalated for clarification and review.",
     ai_summary: "High pain score and confusion regarding post-op instructions following emergency pulp extirpation. Escalated for practitioner follow-up.",
     retell_call_id: "call_007", recording_url: "https://recordings.example.com/call_007.mp3", transcript_url: "https://transcripts.example.com/call_007.txt" },
+  # Spanish — patient_fine
+  { first_name: "Sofia",   last_name: "Garcia",   procedure_code: "311", procedure_date: "2026-05-27",
+    attempt_number: 1, status: "patient_fine", started_at: "2026-05-28 10:00:00", duration_seconds: 198, language: "es",
+    pain_score: 3, bleeding: false, swelling: true, medication_compliant: true, instructions_understood: true,
+    escalation_triggered: false, escalation_reason: nil,
+    ai_summary: "Mild swelling at extraction site, within normal range. Patient taking medication as directed and following soft diet instructions.",
+    retell_call_id: "call_011", recording_url: "https://recordings.example.com/call_011.mp3", transcript_url: "https://transcripts.example.com/call_011.txt" },
+  # Spanish — escalated
+  { first_name: "Miguel",  last_name: "Hernandez", procedure_code: "322", procedure_date: "2026-05-28",
+    attempt_number: 1, status: "escalated", started_at: "2026-05-29 09:00:00", duration_seconds: 312, language: "es",
+    pain_score: 8, bleeding: true, swelling: true, medication_compliant: false, instructions_understood: true,
+    escalation_triggered: true, escalation_reason: "High pain score (8/10) with reported bleeding and swelling after impacted tooth removal. Not taking medication as directed. Requires urgent review.",
+    ai_summary: "High pain, active bleeding, and swelling reported after surgical extraction. Patient not compliant with medication. Escalated for urgent practitioner review.",
+    retell_call_id: "call_012", recording_url: "https://recordings.example.com/call_012.mp3", transcript_url: "https://transcripts.example.com/call_012.txt" },
   # no_answer
   { first_name: "Nguyen",  last_name: "Thi Lan",  procedure_code: "246", procedure_date: "2026-05-30",
     attempt_number: 1, status: "no_answer", started_at: "2026-05-31 10:00:00", duration_seconds: nil, language: "zh",
@@ -263,9 +286,10 @@ ActiveRecord::Base.connection.reset_pk_sequence!("call_with_outcomes")
 
 # Follow-ups for escalated calls — un-actioned alerts (followed_up: false)
 escalated_calls = [
-  { first_name: "John",  last_name: "Smith",   procedure_code: "419", procedure_date: "2026-05-25" },
-  { first_name: "Amina", last_name: "Hussain", procedure_code: "247", procedure_date: "2026-05-31" },
-  { first_name: "Priya", last_name: "Patel",   procedure_code: "419", procedure_date: "2026-05-28" }
+  { first_name: "John",   last_name: "Smith",     procedure_code: "419", procedure_date: "2026-05-25" },
+  { first_name: "Amina",  last_name: "Hussain",   procedure_code: "247", procedure_date: "2026-05-31" },
+  { first_name: "Priya",  last_name: "Patel",     procedure_code: "419", procedure_date: "2026-05-28" },
+  { first_name: "Miguel", last_name: "Hernandez", procedure_code: "322", procedure_date: "2026-05-28" }
 ]
 
 escalated_calls.each do |attrs|
@@ -309,6 +333,15 @@ pipeline_calls_data = [
     escalation_triggered: false, escalation_reason: nil,
     ai_summary: "Post-op swelling within expected range after periodontal surgery. Patient compliant and recovering steadily.",
     retell_call_id: "call_p02", recording_url: "https://recordings.example.com/call_p02.mp3", transcript_url: "https://transcripts.example.com/call_p02.txt" },
+  # call_scheduled: Spanish patients
+  { first_name: "Sofia",  last_name: "Garcia",   procedure_code: "684", procedure_name: "Implant — first stage two-stage",
+    procedure_date: "2026-06-04", status: "call_scheduled", started_at: nil, duration_seconds: nil,
+    pain_score: nil, bleeding: nil, swelling: nil, medication_compliant: nil, instructions_understood: nil,
+    escalation_triggered: false, escalation_reason: nil, ai_summary: nil, retell_call_id: nil, recording_url: nil, transcript_url: nil },
+  { first_name: "Miguel", last_name: "Hernandez", procedure_code: "415", procedure_name: "Root canal prep — one canal",
+    procedure_date: "2026-06-04", status: "call_scheduled", started_at: nil, duration_seconds: nil,
+    pain_score: nil, bleeding: nil, swelling: nil, medication_compliant: nil, instructions_understood: nil,
+    escalation_triggered: false, escalation_reason: nil, ai_summary: nil, retell_call_id: nil, recording_url: nil, transcript_url: nil },
   # no_answer: older procedure, call not connected
   { first_name: "Nguyen", last_name: "Thi Lan",  procedure_code: "419", procedure_name: "Emergency pulp extirpation",
     procedure_date: "2026-05-31", status: "no_answer", started_at: "2026-06-01 09:00:00", duration_seconds: nil,

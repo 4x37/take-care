@@ -2,13 +2,6 @@ module Webhooks
   class TwilioQuestionsController < ApplicationController
     include TwilioHelpers
 
-    PAIN_WORDS = {
-      "zero" => 0, "one" => 1, "two" => 2, "three" => 3, "four" => 4,
-      "five" => 5, "six" => 6, "seven" => 7, "eight" => 8, "nine" => 9, "ten" => 10,
-      "零" => 0, "一" => 1, "二" => 2, "三" => 3, "四" => 4,
-      "五" => 5, "六" => 6, "七" => 7, "八" => 8, "九" => 9, "十" => 10
-    }.freeze
-
     # POST /twilio/pain_score — Q1: logs pain_score, escalates if >= 7, asks Q2
     def pain_score
       procedure = CompletedProcedure.find_by(id: params[:procedure_id])
