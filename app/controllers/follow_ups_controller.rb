@@ -10,6 +10,7 @@ class FollowUpsController < ApplicationController
     follow_up.user_id     = current_user.id
     follow_up.followed_up = true
     follow_up.save!
+    call.update!(status: :followed_up)
 
     redirect_to call_with_outcomes_path(status: "escalated")
   end
