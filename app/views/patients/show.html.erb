@@ -69,25 +69,59 @@
           <div class="pat-timeline">
             <% @procedures.each do |proc| %>
               <% call = proc.call_with_outcomes.max_by(&:created_at) %>
+              <% tl_id = "tl-call-#{proc.id}" %>
               <div class="pat-timeline-item">
                 <div class="pat-timeline-dot <%= call&.escalation_triggered? ? 'pat-timeline-dot--urgent' : '' %>"></div>
-                <div class="pat-timeline-content">
-                  <div class="pat-timeline-date">
-                    <%= proc.procedure_date&.strftime("%b %-d, %Y") || "—" %>
-                  </div>
-                  <div class="pat-timeline-proc">
-                    <%= proc.procedure_name || proc.procedure_code || "—" %>
-                  </div>
-                  <% if call %>
-                    <% if call.escalation_triggered? %>
-                      <span class="pat-status-pill pat-status-urgent">Escalated</span>
-                    <% elsif call.status == "patient_fine" %>
-                      <span class="pat-status-pill pat-status-fine">Patient Fine</span>
-                    <% elsif call.status == "no_answer" %>
-                      <span class="pat-status-pill pat-status-neutral">No Answer</span>
-                    <% else %>
-                      <span class="pat-status-pill pat-status-neutral">Scheduled</span>
+                <div class="pat-timeline-content" style="flex:1;">
+                  <button class="pat-timeline-toggle w-100 text-start border-0 bg-transparent p-0"
+                          data-bs-toggle="collapse" data-bs-target="#<%= tl_id %>"
+                          aria-expanded="false">
+                    <div class="pat-timeline-date">
+                      <%= proc.procedure_date&.strftime("%b %-d, %Y") || "—" %>
+                    </div>
+                    <div class="pat-timeline-proc">
+                      <%= proc.procedure_name || proc.procedure_code || "—" %>
+                    </div>
+                    <% if call %>
+                      <% if call.escalation_triggered? %>
+                        <span class="pat-status-pill pat-status-urgent">Escalated</span>
+                      <% elsif call.status == "patient_fine" %>
+                        <span class="pat-status-pill pat-status-fine">Patient Fine</span>
+                      <% elsif call.status == "no_answer" %>
+                        <span class="pat-status-pill pat-status-neutral">No Answer</span>
+                      <% else %>
+                        <span class="pat-status-pill pat-status-neutral">Scheduled</span>
+                      <% end %>
                     <% end %>
+                  </button>
+
+                  <% if call %>
+                    <div class="collapse" id="<%= tl_id %>">
+                      <div class="pat-tl-detail">
+                        <div class="pat-tl-metrics">
+                          <span class="pat-tl-metric">Pain <strong><%= call.pain_score || "—" %>/10</strong></span>
+                          <span class="pat-tl-metric">Swelling <strong><%= call.swelling.nil? ? "—" : (call.swelling? ? "Yes" : "No") %></strong></span>
+                          <span class="pat-tl-metric">Bleeding <strong><%= call.bleeding.nil? ? "—" : (call.bleeding? ? "Yes" : "No") %></strong></span>
+                          <span class="pat-tl-metric">Meds <strong><%= call.medication_compliant.nil? ? "—" : (call.medication_compliant? ? "Yes" : "No") %></strong></span>
+                        </div>
+                        <% if call.open_concern_response.present? %>
+                          <div class="pat-tl-concern">
+                            <span class="pat-tl-concern-label">Patient concern:</span>
+                            "<%= call.open_concern_response %>"
+                          </div>
+                        <% end %>
+                        <% if call.conversation_history.present? %>
+                          <div class="pat-tl-convo">
+                            <% call.conversation_history.each do |msg| %>
+                              <div class="pat-tl-msg pat-tl-msg--<%= msg['role'] %>">
+                                <span class="pat-tl-msg-role"><%= msg['role'] == 'assistant' ? 'Maria' : 'Patient' %></span>
+                                <%= msg['content'] %>
+                              </div>
+                            <% end %>
+                          </div>
+                        <% end %>
+                      </div>
+                    </div>
                   <% end %>
                 </div>
               </div>
@@ -150,10 +184,23 @@
               </span>
             <% end %>
           </div>
-          <% if @latest_call.ai_summary.present? %>
-            <p class="pat-ai-text"><%= @latest_call.ai_summary %></p>
-          <% else %>
-            <p class="pat-ai-empty">No summary available yet.</p>
+          <% if @latest_call.open_concern_response.present? %>
+            <div class="pat-qa-concern">
+              <span class="pat-qa-label">Patient's concern</span>
+              <p class="pat-qa-answer">"<%= @latest_call.open_concern_response %>"</p>
+            </div>
+          <% end %>
+          <% if @latest_call.conversation_history.present? %>
+            <div class="pat-qa-convo">
+              <% @latest_call.conversation_history.each do |msg| %>
+                <div class="pat-qa-msg pat-qa-msg--<%= msg['role'] %>">
+                  <span class="pat-qa-role"><%= msg['role'] == 'assistant' ? 'Maria' : 'Patient' %></span>
+                  <span class="pat-qa-text"><%= msg['content'] %></span>
+                </div>
+              <% end %>
+            </div>
+          <% elsif @latest_call.open_concern_response.blank? %>
+            <p class="pat-ai-empty">No call transcript available yet.</p>
           <% end %>
         </div>
 
