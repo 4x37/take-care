@@ -1,0 +1,9 @@
+@keyframes csv-btn-halo {
+  0%   { box-shadow: 0 0 0 0px  rgba(40, 86, 185, 0.478); }
+  70%  { box-shadow: 0 0 0 12px rgba(255, 230, 80, 0);    }
+  100% { box-shadow: 0 0 0 0px  rgba(255, 230, 80, 0);    }
+}
+
+.csv-btn-halo {
+  animation: csv-btn-halo 1s ease-out infinite;
+}

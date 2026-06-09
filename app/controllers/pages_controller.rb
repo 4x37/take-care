@@ -15,6 +15,7 @@ class PagesController < ApplicationController
                .includes(completed_procedure: :patient)
 
       @escalated_calls       = base.where(status: :escalated).order(created_at: :desc)
+      @no_answer_calls       = base.where(status: :no_answer).order(created_at: :desc)
       @recent_calls          = base.where(status: [:patient_fine, :escalated, :no_answer])
                                    .order(started_at: :desc).limit(5)
       @scheduled_calls       = base.where(status: :call_scheduled).order(created_at: :desc).limit(3)
@@ -35,6 +36,7 @@ class PagesController < ApplicationController
       @weekly_total_count     = weekly.count
     else
       @escalated_calls          = CallWithOutcome.none
+      @no_answer_calls          = CallWithOutcome.none
       @recent_calls             = CallWithOutcome.none
       @scheduled_calls          = CallWithOutcome.none
       @scheduled_calls_count    = 0

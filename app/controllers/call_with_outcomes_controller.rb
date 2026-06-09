@@ -50,7 +50,7 @@ class CallWithOutcomesController < ApplicationController
     current_practice.completed_procedures
                     .joins(:call_with_outcomes)
                     .includes(:patient, call_with_outcomes: :follow_ups)
-                    .order(procedure_date: :desc)
+                    .order(created_at: :desc)
   end
 
   def filter_by_status(scope)
