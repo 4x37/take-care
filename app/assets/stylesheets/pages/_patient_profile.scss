@@ -267,4 +267,127 @@
     line-height: 1.6;
     margin: 0;
   }
+
+  // ── Clickable timeline toggle ─────────────────────────────
+  .pat-timeline-toggle {
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+
+    &:hover { opacity: 0.75; }
+    &:focus { outline: none; }
+  }
+
+  .pat-tl-detail {
+    margin-top: 0.75rem;
+    padding: 0.75rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 3px solid #dee2e6;
+  }
+
+  .pat-tl-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .pat-tl-metric {
+    font-size: 0.78rem;
+    color: #6c757d;
+
+    strong { color: #212529; }
+  }
+
+  .pat-tl-concern {
+    font-size: 0.82rem;
+    color: #495057;
+    margin-bottom: 0.6rem;
+    font-style: italic;
+  }
+
+  .pat-tl-concern-label {
+    font-style: normal;
+    font-weight: 600;
+    font-size: 0.75rem;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-right: 0.35rem;
+  }
+
+  .pat-tl-convo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .pat-tl-msg {
+    font-size: 0.8rem;
+    line-height: 1.5;
+
+    .pat-tl-msg-role {
+      font-weight: 600;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-right: 0.35rem;
+    }
+
+    &--assistant .pat-tl-msg-role { color: #2563eb; }
+    &--user      .pat-tl-msg-role { color: #6c757d; }
+  }
+
+  // ── Q&A call transcript ───────────────────────────────────
+  .pat-qa-concern {
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #f1f3f5;
+  }
+
+  .pat-qa-label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #6c757d;
+    margin-bottom: 0.3rem;
+  }
+
+  .pat-qa-answer {
+    font-size: 0.875rem;
+    color: #212529;
+    font-style: italic;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .pat-qa-convo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .pat-qa-msg {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+
+    .pat-qa-role {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .pat-qa-text {
+      font-size: 0.85rem;
+      color: #495057;
+      line-height: 1.55;
+    }
+
+    &--assistant .pat-qa-role { color: #2563eb; }
+    &--user      .pat-qa-role { color: #6c757d; }
+  }
 }
