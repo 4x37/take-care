@@ -308,12 +308,18 @@ module Webhooks
         </Response>
       XML
     rescue => e
-      Rails.logger.error "[TwilioController#chat] #{e.message}"
-      phone = procedure.practice.phone_number
+      Rails.logger.error "[TwilioController#chat] #{e.class}: #{e.message}\n#{e.backtrace.first(5).join("\n")}"
+      safe_phone = defined?(phone) ? phone : procedure&.practice&.phone_number
+      lang = procedure&.language
+      error_msg = case lang
+                  when "es" then "Lo siento, tuve un problema técnico. Por favor llámenos al #{xml_escape(CallScript.speak_phone(safe_phone))} si tiene alguna pregunta. Adiós."
+                  when "zh" then "非常抱歉，出现了技术问题。如有疑问，请拨打 #{xml_escape(CallScript.speak_phone(safe_phone))} 联系我们。再见。"
+                  else           "I am sorry, I had a technical issue. Please call us on #{xml_escape(CallScript.speak_phone(safe_phone))} for any questions. Goodbye."
+                  end
       render xml: <<~XML, status: :ok
         <?xml version="1.0" encoding="UTF-8"?>
         <Response>
-          <Say voice="Polly.Olivia-Generative">I am sorry, I had a technical issue. Please call us on #{xml_escape(CallScript.speak_phone(phone))} for any questions. Goodbye.</Say>
+          #{say_open(lang)}#{error_msg}</Say>
           <Hangup/>
         </Response>
       XML
