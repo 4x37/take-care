@@ -74,24 +74,6 @@
     </div>
   </div>
 
-  <%# ── Escalation alert banner ── %>
-  <% if @escalated_calls.any? %>
-    <div class="dash-alert-banner">
-      <div class="dash-alert-banner-left">
-        <i class="fa fa-exclamation-triangle dash-alert-icon"></i>
-        <div>
-          <div class="dash-alert-title">
-            <%= @escalated_calls.size %> urgent escalation<%= @escalated_calls.size == 1 ? '' : 's' %> require your attention
-            <span class="dash-alert-badge"><%= @escalated_calls.size %> URGENT</span>
-          </div>
-          <div class="dash-alert-sub">Patients flagged during last night's calls — please review and action today</div>
-        </div>
-      </div>
-      <%= link_to escalations_call_with_outcomes_path, class: "dash-alert-btn" do %>
-        Review escalations <i class="fa fa-arrow-right"></i>
-      <% end %>
-    </div>
-  <% end %>
 
   <div class="dash-body">
 
@@ -100,7 +82,7 @@
 
       <%# Un-actioned Escalations card %>
       <div class="dash-card">
-        <div class="dash-card-header">
+        <div class="dash-card-header dash-card-header--escalation">
           <div class="dash-card-header-left">
             <i class="fa fa-exclamation-triangle dash-escalation-icon"></i>
             <span class="dash-card-title">Un-actioned Escalations</span>
@@ -108,7 +90,9 @@
               <span class="dash-urgent-badge"><%= @escalated_calls.size %></span>
             <% end %>
           </div>
-          <%= link_to "More escalation info →", escalations_call_with_outcomes_path, class: "dash-link" %>
+          <%= link_to escalations_call_with_outcomes_path, class: "dash-escalation-btn" do %>
+            Review escalations <i class="fa fa-arrow-right"></i>
+          <% end %>
         </div>
 
         <% if @escalated_calls.any? %>
@@ -167,55 +151,66 @@
       </div>
 
       <%# Recent Calls Made %>
-      <div class="dash-card">
-        <div class="dash-card-header">
-          <div class="dash-card-header-left">
-            <i class="fa fa-history dash-history-icon"></i>
-            <span class="dash-card-title">Recent Calls Made</span>
+      <div class="accordion accordion-flush dash-card p-0" id="recentCallsAccordion">
+        <div class="accordion-item border-0">
+          <div class="accordion-header dash-acc-header-row">
+            <button class="accordion-button dash-acc-header" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#recentCallsBody"
+                    aria-expanded="false" aria-controls="recentCallsBody">
+              <div class="dash-card-header-left">
+                <i class="fa fa-history dash-history-icon"></i>
+                <span class="dash-card-title">Recent Calls Made</span>
+              </div>
+              <span class="dash-acc-toggle-label ms-2">
+                <span class="dash-acc-toggle-hide"><i class="fa fa-chevron-up"></i> Hide</span>
+                <span class="dash-acc-toggle-show" style="display:none"><i class="fa fa-chevron-down"></i> Show</span>
+              </span>
+            </button>
+            <%= link_to "Full call list", call_with_outcomes_path, class: "dash-outline-btn me-3" %>
           </div>
-          <%= link_to "Full call list →", call_with_outcomes_path, class: "dash-link" %>
-        </div>
-
-        <% if @recent_calls.any? %>
-          <div class="dash-calls-list">
-            <% @recent_calls.each do |call| %>
-              <% procedure = call.completed_procedure %>
-              <% patient   = procedure.patient %>
-              <% avatar_palette = %w[#4f6ef7 #0891b2 #059669 #d97706 #7c3aed #e11d48 #0d9488 #b45309] %>
-              <% avatar_bg = avatar_palette[patient.id % avatar_palette.size] %>
-              <div class="dash-call-item">
-                <div class="dash-avatar" style="background:<%= avatar_bg %>">
-                  <%= "#{patient.first_name&.first}#{patient.last_name&.first}" %>
-                </div>
-                <div class="dash-call-info">
-                  <div class="dash-call-name"><%= patient.first_name %> <%= patient.last_name %></div>
-                  <div class="dash-call-meta">
-                    <%= call.started_at&.strftime("%b %-d, %I:%M %p") || call.created_at.strftime("%b %-d, %I:%M %p") %>
-                    <span class="dash-call-dot">·</span>
-                    <%= [procedure.procedure_code, procedure.procedure_name].compact.join(" ").presence || "—" %>
+          <div id="recentCallsBody" class="accordion-collapse collapse">
+            <% if @recent_calls.any? %>
+              <div class="dash-calls-list">
+                <% @recent_calls.each do |call| %>
+                  <% procedure = call.completed_procedure %>
+                  <% patient   = procedure.patient %>
+                  <% avatar_palette = %w[#4f6ef7 #0891b2 #059669 #d97706 #7c3aed #e11d48 #0d9488 #b45309] %>
+                  <% avatar_bg = avatar_palette[patient.id % avatar_palette.size] %>
+                  <div class="dash-call-item">
+                    <div class="dash-avatar" style="background:<%= avatar_bg %>">
+                      <%= "#{patient.first_name&.first}#{patient.last_name&.first}" %>
+                    </div>
+                    <div class="dash-call-info">
+                      <div class="dash-call-name"><%= patient.first_name %> <%= patient.last_name %></div>
+                      <div class="dash-call-meta">
+                        <%= call.started_at&.strftime("%b %-d, %I:%M %p") || call.created_at.strftime("%b %-d, %I:%M %p") %>
+                        <span class="dash-call-dot">·</span>
+                        <%= [procedure.procedure_code, procedure.procedure_name].compact.join(" ").presence || "—" %>
+                      </div>
+                    </div>
+                    <% status_label = { "patient_fine" => "Patient Fine", "escalated" => "Escalated", "no_answer" => "No Answer", "followed_up" => "Followed Up" }[call.status] || call.status %>
+                    <span class="dash-call-pill dash-call-pill--<%= call.status %>"><%= status_label %></span>
+                  </div>
+                <% end %>
+              </div>
+            <% else %>
+              <% call_window_str_full = call_window_time ? call_window_time.strftime("%-I:%M %p") : "your scheduled call window" %>
+              <div class="dash-empty-state dash-empty-state--info">
+                <i class="fa fa-phone dash-empty-icon dash-empty-icon--info"></i>
+                <div>
+                  <div class="dash-empty-title">No calls made yet today.</div>
+                  <div class="dash-empty-sub">Calls will appear here automatically once tonight's call window opens at <strong><%= call_window_str_full %></strong>.</div>
+                  <div class="dash-empty-upload-prompt">
+                    Haven't uploaded today's patients yet?
+                    <button class="dash-empty-upload-btn" data-bs-toggle="modal" data-bs-target="#uploadCsvModal">
+                      Upload CSV <i class="fa fa-arrow-right"></i>
+                    </button>
                   </div>
                 </div>
-                <% status_label = { "patient_fine" => "Patient Fine", "escalated" => "Escalated", "no_answer" => "No Answer" }[call.status] || call.status %>
-                <span class="dash-call-pill dash-call-pill--<%= call.status %>"><%= status_label %></span>
               </div>
             <% end %>
           </div>
-        <% else %>
-          <% call_window_str_full = call_window_time ? call_window_time.strftime("%-I:%M %p") : "your scheduled call window" %>
-          <div class="dash-empty-state dash-empty-state--info">
-            <i class="fa fa-phone dash-empty-icon dash-empty-icon--info"></i>
-            <div>
-              <div class="dash-empty-title">No calls made yet today.</div>
-              <div class="dash-empty-sub">Calls will appear here automatically once tonight's call window opens at <strong><%= call_window_str_full %></strong>.</div>
-              <div class="dash-empty-upload-prompt">
-                Haven't uploaded today's patients yet?
-                <button class="dash-empty-upload-btn" data-bs-toggle="modal" data-bs-target="#uploadCsvModal">
-                  Upload CSV <i class="fa fa-arrow-right"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-        <% end %>
+        </div>
       </div>
 
     </div>
@@ -230,7 +225,10 @@
             <i class="fa fa-calendar dash-calendar-icon"></i>
             <span class="dash-card-title">Tonight's Calls</span>
           </div>
-          <span class="dash-tonight-time"><%= call_window_str %> <span class="dash-tonight-tz"><%= current_practice&.timezone&.split("/")&.last&.upcase || "LOCAL" %></span></span>
+          <div class="dash-tonight-time-block">
+            <span class="dash-tonight-time"><%= call_window_str %></span>
+            <span class="dash-tonight-tz"><%= current_practice&.timezone&.split("(")&.first&.strip&.split&.map { |w| w[0] }&.join || "TZ" %></span>
+          </div>
         </div>
 
         <% if @scheduled_calls.any? %>
@@ -266,7 +264,11 @@
           </div>
           <% if @scheduled_calls_count > @scheduled_calls.size %>
             <div class="dash-tonight-view-all">
-              <%= link_to "View all #{@scheduled_calls_count} scheduled patients →", call_with_outcomes_path, class: "dash-link" %>
+              <%= link_to call_with_outcomes_path, class: "dash-view-all-btn dash-glow-link" do %>
+                View all scheduled patients
+                <span class="dash-view-all-count"><%= @scheduled_calls_count %></span>
+                <i class="fa fa-arrow-right"></i>
+              <% end %>
             </div>
           <% end %>
         <% else %>
@@ -383,6 +385,21 @@
 
 <script>
 document.addEventListener("turbo:load", function () {
+  // Accordion toggle label swap
+  var collapseEl = document.getElementById("recentCallsBody");
+  if (collapseEl) {
+    function updateLabel() {
+      var btn = document.querySelector("[data-bs-target='#recentCallsBody']");
+      if (!btn) return;
+      var isOpen = collapseEl.classList.contains("show");
+      btn.querySelector(".dash-acc-toggle-hide").style.display = isOpen ? "" : "none";
+      btn.querySelector(".dash-acc-toggle-show").style.display = isOpen ? "none" : "";
+    }
+    collapseEl.addEventListener("shown.bs.collapse", updateLabel);
+    collapseEl.addEventListener("hidden.bs.collapse", updateLabel);
+    updateLabel();
+  }
+
   var storageKey = "takecare_onboarding_seen_<%= current_user.id %>";
   if (localStorage.getItem(storageKey)) return;
 

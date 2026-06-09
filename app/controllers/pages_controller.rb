@@ -26,7 +26,7 @@ class PagesController < ApplicationController
                                                   .count
 
       @csv_uploaded_today = current_practice.completed_procedures
-                                            .where(created_at: Time.current.beginning_of_day..)
+                                            .where(imported_via_csv: true, created_at: Time.current.beginning_of_day..)
                                             .exists?
 
       weekly = base.where(created_at: 7.days.ago..).where.not(status: :call_scheduled)
