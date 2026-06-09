@@ -56,6 +56,19 @@ class CompletedProceduresController < ApplicationController
       .order(procedure_date: :desc)
   end
 
+  def confirm_one
+    procedure = current_practice.completed_procedures.find(params[:id])
+    authorize procedure, :confirm_one?
+    CallWithOutcome.create!(
+      completed_procedure: procedure,
+      status: :call_scheduled,
+      language: procedure.language,
+      attempt_number: 1
+    )
+    redirect_to completed_procedures_path,
+                notice: "#{procedure.patient.first_name} #{procedure.patient.last_name} confirmed and added to the pipeline."
+  end
+
   def confirm_all
     authorize CompletedProcedure, :confirm_all?
     unconfirmed = CompletedProcedure
