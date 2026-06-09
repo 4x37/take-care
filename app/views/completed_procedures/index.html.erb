@@ -48,7 +48,13 @@
   <div class="cwo-table-card">
     <div class="cwo-table-header d-flex justify-content-between align-items-center">
       <span class="cwo-section-label">ALL RECORDS</span>
-      <span class="text-muted" style="font-size:0.8rem;"><%= @completed_procedures.size %> record<%= @completed_procedures.size == 1 ? '' : 's' %></span>
+      <div class="d-flex align-items-center gap-3">
+        <% today_count = @completed_procedures.count { |cp| cp.created_at.to_date == Date.today } %>
+        <% if today_count > 0 %>
+          <span class="cp-today-badge"><i class="fa fa-clock-o"></i> <%= today_count %> added today</span>
+        <% end %>
+        <span class="text-muted" style="font-size:0.8rem;"><%= @completed_procedures.size %> record<%= @completed_procedures.size == 1 ? '' : 's' %></span>
+      </div>
     </div>
 
     <% if @completed_procedures.any? %>
@@ -60,6 +66,8 @@
             <th>Procedure</th>
             <th>Date</th>
             <th>Language</th>
+            <th>Uploaded</th>
+            <th></th>
           </tr>
         </thead>
         <tbody>
@@ -67,7 +75,8 @@
             <% patient = cp.patient %>
             <% avatar_palette = %w[#4f6ef7 #0891b2 #059669 #d97706 #7c3aed #e11d48 #0d9488 #b45309] %>
             <% avatar_bg = avatar_palette[patient.id % avatar_palette.size] %>
-            <tr class="cwo-row">
+            <% added_today = cp.created_at.to_date == Date.today %>
+            <tr class="cwo-row <%= 'cwo-row--today' if added_today %>">
               <td>
                 <div class="d-flex align-items-center gap-2">
                   <div class="cwo-avatar" style="background:<%= avatar_bg %>">
@@ -98,6 +107,29 @@
                 <% else %>
                   <span class="text-muted small">—</span>
                 <% end %>
+              </td>
+              <td>
+                <% if added_today %>
+                  <span class="cp-today-pill">Today</span>
+                <% else %>
+                  <span class="text-muted small"><%= cp.created_at.strftime("%b %-d") %></span>
+                <% end %>
+              </td>
+              <td>
+                <div class="cwo-actions">
+                  <%= button_to "Confirm",
+                        confirm_one_completed_procedure_path(cp),
+                        method: :post,
+                        class: "cp-row-btn cp-row-btn--confirm",
+                        data: { turbo_confirm: "Add #{patient.first_name} #{patient.last_name} to the call pipeline?" } %>
+                  <%= button_to completed_procedure_path(cp),
+                        method: :delete,
+                        class: "cp-row-btn cp-row-btn--remove",
+                        title: "Remove",
+                        data: { turbo_confirm: "Remove #{patient.first_name} #{patient.last_name}? This cannot be undone." } do %>
+                    <i class="fa fa-times"></i>
+                  <% end %>
+                </div>
               </td>
             </tr>
           <% end %>

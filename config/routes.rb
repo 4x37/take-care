@@ -17,6 +17,7 @@ Rails.application.routes.draw do
     resources :completed_procedures, only: [:index, :new, :create, :show, :destroy] do
       member do
         post :call
+        post :confirm_one
       end
       collection do
         post :bulk_import

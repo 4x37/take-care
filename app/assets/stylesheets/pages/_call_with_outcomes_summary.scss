@@ -1217,6 +1217,54 @@
   border-top: 1px solid #f0f0f0;
 }
 
+// ── Completed procedures per-row actions ──────────────────
+.cwo-row--today {
+  background: #fffdf5;
+}
+
+.cp-today-pill {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 0.9rem;
+  white-space: nowrap;
+}
+
+.cp-today-badge {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: 0.9rem;
+
+  i { margin-right: 0.25rem; }
+}
+
+.cp-row-btn {
+  border: none;
+  border-radius: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.3rem 0.65rem;
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &--confirm {
+    background: #e8f5e9;
+    color: #166534;
+    &:hover { background: #bbf7d0; }
+  }
+
+  &--remove {
+    background: #fef2f2;
+    color: #dc2626;
+    &:hover { background: #fecaca; }
+  }
 // ── CSV import summary banner ─────────────────────────────
 .import-summary-banner {
   display: flex;
