@@ -2,7 +2,7 @@
 # development, test). The code here should be idempotent so that it can be executed at any point in every environment.
 # The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
 
-# Practice
+# ── Practice 1: Smile & Dial Dental Clinic ───────────────
 practice = Practice.find_or_create_by!(name: "Smile & Dial Dental Clinic") do |p|
   p.display_name = "Smile & Dial"
   p.contact_email = "admin@example.com"
@@ -18,10 +18,10 @@ end
 
 puts "Practice: #{practice.display_name}"
 
-# Admin / Staff Users
 staff = [
-  { email: "admin@example.com", password: "123123" },
-  { email: "staff@example.com", password: "123123" }
+  { email: "admin@example.com",       password: "123123" },
+  { email: "staff@example.com",       password: "123123" },
+  { email: "smileclinic@example.com", password: "123123" }
 ]
 
 staff.each do |attrs|
@@ -31,6 +31,36 @@ staff.each do |attrs|
     u.practice = practice
   end
   user.update!(practice: practice) if user.practice.nil?
+  puts "User: #{user.email}"
+end
+
+# ── Practice 2: Bright Smile Dental ──────────────────────
+practice2 = Practice.find_or_create_by!(name: "Bright Smile Dental") do |p|
+  p.display_name = "Bright Smile"
+  p.contact_email = "hello@brightsmile.example.com"
+  p.phone_number = "+61398765432"
+  p.region = "VIC"
+  p.timezone = "Australia/Melbourne"
+  p.call_window_start = nil
+  p.call_window_end = nil
+  p.consent_confirmed = true
+  p.ai_disclaimer_accepted = true
+  p.terms_accepted_at = Time.current
+end
+
+puts "Practice: #{practice2.display_name}"
+
+brightsmile_staff = [
+  { email: "brightsmile@example.com", password: "123123" }
+]
+
+brightsmile_staff.each do |attrs|
+  user = User.find_or_create_by!(email: attrs[:email]) do |u|
+    u.password = attrs[:password]
+    u.password_confirmation = attrs[:password]
+    u.practice = practice2
+  end
+  user.update!(practice: practice2) if user.practice.nil?
   puts "User: #{user.email}"
 end
 

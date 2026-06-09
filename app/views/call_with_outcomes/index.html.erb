@@ -223,7 +223,8 @@
               <% avatar_bg = avatar_palette[patient.id % avatar_palette.size] %>
               <tr class="cwo-row <%= 'cwo-row-overdue' if call_status == 'escalated' %>"
                   data-status="<%= call_status %>"
-                  data-language="<%= procedure.language.to_s.downcase %>">
+                  data-language="<%= procedure.language.to_s.downcase %>"
+                  data-new-record="<%= latest_call&.created_at&.>= 30.seconds.ago %>">
                 <td>
                   <div class="d-flex align-items-center gap-2">
                     <div class="cwo-avatar" style="background:<%= avatar_bg %>">
@@ -431,5 +432,10 @@ document.addEventListener("turbo:load", function () {
   }
 
   applyFilters();
+
+  // ── New record glow ──
+  document.querySelectorAll("tr.cwo-row[data-new-record='true']").forEach(function (row) {
+    row.classList.add("cwo-row--new");
+  });
 });
 </script>

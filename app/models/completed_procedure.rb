@@ -15,6 +15,14 @@ class CompletedProcedure < ApplicationRecord
       patient = find_or_create_patient(row, practice)
 
       if patient.persisted?
+        existing = find_by(
+          practice:             practice,
+          patient_phone_number: row[:mobile],
+          procedure_code:       row[:procedure_code],
+          procedure_date:       row[:procedure_date]
+        )
+        next if existing
+
         procedure = create(
           patient:              patient,
           practice:             practice,
