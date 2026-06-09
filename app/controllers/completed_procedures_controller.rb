@@ -120,11 +120,10 @@ class CompletedProceduresController < ApplicationController
 
     results = CompletedProcedure.import_from_csv(file, current_practice)
 
-    if results[:errors].zero?
-      redirect_to completed_procedures_path, notice: "Successfully imported #{results[:success]} procedure(s)."
-    else
-      redirect_to completed_procedures_path, alert: "Imported #{results[:success]} procedure(s) with #{results[:errors]} error(s). Check that all rows have valid data."
-    end
+    summary = { success: results[:success], skipped: results[:skipped], errors: results[:errors] }
+    flash[:import_summary] = summary
+
+    redirect_to completed_procedures_path
   end
   
     private
