@@ -102,6 +102,7 @@ Ice pack to your face today.
 Soft foods only for two weeks.
 Does all of that make sense?"
   
+
   SCRIPT_IMPLANT = \
       "Before I check in with you, a few quick reminders 
 from the practice.

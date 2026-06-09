@@ -11,7 +11,7 @@ class ClaudeService
   # speech, returns Claude's next response as a plain string.
   # history is an array of {role:, content:} hashes already stored on the call.
   def self.chat(procedure:, call:, patient_message:)
-    history = (call.conversation_history || []).dup
+    history = (call&.conversation_history || []).dup
 
     history << { "role" => "user", "content" => patient_message }
 
@@ -29,7 +29,7 @@ class ClaudeService
     request["content-type"]      = "application/json"
     request.body = JSON.generate(body)
 
-    response = Net::HTTP.start(uri.host, uri.port, use_ssl: true) do |http|
+    response = Net::HTTP.start(uri.host, uri.port, use_ssl: true, read_timeout: 25) do |http|
       http.request(request)
     end
 
@@ -41,7 +41,7 @@ class ClaudeService
     reply_text   = result.dig("content", 0, "text").to_s.strip
 
     history << { "role" => "assistant", "content" => reply_text }
-    call.update!(conversation_history: history)
+    call&.update!(conversation_history: history)
 
     reply_text
   end
@@ -115,6 +115,12 @@ class ClaudeService
     Rails.logger.error "[ClaudeService#generate_summary] #{e.message}"
   end
 
+  private_class_method def self.bool_field(value)
+    return "not reported" if value.nil?
+
+    value ? "yes" : "no"
+  end
+
   private_class_method def self.system_prompt(procedure, call)
     patient       = procedure.patient
     practice_name = procedure.practice.display_name
@@ -122,10 +128,10 @@ class ClaudeService
     proc_name     = procedure.procedure_name&.downcase || "recent procedure"
     date_str      = procedure.procedure_date&.strftime("%-d %B") || "recently"
 
-    pain    = call.pain_score.present? ? "#{call.pain_score}/10" : "not reported"
-    swell   = call.swelling.nil?  ? "not reported" : (call.swelling  ? "yes" : "no")
-    bleed   = call.bleeding.nil?  ? "not reported" : (call.bleeding  ? "yes" : "no")
-    meds    = call.medication_compliant.nil? ? "not reported" : (call.medication_compliant ? "yes" : "no")
+    pain  = call&.pain_score.present? ? "#{call.pain_score}/10" : "not reported"
+    swell = bool_field(call&.swelling)
+    bleed = bool_field(call&.bleeding)
+    meds  = bool_field(call&.medication_compliant)
 
     language_instruction = case procedure.language
                            when "zh" then "You must respond entirely in Mandarin Chinese (简体中文)."
