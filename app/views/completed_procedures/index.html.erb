@@ -1,5 +1,28 @@
 <div class="cwo-summary">
 
+  <% if flash[:import_summary].present? %>
+    <% s = flash[:import_summary].with_indifferent_access %>
+    <div class="import-summary-banner">
+      <div class="import-summary-stat import-summary-stat--success">
+        <span class="import-summary-num"><%= s[:success] %></span>
+        <span class="import-summary-label">imported</span>
+      </div>
+      <div class="import-summary-divider"></div>
+      <div class="import-summary-stat import-summary-stat--skipped">
+        <span class="import-summary-num"><%= s[:skipped] %></span>
+        <span class="import-summary-label">already existed</span>
+      </div>
+      <div class="import-summary-divider"></div>
+      <div class="import-summary-stat import-summary-stat--error">
+        <span class="import-summary-num"><%= s[:errors] %></span>
+        <span class="import-summary-label">errors</span>
+      </div>
+      <% if s[:errors].to_i > 0 %>
+        <p class="import-summary-warning"><i class="fa fa-exclamation-triangle"></i> Some rows had missing or invalid data and were skipped. Check that all required columns are present.</p>
+      <% end %>
+    </div>
+  <% end %>
+
   <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
       <h1 class="cwo-title">Completed Procedures</h1>
