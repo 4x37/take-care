@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_08_122308) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_09_091108) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -42,6 +42,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_08_122308) do
   create_table "completed_procedures", force: :cascade do |t|
     t.datetime "call_scheduled_at"
     t.datetime "created_at", null: false
+    t.boolean "imported_via_csv", default: false
     t.string "language"
     t.bigint "patient_id", null: false
     t.string "patient_phone_number"

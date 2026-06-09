@@ -220,12 +220,54 @@
   align-items: center;
   padding: 1rem 1.25rem;
   border-bottom: 1px solid #e9ecef;
+
+  &--escalation {
+    background: #fff5f0;
+    border-bottom: 1px solid #f5c2b0;
+    border-radius: 0.75rem 0.75rem 0 0;
+  }
+
 }
 
 .dash-card-header-left {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+}
+
+.dash-acc-header-row {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-bottom: 1px solid #e9ecef;
+  border-radius: 0.75rem 0.75rem 0 0;
+
+  &:has(+ .accordion-collapse.collapse:not(.show)) {
+    border-radius: 0.75rem;
+    border-bottom-color: transparent;
+  }
+}
+
+.dash-acc-header {
+  flex: 1;
+  padding: 1rem 1.25rem;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+
+  &::after { display: none; } // hide Bootstrap's default chevron
+
+  &:focus { box-shadow: none; outline: none; }
+}
+
+.dash-acc-toggle-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6c757d;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
 }
 
 .dash-card-title {
@@ -241,6 +283,39 @@
   font-weight: 500;
 
   &:hover { text-decoration: underline; }
+}
+
+.dash-outline-btn {
+  background: transparent;
+  color: #1d3461;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.35rem 0.85rem;
+  border-radius: 0.5rem;
+  border: 1.5px solid #1d3461;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+
+  &:hover { background: #1d3461; color: #fff; }
+}
+
+.dash-escalation-btn {
+  background: #dc3545;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.45rem 1rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: background 0.15s;
+
+  &:hover { background: #b02a37; color: #fff; }
 }
 
 // ── Escalations table ───────────────────────────────────
@@ -431,20 +506,33 @@
 }
 
 // ── Tonight's Calls sidebar ────────────────────────────
+.dash-tonight-time-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.1rem;
+}
+
 .dash-tonight-time {
-  font-size: 0.85rem;
+  font-size: 1rem;
   font-weight: 700;
   color: #1d3461;
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
 }
 
 .dash-tonight-tz {
-  font-size: 0.68rem;
-  font-weight: 600;
+  font-size: 0.7rem;
+  font-weight: 500;
   color: #9ca3af;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
+}
+
+@keyframes dash-glow-pulse {
+  0%, 100% { text-shadow: none; opacity: 1; }
+  50%       { text-shadow: 0 0 8px rgba(29, 52, 97, 0.35); opacity: 0.8; }
+}
+
+.dash-glow-link {
+  animation: dash-glow-pulse 2.5s ease-in-out infinite;
 }
 
 .dash-tonight-info-note {
@@ -540,6 +628,36 @@
   padding: 0.75rem 1rem;
   border-top: 1px solid #f1f3f5;
   text-align: center;
+}
+
+.dash-view-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #1d3461;
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.55rem 1.1rem;
+  border-radius: 0.6rem;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(29, 52, 97, 0.3);
+  transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+
+  &:hover {
+    background: #162849;
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(29, 52, 97, 0.4);
+  }
+}
+
+.dash-view-all-count {
+  background: rgba(255,255,255,0.2);
+  border-radius: 0.9rem;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
 }
 
 // ── Aside: Weekly Efficiency ────────────────────────────
