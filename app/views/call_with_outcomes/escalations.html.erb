@@ -13,9 +13,22 @@
         <% end %>
       </p>
     </div>
-    <%= link_to call_with_outcomes_path, class: "esc-header-link" do %>
-      <i class="fa fa-phone"></i> View Full Pipeline
-    <% end %>
+    <div class="d-flex align-items-center gap-3">
+      <% if @escalations.any? %>
+        <div class="esc-sort-bar">
+          <span class="esc-sort-label">Sort by</span>
+          <%= link_to "Time open", escalations_call_with_outcomes_path(sort: "time_open"),
+                class: "esc-sort-btn #{'esc-sort-btn--active' if @sort == 'time_open'}" %>
+          <%= link_to "Pain ↓", escalations_call_with_outcomes_path(sort: "pain_score"),
+                class: "esc-sort-btn #{'esc-sort-btn--active' if @sort == 'pain_score'}" %>
+          <%= link_to "Pain ↑", escalations_call_with_outcomes_path(sort: "pain_score_asc"),
+                class: "esc-sort-btn #{'esc-sort-btn--active' if @sort == 'pain_score_asc'}" %>
+        </div>
+      <% end %>
+      <%= link_to call_with_outcomes_path, class: "esc-header-link" do %>
+        <i class="fa fa-phone"></i> View Full Pipeline
+      <% end %>
+    </div>
   </div>
 
   <%# ── Escalation cards ── %>

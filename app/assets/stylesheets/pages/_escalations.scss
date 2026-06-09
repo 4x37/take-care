@@ -455,3 +455,43 @@
     margin: 0;
   }
 }
+
+// ── Sort bar ─────────────────────────────────────────────
+.esc-sort-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: #f4f6f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  padding: 0.25rem;
+}
+
+.esc-sort-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #6c757d;
+  padding: 0 0.4rem;
+  white-space: nowrap;
+}
+
+.esc-sort-btn {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #495057;
+  background: transparent;
+  border: none;
+  border-radius: 0.35rem;
+  padding: 0.3rem 0.65rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+
+  &:hover { background: #fff; color: #1d3461; text-decoration: none; }
+
+  &--active {
+    background: #fff;
+    color: #1d3461;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+}
