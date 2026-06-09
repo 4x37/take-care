@@ -15,6 +15,7 @@ class PracticesController < ApplicationController
     ActiveRecord::Base.transaction do
       @practice.save!
       @user.practice = @practice
+      @user.clinic_manager = true
       @user.save!
     end
 

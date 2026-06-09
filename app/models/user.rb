@@ -6,4 +6,8 @@ class User < ApplicationRecord
 
   belongs_to :practice, optional: true
   has_many :follow_ups
+
+  def clinic_manager?
+    clinic_manager
+  end
 end
