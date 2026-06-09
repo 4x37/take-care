@@ -29,7 +29,8 @@ class CompletedProcedure < ApplicationRecord
           procedure_code:       row[:procedure_code],
           procedure_date:       row[:procedure_date],
           language:             row[:language],
-          patient_phone_number: row[:mobile]
+          patient_phone_number: row[:mobile],
+          imported_via_csv:     true
         )
         procedure.persisted? ? success_count += 1 : error_count += 1
       else
