@@ -37,11 +37,22 @@
             </label>
           </div>
 
+          <div id="csvPreview" style="display:none;">
+            <div class="csv-preview-header">
+              <i class="fa fa-eye"></i>
+              <span id="csvPreviewTitle">Preview</span>
+            </div>
+            <div class="csv-preview-scroll">
+              <table class="csv-preview-table" id="csvPreviewTable"></table>
+            </div>
+            <p class="csv-preview-note" id="csvPreviewNote"></p>
+          </div>
+
         </div>
 
         <div class="modal-footer apt-modal-footer">
           <button type="button" class="cwo-btn-outline" data-bs-dismiss="modal">Cancel</button>
-          <%= f.submit "Upload & Import", class: "cwo-btn-primary" %>
+          <%= f.submit "Upload & Import", id: "csvSubmitBtn", class: "cwo-btn-primary" %>
         </div>
       <% end %>
 
@@ -51,15 +62,51 @@
 
 <script>
 document.addEventListener("turbo:load", function () {
-  var input    = document.getElementById("csvFileInput");
-  var label    = document.getElementById("csvFileName");
-  var dropzone = document.getElementById("csvDropzone");
+  var input     = document.getElementById("csvFileInput");
+  var label     = document.getElementById("csvFileName");
+  var dropzone  = document.getElementById("csvDropzone");
+  var preview   = document.getElementById("csvPreview");
+  var table     = document.getElementById("csvPreviewTable");
+  var title     = document.getElementById("csvPreviewTitle");
+  var note      = document.getElementById("csvPreviewNote");
+  var submitBtn = document.getElementById("csvSubmitBtn");
   if (!input || input.dataset.initialized) return;
   input.dataset.initialized = "true";
 
   input.addEventListener("change", function () {
-    label.textContent = input.files[0] ? input.files[0].name : "Only .csv files are accepted";
-    dropzone.classList.toggle("csv-dropzone--selected", !!input.files[0]);
+    var file = input.files[0];
+    label.textContent = file ? file.name : "Only .csv files are accepted";
+    dropzone.classList.toggle("csv-dropzone--selected", !!file);
+
+    if (!file) { preview.style.display = "none"; return; }
+
+    var reader = new FileReader();
+    reader.onload = function (e) {
+      var lines = e.target.result.split(/\r?\n/).filter(function(l){ return l.trim(); });
+      var headers = lines[0].split(",").map(function(h){ return h.trim(); });
+      var dataRows = lines.slice(1);
+      var previewRows = dataRows.slice(0, 5);
+      var total = dataRows.length;
+
+      var html = "<thead><tr>" + headers.map(function(h){
+        return "<th>" + h + "</th>";
+      }).join("") + "</tr></thead><tbody>";
+
+      previewRows.forEach(function(row) {
+        var cells = row.split(",");
+        html += "<tr>" + cells.map(function(c){
+          return "<td>" + c.trim() + "</td>";
+        }).join("") + "</tr>";
+      });
+      html += "</tbody>";
+
+      table.innerHTML = html;
+      title.textContent = "Preview — " + total + " patient" + (total !== 1 ? "s" : "") + " found";
+      note.textContent = total > 5 ? "Showing first 5 of " + total + " rows." : "";
+      submitBtn.value = "Import " + total + " patient" + (total !== 1 ? "s" : "");
+      preview.style.display = "block";
+    };
+    reader.readAsText(file);
   });
 });
 </script>

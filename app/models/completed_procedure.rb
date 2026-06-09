@@ -10,6 +10,7 @@ class CompletedProcedure < ApplicationRecord
   def self.import_from_csv(file, practice)
     success_count = 0
     error_count   = 0
+    skipped_count = 0
 
     CSV.foreach(file.path, headers: true, header_converters: :symbol) do |row|
       patient = find_or_create_patient(row, practice)
@@ -21,7 +22,10 @@ class CompletedProcedure < ApplicationRecord
           procedure_code:       row[:procedure_code],
           procedure_date:       row[:procedure_date]
         )
-        next if existing
+        if existing
+          skipped_count += 1
+          next
+        end
 
         procedure = create(
           patient:              patient,
@@ -38,7 +42,7 @@ class CompletedProcedure < ApplicationRecord
       end
     end
 
-    { success: success_count, errors: error_count }
+    { success: success_count, errors: error_count, skipped: skipped_count }
   end
 
   private
