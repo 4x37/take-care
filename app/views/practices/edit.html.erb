@@ -136,6 +136,7 @@
   </div>
 
   <%# ── Account / Credentials ── %>
+  <% if current_user.clinic_manager? %>
   <div class="settings-card">
     <div class="settings-card-header">
       <i class="fa fa-lock settings-card-icon"></i>
@@ -190,6 +191,7 @@
       </div>
     <% end %>
   </div>
+  <% end %>
 
 </div>
 
