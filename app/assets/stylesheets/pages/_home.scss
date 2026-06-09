@@ -108,6 +108,7 @@
   flex-shrink: 0;
 }
 
+
 .dash-stepper-btn {
   display: inline-flex;
   align-items: center;
@@ -227,6 +228,12 @@
     border-radius: 0.75rem 0.75rem 0 0;
   }
 
+  &--escalation-success {
+    background: #f0fdf4;
+    border-bottom: 1px solid #bbf7d0;
+    border-radius: 0.75rem 0.75rem 0 0;
+  }
+
 }
 
 .dash-card-header-left {
@@ -258,6 +265,21 @@
   &::after { display: none; } // hide Bootstrap's default chevron
 
   &:focus { box-shadow: none; outline: none; }
+}
+
+.dash-acc-header-link {
+  color: #1d3461;
+  text-decoration: underline;
+  font-weight: 500;
+
+  &:hover { color: #162950; }
+}
+
+.dash-acc-header-hint {
+  font-size: 0.78rem;
+  color: #9ca3af;
+  font-weight: 400;
+  margin-left: 0.6rem;
 }
 
 .dash-acc-toggle-label {
@@ -316,6 +338,11 @@
   transition: background 0.15s;
 
   &:hover { background: #b02a37; color: #fff; }
+
+  &--success {
+    background: #10b981;
+    &:hover { background: #059669; color: #fff; }
+  }
 }
 
 // ── Escalations table ───────────────────────────────────
@@ -434,6 +461,20 @@
   }
 }
 
+.dash-no-answer-prompt {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: #fffbeb;
+  border-bottom: 1px solid #fde68a;
+  font-size: 0.82rem;
+  color: #92400e;
+  font-weight: 500;
+
+  i { color: #d97706; flex-shrink: 0; }
+}
+
 // ── Recent calls list ───────────────────────────────────
 .dash-calls-list {
   display: flex;
@@ -538,28 +579,28 @@
 .dash-tonight-info-note {
   display: flex;
   align-items: flex-start;
-  gap: 0.6rem;
+  gap: 0.5rem;
   background: #eff6ff;
   border-left: 3px solid #3b82f6;
-  padding: 0.65rem 1rem;
-  font-size: 0.8rem;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.73rem;
   color: #1d4ed8;
-  line-height: 1.45;
-  margin: 0.5rem 0.75rem;
+  line-height: 1.4;
+  margin: 0.35rem 0.6rem;
   border-radius: 0 0.35rem 0.35rem 0;
 
   i { flex-shrink: 0; margin-top: 0.1rem; }
 }
 
 .dash-scheduled-list {
-  padding: 0.25rem 0;
+  padding: 0.15rem 0;
 }
 
 .dash-tonight-item {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  padding: 0.65rem 1rem;
+  gap: 0.5rem;
+  padding: 0.4rem 0.75rem;
   border-bottom: 1px solid #f1f3f5;
 
   &:last-child { border-bottom: none; }
@@ -573,14 +614,14 @@
 
 .dash-tonight-name {
   font-weight: 600;
-  font-size: 0.875rem;
+  font-size: 0.78rem;
   color: #212529;
 }
 
 .dash-tonight-meta {
-  font-size: 0.72rem;
+  font-size: 0.67rem;
   color: #6c757d;
-  margin-top: 0.1rem;
+  margin-top: 0.05rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -589,9 +630,9 @@
 .dash-tonight-lang {
   background: #e9ecef;
   color: #495057;
-  padding: 0.1rem 0.3rem;
+  padding: 0.1rem 0.25rem;
   border-radius: 0.2rem;
-  font-size: 0.68rem;
+  font-size: 0.62rem;
   font-weight: 700;
 }
 
@@ -599,18 +640,18 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 0.2rem;
+  gap: 0.1rem;
   flex-shrink: 0;
 }
 
 .dash-tonight-call-time {
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   font-weight: 700;
   color: #1d3461;
 }
 
 .dash-tonight-date {
-  font-size: 0.72rem;
+  font-size: 0.65rem;
   color: #9ca3af;
 }
 
@@ -618,14 +659,14 @@
   background: #f0fdf4;
   color: #166534;
   border: 1px solid #bbf7d0;
-  font-size: 0.65rem;
+  font-size: 0.6rem;
   font-weight: 600;
-  padding: 0.15rem 0.45rem;
+  padding: 0.1rem 0.35rem;
   border-radius: 0.9rem;
 }
 
 .dash-tonight-view-all {
-  padding: 0.75rem 1rem;
+  padding: 0.5rem 0.75rem;
   border-top: 1px solid #f1f3f5;
   text-align: center;
 }
@@ -633,13 +674,13 @@
 .dash-view-all-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.5rem;
   background: #1d3461;
   color: #fff;
-  font-size: 0.82rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  padding: 0.55rem 1.1rem;
-  border-radius: 0.6rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 0.5rem;
   text-decoration: none;
   box-shadow: 0 4px 12px rgba(29, 52, 97, 0.3);
   transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
@@ -655,42 +696,42 @@
 .dash-view-all-count {
   background: rgba(255,255,255,0.2);
   border-radius: 0.9rem;
-  padding: 0.1rem 0.5rem;
-  font-size: 0.78rem;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.7rem;
   font-weight: 700;
 }
 
 // ── Aside: Weekly Efficiency ────────────────────────────
 .dash-efficiency-card {
   background: #1d3461;
-  border-radius: 0.75rem;
-  padding: 1.25rem 1.5rem;
+  border-radius: 0.6rem;
+  padding: 0.75rem 1rem;
   color: #fff;
 }
 
 .dash-efficiency-label {
-  font-size: 0.7rem;
+  font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   opacity: 0.65;
   text-transform: uppercase;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.25rem;
 }
 
 .dash-efficiency-number {
-  font-size: 1.75rem;
+  font-size: 1.2rem;
   font-weight: 700;
   line-height: 1.1;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.3rem;
 }
 
 .dash-efficiency-bar {
-  height: 8px;
+  height: 6px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.2);
   overflow: hidden;
   display: flex;
-  margin: 0.75rem 0 0.6rem;
+  margin: 0.4rem 0 0.35rem;
 }
 
 .dash-efficiency-segment {
@@ -704,8 +745,8 @@
 .dash-efficiency-legend {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
-  font-size: 0.78rem;
+  gap: 0.3rem;
+  font-size: 0.68rem;
   opacity: 0.85;
   flex-wrap: wrap;
 }

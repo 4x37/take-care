@@ -377,6 +377,12 @@
   }
 }
 
+// ── Bootstrap badge colour overrides ─────────────────────
+.badge {
+  &.bg-success { background-color: #10b981 !important; }
+  &.bg-warning { background-color: #f59e0b !important; color: #fff !important; }
+}
+
 // ── Status badges ────────────────────────────────────────
 .cwo-badge {
   display: inline-block;

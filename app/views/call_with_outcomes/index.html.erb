@@ -246,21 +246,21 @@
                     <span class="text-muted small">—</span>
                   <% else %>
                     <% score = latest_call.pain_score %>
-                    <span class="badge <%= score >= 7 ? 'bg-danger' : score >= 4 ? 'bg-warning text-dark' : 'bg-success' %>"><%= score %>/10</span>
+                    <span class="badge <%= score > 0 ? 'bg-warning' : 'bg-success' %>"><%= score %>/10</span>
                   <% end %>
                 </td>
                 <td>
                   <% if latest_call&.bleeding.nil? %>
                     <span class="text-muted small">—</span>
                   <% else %>
-                    <span class="badge <%= latest_call.bleeding? ? 'bg-danger' : 'bg-success' %>"><%= latest_call.bleeding? ? 'Yes' : 'No' %></span>
+                    <span class="badge <%= latest_call.bleeding? ? 'bg-warning' : 'bg-success' %>"><%= latest_call.bleeding? ? 'Yes' : 'No' %></span>
                   <% end %>
                 </td>
                 <td>
                   <% if latest_call&.swelling.nil? %>
                     <span class="text-muted small">—</span>
                   <% else %>
-                    <span class="badge <%= latest_call.swelling? ? 'bg-warning text-dark' : (latest_call.bleeding? ? 'bg-secondary' : 'bg-success') %>"><%= latest_call.swelling? ? 'Yes' : 'No' %></span>
+                    <span class="badge <%= latest_call.swelling? ? 'bg-warning' : 'bg-success' %>"><%= latest_call.swelling? ? 'Yes' : 'No' %></span>
                   <% end %>
                 </td>
                 <td>
@@ -274,7 +274,7 @@
                   <% if latest_call&.medication_compliant.nil? %>
                     <span class="text-muted small">—</span>
                   <% else %>
-                    <span class="badge <%= latest_call.medication_compliant? ? 'bg-success' : 'bg-danger' %>"><%= latest_call.medication_compliant? ? 'Yes' : 'No' %></span>
+                    <span class="badge <%= latest_call.medication_compliant? ? 'bg-success' : 'bg-warning' %>"><%= latest_call.medication_compliant? ? 'Yes' : 'No' %></span>
                   <% end %>
                 </td>
                 <td class="text-muted small">
@@ -314,6 +314,11 @@
                       <%= link_to "✕", completed_procedure_path(procedure),
                           data: { turbo_method: :delete, turbo_confirm: "Remove #{patient.first_name} #{patient.last_name} from the pipeline?" },
                           class: "cwo-action-btn cwo-action-btn-danger" %>
+                    <% elsif call_status == "no_answer" %>
+                      <%= button_to "Retry Call", call_completed_procedure_path(procedure),
+                          method: :post,
+                          data: { turbo_confirm: "Retry call for #{patient.first_name} #{patient.last_name}?" },
+                          class: "cwo-action-btn cwo-action-btn-call" %>
                     <% end %>
                   </div>
                 </td>

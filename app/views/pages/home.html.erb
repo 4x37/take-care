@@ -1,4 +1,4 @@
-<div class="dash-page">
+<div class="dash-page" data-controller="dashboard" data-dashboard-user-id-value="<%= current_user.id %>">
 
   <%# ── Progress stepper ── %>
   <% call_window_time = current_practice&.call_window_start %>
@@ -82,7 +82,7 @@
 
       <%# Un-actioned Escalations card %>
       <div class="dash-card">
-        <div class="dash-card-header dash-card-header--escalation">
+        <div class="dash-card-header <%= @escalated_calls.any? ? 'dash-card-header--escalation' : 'dash-card-header--escalation-success' %>">
           <div class="dash-card-header-left">
             <i class="fa fa-exclamation-triangle dash-escalation-icon"></i>
             <span class="dash-card-title">Un-actioned Escalations</span>
@@ -90,8 +90,13 @@
               <span class="dash-urgent-badge"><%= @escalated_calls.size %></span>
             <% end %>
           </div>
-          <%= link_to escalations_call_with_outcomes_path, class: "dash-escalation-btn" do %>
-            Review escalations <i class="fa fa-arrow-right"></i>
+          <%= link_to escalations_call_with_outcomes_path,
+                class: "dash-escalation-btn #{@escalated_calls.any? ? '' : 'dash-escalation-btn--success'}" do %>
+            <% if @escalated_calls.any? %>
+              Review escalations <i class="fa fa-arrow-right"></i>
+            <% else %>
+              <i class="fa fa-check"></i> No escalations
+            <% end %>
           <% end %>
         </div>
 
@@ -150,6 +155,73 @@
         <% end %>
       </div>
 
+      <%# No Answer Calls %>
+      <div class="accordion accordion-flush dash-card p-0" id="noAnswerAccordion">
+        <div class="accordion-item border-0">
+          <div class="accordion-header dash-acc-header-row">
+            <button class="accordion-button dash-acc-header" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#noAnswerBody"
+                    aria-expanded="false" aria-controls="noAnswerBody">
+              <div class="dash-card-header-left">
+                <i class="fa fa-phone dash-escalation-icon"></i>
+                <span class="dash-card-title">No Answer</span>
+                <% if @no_answer_calls.any? %>
+                  <span class="dash-urgent-badge ms-2"><%= @no_answer_calls.count %></span>
+                <% end %>
+                <span class="dash-acc-header-hint">Phone calls made with no answer. Follow up yourself, or schedule a call from Maria</span>
+              </div>
+              <span class="dash-acc-toggle-label ms-2">
+                <span class="dash-acc-toggle-hide"><i class="fa fa-chevron-up"></i> Hide</span>
+                <span class="dash-acc-toggle-show" style="display:none"><i class="fa fa-chevron-down"></i> Show</span>
+              </span>
+            </button>
+          </div>
+          <div id="noAnswerBody" class="accordion-collapse collapse">
+            <div class="dash-no-answer-prompt">
+              <i class="fa fa-info-circle"></i>
+              These patients didn't pick up. Get in touch or trigger a new follow-up call.
+            </div>
+            <% if @no_answer_calls.any? %>
+              <div class="dash-calls-list">
+                <% @no_answer_calls.each do |call| %>
+                  <% procedure = call.completed_procedure %>
+                  <% patient   = procedure.patient %>
+                  <% avatar_palette = %w[#4f6ef7 #0891b2 #059669 #d97706 #7c3aed #e11d48 #0d9488 #b45309] %>
+                  <% avatar_bg = avatar_palette[patient.id % avatar_palette.size] %>
+                  <div class="dash-call-item">
+                    <div class="dash-avatar" style="background:<%= avatar_bg %>">
+                      <%= "#{patient.first_name&.first}#{patient.last_name&.first}" %>
+                    </div>
+                    <div class="dash-call-info">
+                      <div class="dash-call-name"><%= patient.first_name %> <%= patient.last_name %></div>
+                      <div class="dash-call-meta">
+                        <%= call.started_at&.strftime("%b %-d, %I:%M %p") || call.created_at.strftime("%b %-d, %I:%M %p") %>
+                        <span class="dash-call-dot">·</span>
+                        <%= [procedure.procedure_code, procedure.procedure_name].compact.join(" ").presence || "—" %>
+                      </div>
+                    </div>
+                    <%= button_to call_completed_procedure_path(procedure),
+                          method: :post,
+                          class: "dash-outline-btn",
+                          data: { turbo_confirm: "Trigger a new call to #{patient.first_name} #{patient.last_name}?" } do %>
+                      <i class="fa fa-phone"></i> Retry call
+                    <% end %>
+                  </div>
+                <% end %>
+              </div>
+            <% else %>
+              <div class="dash-empty-state dash-empty-state--info">
+                <i class="fa fa-check-circle dash-empty-icon dash-empty-icon--info"></i>
+                <div>
+                  <div class="dash-empty-title">No unanswered calls.</div>
+                  <div class="dash-empty-sub">All patients have been reached.</div>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+
       <%# Recent Calls Made %>
       <div class="accordion accordion-flush dash-card p-0" id="recentCallsAccordion">
         <div class="accordion-item border-0">
@@ -160,15 +232,19 @@
               <div class="dash-card-header-left">
                 <i class="fa fa-history dash-history-icon"></i>
                 <span class="dash-card-title">Recent Calls Made</span>
+                <span class="dash-acc-header-hint">Expand to see some recent calls made</span>
               </div>
               <span class="dash-acc-toggle-label ms-2">
                 <span class="dash-acc-toggle-hide"><i class="fa fa-chevron-up"></i> Hide</span>
                 <span class="dash-acc-toggle-show" style="display:none"><i class="fa fa-chevron-down"></i> Show</span>
               </span>
             </button>
-            <%= link_to "Full call list", call_with_outcomes_path, class: "dash-outline-btn me-3" %>
           </div>
           <div id="recentCallsBody" class="accordion-collapse collapse">
+            <div class="dash-no-answer-prompt">
+              <i class="fa fa-info-circle"></i>
+              Showing your 5 most recent calls. <%= link_to "View pipeline for full list", call_with_outcomes_path, class: "dash-acc-header-link" %>.
+            </div>
             <% if @recent_calls.any? %>
               <div class="dash-calls-list">
                 <% @recent_calls.each do |call| %>
@@ -217,6 +293,36 @@
 
     <%# ── Right aside panel ── %>
     <div class="dash-aside">
+
+      <%# Weekly Efficiency %>
+      <div class="dash-efficiency-card">
+        <div class="dash-efficiency-label">WEEKLY EFFICIENCY</div>
+        <% weekly_resolved = @weekly_fine_count + @weekly_escalated_count %>
+        <% weekly_pct      = @weekly_total_count > 0 ? (weekly_resolved.to_f / @weekly_total_count * 100).round : 0 %>
+        <div class="dash-efficiency-number"><%= weekly_pct %>% Resolved</div>
+
+        <% fine_pct      = @weekly_total_count > 0 ? (@weekly_fine_count.to_f      / @weekly_total_count * 100).round(1) : 0 %>
+        <% escalated_pct = @weekly_total_count > 0 ? (@weekly_escalated_count.to_f / @weekly_total_count * 100).round(1) : 0 %>
+        <div class="dash-efficiency-bar">
+          <% if fine_pct > 0 %>
+            <div class="dash-efficiency-segment dash-efficiency-segment--fine"
+                 style="width: <%= fine_pct %>%"
+                 title="Patient Fine: <%= @weekly_fine_count %>"></div>
+          <% end %>
+          <% if escalated_pct > 0 %>
+            <div class="dash-efficiency-segment dash-efficiency-segment--escalated"
+                 style="width: <%= escalated_pct %>%"
+                 title="Escalated: <%= @weekly_escalated_count %>"></div>
+          <% end %>
+        </div>
+
+        <div class="dash-efficiency-legend">
+          <span class="dash-legend-dot dash-legend-dot--fine"></span>
+          <span><%= @weekly_fine_count %> Patient Fine</span>
+          <span class="dash-legend-dot dash-legend-dot--escalated ms-2"></span>
+          <span><%= @weekly_escalated_count %> Escalated</span>
+        </div>
+      </div>
 
       <%# Tonight's Calls %>
       <div class="dash-card">
@@ -280,36 +386,6 @@
             </div>
           </div>
         <% end %>
-      </div>
-
-      <%# Weekly Efficiency %>
-      <div class="dash-efficiency-card">
-        <div class="dash-efficiency-label">WEEKLY EFFICIENCY</div>
-        <% weekly_resolved = @weekly_fine_count + @weekly_escalated_count %>
-        <% weekly_pct      = @weekly_total_count > 0 ? (weekly_resolved.to_f / @weekly_total_count * 100).round : 0 %>
-        <div class="dash-efficiency-number"><%= weekly_pct %>% Resolved</div>
-
-        <% fine_pct      = @weekly_total_count > 0 ? (@weekly_fine_count.to_f      / @weekly_total_count * 100).round(1) : 0 %>
-        <% escalated_pct = @weekly_total_count > 0 ? (@weekly_escalated_count.to_f / @weekly_total_count * 100).round(1) : 0 %>
-        <div class="dash-efficiency-bar">
-          <% if fine_pct > 0 %>
-            <div class="dash-efficiency-segment dash-efficiency-segment--fine"
-                 style="width: <%= fine_pct %>%"
-                 title="Patient Fine: <%= @weekly_fine_count %>"></div>
-          <% end %>
-          <% if escalated_pct > 0 %>
-            <div class="dash-efficiency-segment dash-efficiency-segment--escalated"
-                 style="width: <%= escalated_pct %>%"
-                 title="Escalated: <%= @weekly_escalated_count %>"></div>
-          <% end %>
-        </div>
-
-        <div class="dash-efficiency-legend">
-          <span class="dash-legend-dot dash-legend-dot--fine"></span>
-          <span><%= @weekly_fine_count %> Patient Fine</span>
-          <span class="dash-legend-dot dash-legend-dot--escalated ms-2"></span>
-          <span><%= @weekly_escalated_count %> Escalated</span>
-        </div>
       </div>
 
     </div>
@@ -383,50 +459,3 @@
   </div>
 </div>
 
-<script>
-document.addEventListener("turbo:load", function () {
-  // Accordion toggle label swap
-  var collapseEl = document.getElementById("recentCallsBody");
-  if (collapseEl) {
-    function updateLabel() {
-      var btn = document.querySelector("[data-bs-target='#recentCallsBody']");
-      if (!btn) return;
-      var isOpen = collapseEl.classList.contains("show");
-      btn.querySelector(".dash-acc-toggle-hide").style.display = isOpen ? "" : "none";
-      btn.querySelector(".dash-acc-toggle-show").style.display = isOpen ? "none" : "";
-    }
-    collapseEl.addEventListener("shown.bs.collapse", updateLabel);
-    collapseEl.addEventListener("hidden.bs.collapse", updateLabel);
-    updateLabel();
-  }
-
-  var storageKey = "takecare_onboarding_seen_<%= current_user.id %>";
-  if (localStorage.getItem(storageKey)) return;
-
-  var el = document.getElementById("onboardingModal");
-  if (!el || el.dataset.initialized) return;
-  el.dataset.initialized = "true";
-
-  var modal = new bootstrap.Modal(el);
-  modal.show();
-
-  function dismiss() {
-    if (document.getElementById("onboardingDismissCheck").checked) {
-      localStorage.setItem(storageKey, "1");
-    }
-    modal.hide();
-  }
-
-  document.getElementById("onboardingCloseBtn").addEventListener("click", dismiss);
-  document.getElementById("onboardingCloseX").addEventListener("click", dismiss);
-
-  var uploadBtn = el.querySelector("[data-bs-target='#uploadCsvModal']");
-  if (uploadBtn) {
-    uploadBtn.addEventListener("click", function () {
-      if (document.getElementById("onboardingDismissCheck").checked) {
-        localStorage.setItem(storageKey, "1");
-      }
-    });
-  }
-});
-</script>
