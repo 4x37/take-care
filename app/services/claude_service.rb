@@ -49,7 +49,9 @@ class ClaudeService
   def self.wants_to_end?(speech)
     text = speech.downcase.strip
     return true if text.match?(/\b(goodbye|bye|farewell)\b/)
+    return true if text.match?(/\b(adi[oó]s|hasta luego|hasta pronto|no gracias)\b/)
     return true if text.match?(/\bno\b/) && text.split.length <= 3
+    return true if text.match?(/\b(nada|listo|todo bien)\b/) && text.split.length <= 4
     return true if %w[done finished nothing].any? { |w| text.match?(/\b#{w}\b/) } && text.split.length <= 4
     false
   end
@@ -116,7 +118,7 @@ class ClaudeService
   private_class_method def self.system_prompt(procedure, call)
     patient       = procedure.patient
     practice_name = procedure.practice.display_name
-    clinic_phone  = procedure.practice.phone_number
+    clinic_phone  = CallScript.speak_phone(procedure.practice.phone_number)
     proc_name     = procedure.procedure_name&.downcase || "recent procedure"
     date_str      = procedure.procedure_date&.strftime("%-d %B") || "recently"
 
@@ -125,8 +127,15 @@ class ClaudeService
     bleed   = call.bleeding.nil?  ? "not reported" : (call.bleeding  ? "yes" : "no")
     meds    = call.medication_compliant.nil? ? "not reported" : (call.medication_compliant ? "yes" : "no")
 
+    language_instruction = case procedure.language
+                           when "zh" then "You must respond entirely in Mandarin Chinese (简体中文)."
+                           when "es" then "You must respond entirely in Spanish."
+                           else           "You must respond entirely in English."
+                           end
+
     <<~PROMPT
       You are Maria, a friendly virtual care assistant calling on behalf of #{practice_name}.
+      #{language_instruction}
       You just completed a post-procedure check-in call with #{patient.first_name} #{patient.last_name}
       regarding their #{proc_name} on #{date_str}.
 
@@ -141,7 +150,7 @@ class ClaudeService
       Rules:
       - Keep every response under 3 sentences. This is a phone call — be concise.
       - Be warm, clear, and reassuring.
-      - Only give general recovery guidance consistent with what the practice already told them.
+      - Only give general recovery guidance consistent with research available about the specific procedure.
       - If the patient asks something clinical that requires a professional opinion, say: "That's a great question for the clinic team — you can reach them on #{clinic_phone}."
       - Never diagnose or prescribe.
       - Do not repeat yourself.
