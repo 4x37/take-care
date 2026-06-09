@@ -23,7 +23,14 @@ class CallWithOutcomesController < ApplicationController
   end
   def escalations
     authorize CallWithOutcome, :escalations?
-    @escalations = escalated_calls
+    @sort = params[:sort] || "time_open"
+    @escalations = escalated_calls.then do |scope|
+      case @sort
+      when "pain_score"     then scope.reorder(pain_score: :desc, created_at: :asc)
+      when "pain_score_asc" then scope.reorder(pain_score: :asc,  created_at: :asc)
+      else                       scope.reorder(created_at: :asc)
+      end
+    end
   end
   def show
   end
