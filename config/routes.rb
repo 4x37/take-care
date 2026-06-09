@@ -44,6 +44,7 @@ Rails.application.routes.draw do
   post "/twilio/bleeding",         to: "webhooks/twilio_questions#bleeding",      as: :twilio_bleeding
   post "/twilio/medication",       to: "webhooks/twilio_questions#medication",    as: :twilio_medication
   post "/twilio/open_response",    to: "webhooks/twilio_questions#open_response", as: :twilio_open_response
+  post "/twilio/chat",             to: "webhooks/twilio#chat",             as: :twilio_chat
   post "/twilio/status",           to: "webhooks/twilio#status",          as: :twilio_status
 
   # Health check

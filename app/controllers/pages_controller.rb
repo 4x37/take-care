@@ -14,17 +14,35 @@ class PagesController < ApplicationController
                .where(completed_procedures: { practice_id: current_practice.id })
                .includes(completed_procedure: :patient)
 
-      @escalated_calls = base.where(status: :escalated).order(created_at: :desc)
-      @recent_calls      = base.where(status: :patient_fine).order(started_at: :desc).limit(3)
-      @scheduled_calls   = base.where(status: :call_scheduled).order(created_at: :desc).limit(3)
+      @escalated_calls       = base.where(status: :escalated).order(created_at: :desc)
+      @recent_calls          = base.where(status: [:patient_fine, :escalated, :no_answer])
+                                   .order(started_at: :desc).limit(5)
+      @scheduled_calls       = base.where(status: :call_scheduled).order(created_at: :desc).limit(3)
+      @scheduled_calls_count = base.where(status: :call_scheduled).count
+
+      @pending_procedures_count = current_practice.completed_procedures
+                                                  .left_joins(:call_with_outcomes)
+                                                  .where(call_with_outcomes: { id: nil })
+                                                  .count
+
+      @csv_uploaded_today = current_practice.completed_procedures
+                                            .where(created_at: Time.current.beginning_of_day..)
+                                            .exists?
 
       weekly = base.where(created_at: 7.days.ago..).where.not(status: :call_scheduled)
       @weekly_fine_count      = weekly.where(status: :patient_fine).count
       @weekly_escalated_count = weekly.where(status: :escalated).count
       @weekly_total_count     = weekly.count
     else
-      @escalated_calls = CallWithOutcome.none
-      @recent_calls     = CallWithOutcome.none
+      @escalated_calls          = CallWithOutcome.none
+      @recent_calls             = CallWithOutcome.none
+      @scheduled_calls          = CallWithOutcome.none
+      @scheduled_calls_count    = 0
+      @pending_procedures_count = 0
+      @csv_uploaded_today       = false
+      @weekly_fine_count        = 0
+      @weekly_escalated_count   = 0
+      @weekly_total_count       = 0
     end
   end
 
