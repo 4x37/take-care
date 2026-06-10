@@ -246,11 +246,19 @@
             <%= f.text_field :phone_number, class: "form-control", required: true %>
           </div>
           <div class="mb-3">
+            <%= f.label :date_of_birth, "Date of Birth", class: "form-label" %>
+            <%= f.date_field :date_of_birth, class: "form-control" %>
+          </div>
+          <div class="mb-3">
             <%= f.label :language, "Language", class: "form-label" %>
             <%= f.select :language,
                   [["English", "en"], ["Spanish", "es"], ["Mandarin", "zh"]],
                   { selected: @patient.language },
                   class: "form-select" %>
+          </div>
+          <div class="mb-3 form-check">
+            <%= f.check_box :opt_in, class: "form-check-input" %>
+            <%= f.label :opt_in, "Opted in to automated follow-up calls", class: "form-check-label" %>
           </div>
         </div>
         <div class="modal-footer">

@@ -50,6 +50,6 @@ class PatientsController < ApplicationController
   end
 
   def patient_edit_params
-    params.require(:patient).permit(:first_name, :last_name, :phone_number, :language)
+    params.require(:patient).permit(:first_name, :last_name, :phone_number, :language, :opt_in)
   end
 end
