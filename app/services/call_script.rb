@@ -106,20 +106,6 @@ Does all of that make sense?"
   SCRIPT_IMPLANT = \
       "Before I check in with you, a few quick reminders 
 from the practice.
-Do not touch the surgical site with your 
-tongue or fingers, and do not pull out your stitches.
-Do not rinse, spit, or use a straw today.
-Do not smoke, vape, or use any tobacco 
-or cannabis for 8 to 12 weeks.
-Avoid strenuous exercise for 48 hours.
-Take your pain relief and antibiotics 
-as prescribed — take them regularly, 
-do not wait until the pain is severe.
-Ice pack to the outside of your face — 
-20 minutes on, 20 minutes off — today only.
-Soft foods only for the next two weeks.
-If any graft material comes out of the site, 
-don't be alarmed — call us tomorrow.
 Does all of that make sense?"
 
 
@@ -310,22 +296,6 @@ Continúe con su higiene oral normal — cepíllese y use seda dental suavemente
   SCRIPT_EXTRACTION_ZH = "在我询问您之前，诊所有几点快速提醒。
 
 今天不要漱口、吐口水或使用吸管。
-
-至少三天内不要吸烟、使用电子烟、
-烟草或大麻。
-
-72小时内不要饮酒。
-
-48小时内不要剧烈运动。
-
-未来几天出现肿胀和瘀青是完全正常的。
-
-按处方定期服用止痛药和抗生素——
-不要等到疼痛剧烈才服药。
-
-今天冰敷脸部。
-
-三天内只吃软食。
 
 这些您都明白了吗？"
 

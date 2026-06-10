@@ -332,6 +332,7 @@ module Webhooks
       if call
         mapped = case params[:CallStatus]
                  when "busy", "failed", "no-answer", "canceled" then :no_answer
+                 when "completed" then :no_answer if call.call_scheduled?
                  end
         call.update!(status: mapped) if mapped
 
