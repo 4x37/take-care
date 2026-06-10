@@ -1,3 +1,29 @@
+// ── Marquee banner ───────────────────────────────────────
+@keyframes landing-marquee-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-33.333%); }
+}
+
+.landing-marquee-bar {
+  background: #0f172a;
+  color: #fff;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0.55rem 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.landing-marquee-track {
+  display: inline-flex;
+  animation: landing-marquee-scroll 28s linear infinite;
+}
+
+.landing-marquee-item {
+  padding-right: 6rem;
+}
+
 // ── Global ───────────────────────────────────────────────
 .landing-body {
   background: #fff;
@@ -12,7 +38,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.25rem 2.5rem;
+  padding: 1rem 2.5rem;
   background: #fff;
   border-bottom: 1px solid #f0f0f0;
   position: sticky;
@@ -29,7 +55,7 @@
   color: #1d3461;
 }
 
-.landing-nav-logo-img { width: 120px; height: auto; display: block; }
+.landing-nav-logo-img { width: 266px; max-height: 72px; height: auto; object-fit: contain; display: block; }
 
 .landing-footer-logo-img { width: 150px; height: auto; display: block; }
 
