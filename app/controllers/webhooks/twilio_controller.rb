@@ -41,6 +41,8 @@ module Webhooks
         <?xml version="1.0" encoding="UTF-8"?>
         <Response>
           #{say_open(procedure.language)}#{xml_escape(build_reminders(procedure))}</Say>
+          <Gather input="speech"#{gather_lang(procedure.language)} action="#{base}/twilio/instructions_ack?procedure_id=#{procedure.id}" method="POST" timeout="5" speechTimeout="3">
+          </Gather>
           <Redirect method="POST">#{base}/twilio/instructions_ack?procedure_id=#{procedure.id}</Redirect>
         </Response>
       XML
@@ -249,13 +251,14 @@ module Webhooks
         end
       end
 
+      chat_prompt = xml_escape(CallScript.question(:chat_prompt, procedure.language))
       render xml: <<~XML, status: :ok
         <?xml version="1.0" encoding="UTF-8"?>
         <Response>
-          <Gather input="speech"#{gather_lang(procedure.language)} action="#{base}/twilio/chat?procedure_id=#{procedure.id}" method="POST" timeout="3" speechTimeout="2">
-            #{say_open(procedure.language)}Thanks for that. Do you have any questions about your recovery before I let you go?</Say>
+          <Gather input="speech"#{gather_lang(procedure.language)} action="#{base}/twilio/chat?procedure_id=#{procedure.id}" method="POST" timeout="8" speechTimeout="3">
+            #{say_open(procedure.language)}#{chat_prompt}</Say>
           </Gather>
-          <Hangup/>
+          <Redirect method="POST">#{base}/twilio/chat?procedure_id=#{procedure.id}</Redirect>
         </Response>
       XML
     end

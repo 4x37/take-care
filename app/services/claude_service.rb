@@ -46,13 +46,23 @@ class ClaudeService
     reply_text
   end
 
+  FAREWELL_PATTERNS = [
+    /\b(goodbye|bye|farewell)\b/,
+    /\b(adi[oó]s|hasta luego|hasta pronto|no gracias)\b/,
+    /再见|拜拜|不用了|好的谢谢|谢谢再见|没有了谢谢/
+  ].freeze
+
+  SHORT_END_PATTERNS = [
+    /\bno\b/,
+    /\b(nada|listo|todo bien)\b/,
+    /\b(done|finished|nothing)\b/
+  ].freeze
+
   def self.wants_to_end?(speech)
     text = speech.downcase.strip
-    return true if text.match?(/\b(goodbye|bye|farewell)\b/)
-    return true if text.match?(/\b(adi[oó]s|hasta luego|hasta pronto|no gracias)\b/)
-    return true if text.match?(/\bno\b/) && text.split.length <= 3
-    return true if text.match?(/\b(nada|listo|todo bien)\b/) && text.split.length <= 4
-    return true if %w[done finished nothing].any? { |w| text.match?(/\b#{w}\b/) } && text.split.length <= 4
+    return true if FAREWELL_PATTERNS.any? { |p| text.match?(p) }
+    return true if SHORT_END_PATTERNS.any? { |p| text.match?(p) } && text.split.length <= 4
+
     false
   end
 

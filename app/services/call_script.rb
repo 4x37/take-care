@@ -594,7 +594,7 @@ Continúe con su higiene oral normal — cepíllese y use seda dental suavemente
 
     case language
     when "zh"
-      text.match?(/不是|不对|错|没有/) && !text.match?(/是|对|我是/)
+      text.match?(/不是|不对|错误/) && !text.match?(/是|对|我是|没有问题|没问题/)
     when "es"
       text.match?(/\b(no|número equivocado|equivocado)\b/) && !text.match?(/\b(s[ií]|soy yo|correcto|hablo)\b/)
     else
