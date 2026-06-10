@@ -106,20 +106,6 @@ Does all of that make sense?"
   SCRIPT_IMPLANT = \
       "Before I check in with you, a few quick reminders 
 from the practice.
-Do not touch the surgical site with your 
-tongue or fingers, and do not pull out your stitches.
-Do not rinse, spit, or use a straw today.
-Do not smoke, vape, or use any tobacco 
-or cannabis for 8 to 12 weeks.
-Avoid strenuous exercise for 48 hours.
-Take your pain relief and antibiotics 
-as prescribed — take them regularly, 
-do not wait until the pain is severe.
-Ice pack to the outside of your face — 
-20 minutes on, 20 minutes off — today only.
-Soft foods only for the next two weeks.
-If any graft material comes out of the site, 
-don't be alarmed — call us tomorrow.
 Does all of that make sense?"
 
 

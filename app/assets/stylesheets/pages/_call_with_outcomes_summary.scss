@@ -647,7 +647,7 @@
 .cwo-status-pill--fine       { background: #dcfce7; color: #166534; }
 .cwo-status-pill--no-answer  { background: #f3f4f6; color: #4b5563; }
 .cwo-status-pill--escalated  { background: #fee2e2; color: #991b1b; }
-.cwo-status-pill--followed-up { background: #fef3c7; color: #92400e; }
+.cwo-status-pill--followed-up { background: transparent; color: #6b7280; border-color: transparent; }
 
 // ── Review action button ──────────────────────────────────
 .cwo-action-btn-review {
