@@ -25,12 +25,10 @@
 
       <div class="portal-main">
         <header class="portal-header">
-          <div class="portal-header-brand">
-            <%= image_tag "Take Care (1).svg", alt: "Take Care", class: "portal-brand-logo" %>
-          </div>
 
           <div class="portal-header-center">
             <nav class="portal-top-nav">
+              <%= link_to "Home", root_path, class: "portal-top-nav-link" %>
               <%= link_to "Dashboard", dashboard_path, class: "portal-top-nav-link #{controller_name == 'pages' && action_name == 'home' ? 'active' : ''}" %>
               <%= link_to "Escalations", escalations_call_with_outcomes_path, class: "portal-top-nav-link #{controller_name == 'call_with_outcomes' && action_name == 'escalations' ? 'active' : ''}" %>
               <%= link_to "Pipeline", call_with_outcomes_path, class: "portal-top-nav-link #{controller_name == 'call_with_outcomes' && action_name == 'index' ? 'active' : ''}" %>
@@ -43,6 +41,9 @@
           </div>
 
           <div class="portal-header-right">
+            <% if current_user %>
+              <span class="portal-header-welcome">Welcome, <%= current_practice&.display_name || current_user.email %></span>
+            <% end %>
             <%= form_with url: patients_path, method: :get, local: true, class: "portal-search" do |f| %>
               <i class="fa fa-search portal-search-icon"></i>
               <%= f.text_field :query, placeholder: "Search Patient", class: "portal-search-input", value: (params[:query] if controller_name == 'patients') %>
