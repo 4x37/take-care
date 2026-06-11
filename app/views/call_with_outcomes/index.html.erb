@@ -311,15 +311,16 @@
                           method: :post,
                           data: { turbo_confirm: "Trigger a call now for #{patient.first_name} #{patient.last_name}?" },
                           class: "cwo-action-btn cwo-action-btn-call" %>
-                      <%= link_to "✕", completed_procedure_path(procedure),
-                          data: { turbo_method: :delete, turbo_confirm: "Remove #{patient.first_name} #{patient.last_name} from the pipeline?" },
-                          class: "cwo-action-btn cwo-action-btn-danger" %>
                     <% elsif call_status == "no_answer" %>
                       <%= button_to "Retry Call", call_completed_procedure_path(procedure),
                           method: :post,
                           data: { turbo_confirm: "Retry call for #{patient.first_name} #{patient.last_name}?" },
                           class: "cwo-action-btn cwo-action-btn-call" %>
                     <% end %>
+                    <%= button_to "✕", completed_procedure_path(procedure),
+                        method: :delete,
+                        data: { turbo_confirm: "Remove #{patient.first_name} #{patient.last_name} from the pipeline?" },
+                        class: "cwo-action-btn cwo-action-btn-danger" %>
                   </div>
                 </td>
               </tr>
