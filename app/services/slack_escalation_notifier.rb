@@ -2,6 +2,10 @@ require "net/http"
 
 class SlackEscalationNotifier
   def self.call(call_with_outcome)
+
+  # client = Slack::Web::Client.new
+  # client.chat_postMessage(channel: '#general', text: 'Hello World', as_user: true)
+
     webhook_url = ENV["SLACK_ESCALATION_WEBHOOK_URL"]
     return unless webhook_url.present?
 
