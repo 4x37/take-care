@@ -5,7 +5,7 @@
   </div>
 
   <nav class="sidebar-nav">
-    <%= link_to root_path, class: "sidebar-nav-link #{controller_name == 'pages' && action_name == 'home' ? 'active' : ''}" do %>
+    <%= link_to dashboard_path, class: "sidebar-nav-link #{controller_name == 'pages' && action_name == 'home' ? 'active' : ''}" do %>
       <i class="fa fa-th-large"></i>
       <span>Dashboard</span>
     <% end %>
@@ -49,6 +49,10 @@
           <div class="sidebar-user-role"><%= current_practice&.display_name || "Clinic Manager" %></div>
         </div>
       </div>
+    <% end %>
+
+    <% if current_user %>
+      <div class="sidebar-logged-in-as">You are logged in as <%= current_user.email %></div>
     <% end %>
 
     <%= link_to destroy_user_session_path, data: { turbo_method: :delete }, class: "sidebar-nav-link sidebar-logout-link" do %>

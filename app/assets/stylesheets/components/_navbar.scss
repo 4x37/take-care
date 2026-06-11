@@ -23,7 +23,7 @@
 }
 
 .sidebar-logo-img {
-  width: 266px;
+  width: 160px;
   height: auto;
   display: block;
 }
@@ -75,6 +75,13 @@
   height: 1px;
   background: #e9ecef;
   margin: 0.5rem 0 0.75rem 0;
+}
+
+.sidebar-logged-in-as {
+  font-size: 0.7rem;
+  color: #9ba3af;
+  padding: 0 0.75rem 0.5rem;
+  word-break: break-all;
 }
 
 .sidebar-logout-link {
@@ -234,6 +241,11 @@
   align-items: center;
   gap: 0.75rem;
   flex-shrink: 0;
+}
+
+.portal-header-welcome {
+  font-size: 0.85rem;
+  color: #4b5563;
 }
 
 .portal-header-icon {
